@@ -2,16 +2,21 @@
 
 namespace Tests\Unit\Gateways;
 
+use DOMDocument;
 use Laragear\Dte\Certificate\DigitalCertificate;
 use Laragear\Dte\Gateways\SignedTokenRequestBuilder;
 use Laragear\Dte\Proxies\LibxmlProxy;
 use Laragear\Dte\Proxies\OpenSslProxy;
 use Laragear\Dte\Support\XmlDomFactory;
+use Laragear\Dte\Testing\InteractsWithDigitalCertificates;
+use Laragear\Rut\Rut;
 use Mockery\MockInterface;
 use Tests\TestCase;
 
 class SignedTokenRequestBuilderTest extends TestCase
 {
+    use InteractsWithDigitalCertificates;
+
     /**
      * Build a signed token request builder with mocked OpenSSL.
      */
@@ -83,6 +88,32 @@ class SignedTokenRequestBuilderTest extends TestCase
 
         // The second line should contain everything (no newlines).
         static::assertStringNotContainsString("\n", $lines[1]);
+    }
+
+    public function test_build_produces_a_verifiable_enveloped_signature(): void
+    {
+        $certificate = $this->createFakeCertificate(Rut::parse('76123456-0'), 'app/testing/dte/certs');
+
+        $signedXml = $this->app->make(SignedTokenRequestBuilder::class)->build('000000001042', $certificate);
+
+        $document = new DOMDocument;
+        static::assertTrue($document->loadXML($signedXml));
+
+        $signature = $document->getElementsByTagName('Signature')->item(0);
+        static::assertSame($document->documentElement, $signature->parentNode);
+
+        $signedInfo = $signature->getElementsByTagName('SignedInfo')->item(0)->C14N();
+        $signatureValue = base64_decode($signature->getElementsByTagName('SignatureValue')->item(0)->textContent);
+        $publicKey = "-----BEGIN CERTIFICATE-----\n"
+            .chunk_split(trim($signature->getElementsByTagName('X509Certificate')->item(0)->textContent), 64, "\n")
+            ."-----END CERTIFICATE-----\n";
+
+        static::assertSame(1, openssl_verify($signedInfo, $signatureValue, $publicKey, OPENSSL_ALGO_SHA1));
+
+        $digest = $signature->getElementsByTagName('DigestValue')->item(0)->textContent;
+        $document->documentElement->removeChild($signature);
+
+        static::assertSame($digest, base64_encode(sha1($document->documentElement->C14N(), true)));
     }
 
     public function test_build_with_different_seed_values(): void

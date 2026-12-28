@@ -298,6 +298,11 @@ class SiiCaf extends Model
 
                 $this->folios->restore(...$folios);
 
+                // Folios available again must be allocatable again.
+                if ($this->folios->isNotExhausted()) {
+                    $this->markAsNotDepleted(false);
+                }
+
                 $this->save();
 
                 $this->getConnection()->afterCommit(function () use ($folios): void {

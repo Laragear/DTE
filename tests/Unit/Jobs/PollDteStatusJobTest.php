@@ -205,7 +205,7 @@ class PollDteStatusJobTest extends DatabaseTestCase
             ->andReturn(new DigitalCertificate('fake', 'fake'));
 
         $this->mock(XmlSigner::class)
-            ->expects('sign')
+            ->expects('signRoot')
             ->zeroOrMoreTimes()
             ->andReturnUsing(function (DOMElement $target) {
                 $target->setAttribute('signed', 'true');
@@ -253,7 +253,7 @@ class PollDteStatusJobTest extends DatabaseTestCase
             ->andReturn(new DigitalCertificate('fake', 'fake'));
 
         $this->mock(XmlSigner::class)
-            ->expects('sign')
+            ->expects('signRoot')
             ->zeroOrMoreTimes()
             ->andReturnUsing(function (DOMElement $target) {
                 $target->setAttribute('signed', 'true');

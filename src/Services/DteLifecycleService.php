@@ -43,6 +43,7 @@ class DteLifecycleService
     {
         $this->ensureUpdateHasModel($builder, $isUpdate);
         $this->ensureDraftRespectsImmutability($builder, $isUpdate);
+        $this->ensureUpdateKeepsSiiRecords($builder);
 
         $this->events->dispatch(new DteCreating($builder));
 
@@ -109,6 +110,20 @@ class DteLifecycleService
         if ($isUpdate && $dte !== null && $this->persistsAsDraft($builder) && $dte->status !== DteStatus::Draft) {
             throw new LogicException(
                 "Only a draft DTE can be persisted as draft. The DTE [{$dte->getKey()}] is [{$dte->status->value}]."
+            );
+        }
+    }
+
+    /**
+     * Ensure a rebuild never resets a document the SII holds as valid.
+     */
+    protected function ensureUpdateKeepsSiiRecords(DocumentBuilder $builder): void
+    {
+        $dte = $builder->dte();
+
+        if ($dte?->status === DteStatus::Accepted || $dte?->status === DteStatus::Annulled) {
+            throw new LogicException(
+                "The DTE [{$dte->getKey()}] is [{$dte->status->value}] and cannot be rebuilt."
             );
         }
     }

@@ -344,7 +344,7 @@ class IecvBuilderTest extends DatabaseTestCase
 
         // Reference fields
         static::assertStringContainsString('<TpoDocRef>30</TpoDocRef>', $xml);
-        static::assertStringContainsString('<FolioRef>234</FolioRef>', $xml);
+        static::assertStringContainsString('<FolioDocRef>234</FolioDocRef>', $xml);
 
         // IndSinCosto for entrega gratuita
         static::assertStringContainsString('<IndSinCosto>1</IndSinCosto>', $xml);
@@ -378,6 +378,6 @@ class IecvBuilderTest extends DatabaseTestCase
 
         static::assertStringContainsString('<TpoDoc>30</TpoDoc>', $xml);
         static::assertStringContainsString('<TpoDocRef>33</TpoDocRef>', $xml);
-        static::assertStringContainsString('<FolioRef>10</FolioRef>', $xml);
+        static::assertStringContainsString('<FolioDocRef>10</FolioDocRef>', $xml);
     }
 }

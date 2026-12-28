@@ -260,7 +260,7 @@ class IecvPurchasesBuilder
         }
 
         if ($entry->referenceFolio !== null) {
-            $writer->writeElement('FolioRef', (string) $entry->referenceFolio);
+            $writer->writeElement('FolioDocRef', (string) $entry->referenceFolio);
         }
 
         if ($entry->amountExempt > 0) {

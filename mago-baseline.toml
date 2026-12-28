@@ -1,6 +1,24 @@
 variant = "loose"
 
 [[issues]]
+file = "database/factories/SiiDteFactory.php"
+code = "invalid-docblock"
+message = "Invalid type in `@var` tag for variable `expression`."
+count = 1
+
+[[issues]]
+file = "database/factories/SiiDteFactory.php"
+code = "mixed-array-index"
+message = "Invalid index type `mixed` used in array assignment on `array<int, int>`."
+count = 2
+
+[[issues]]
+file = "database/factories/SiiDteFactory.php"
+code = "property-type-coercion"
+message = "Property type coercion"
+count = 2
+
+[[issues]]
 file = "src/Actions/Aec/CompileAec.php"
 code = "incompatible-property-type"
 message = 'Property `Laragear\Dte\Actions\Aec\CompileAec::$pipes` has an incompatible type declaration from docblock.'
@@ -10,6 +28,12 @@ count = 1
 file = "src/Actions/Aec/Pipes/BuildAecXml.php"
 code = "falsable-return-statement"
 message = '''Function `Laragear\Dte\Actions\Aec\Pipes\BuildAecXml::sourceElementStr` is declared to return `string` but possibly returns 'false' (inferred as `false|string`).'''
+count = 1
+
+[[issues]]
+file = "src/Actions/Aec/Pipes/BuildAecXml.php"
+code = "invalid-method-access"
+message = "Attempting to call method `item()` on type `DOMNodeList<DOMNameSpaceNode|DOMNode>|false`, which can be `false`."
 count = 1
 
 [[issues]]
@@ -26,9 +50,21 @@ count = 1
 
 [[issues]]
 file = "src/Actions/Aec/Pipes/BuildAecXml.php"
+code = "possibly-invalid-argument"
+message = "Possible argument type mismatch for argument #1 of `DOMDocument::saveXML`: expected `DOMNode|null`, but possibly received `DOMNameSpaceNode|DOMNode`."
+count = 1
+
+[[issues]]
+file = "src/Actions/Aec/Pipes/BuildAecXml.php"
 code = "possibly-null-argument"
 message = 'Argument #1 of method `Laragear\Dte\Support\Timestamp::formatSii` is possibly `null`, but parameter type `DateTimeInterface` does not accept it.'
 count = 3
+
+[[issues]]
+file = "src/Actions/Aec/Pipes/BuildAecXml.php"
+code = "redundant-nullsafe-operator"
+message = "Redundant nullsafe operator (`?->`) used on an expression that is never `null`."
+count = 1
 
 [[issues]]
 file = "src/Actions/Aec/Pipes/PrepareAecContext.php"
@@ -49,21 +85,33 @@ message = 'Property `Laragear\Dte\Actions\CompileDte\Compile::$pipes` has an inc
 count = 1
 
 [[issues]]
-file = "src/Actions/CompileDte/Pipes/BuildXml.php"
-code = "possibly-null-argument"
-message = "Argument #1 of method `DOMDocument::loadXML` is possibly `null`, but parameter type `string` does not accept it."
+file = "src/Actions/CompileDte/Pipes/GenerateTed.php"
+code = "falsable-return-statement"
+message = '''Function `Laragear\Dte\Actions\CompileDte\Pipes\GenerateTed::element` is declared to return `DOMElement` but possibly returns 'false' (inferred as `DOMElement|false`).'''
 count = 1
 
 [[issues]]
 file = "src/Actions/CompileDte/Pipes/GenerateTed.php"
 code = "invalid-method-access"
-message = "Attempting to access a method on a non-object type (`false`)."
-count = 2
+message = "Attempting to call method `appendChild()` on type `DOMElement|false`, which can be `false`."
+count = 1
+
+[[issues]]
+file = "src/Actions/CompileDte/Pipes/GenerateTed.php"
+code = "invalid-method-access"
+message = "Attempting to call method `setAttribute()` on type `DOMElement|false`, which can be `false`."
+count = 1
 
 [[issues]]
 file = "src/Actions/CompileDte/Pipes/GenerateTed.php"
 code = "invalid-property-assignment-value"
 message = "Invalid type for property `$ted`: expected `DOMElement|null`, but got `DOMElement|false`."
+count = 1
+
+[[issues]]
+file = "src/Actions/CompileDte/Pipes/GenerateTed.php"
+code = "invalid-return-statement"
+message = 'Invalid return type for function `Laragear\Dte\Actions\CompileDte\Pipes\GenerateTed::element`: expected `DOMElement`, but found `DOMElement|false`.'
 count = 1
 
 [[issues]]
@@ -76,7 +124,7 @@ count = 2
 file = "src/Actions/CompileDte/Pipes/GenerateTed.php"
 code = "possibly-false-argument"
 message = "Argument #1 of method `DOMNode::appendChild` is possibly `false`, but parameter type `DOMNode` does not accept it."
-count = 1
+count = 3
 
 [[issues]]
 file = "src/Actions/CompileDte/Pipes/GenerateTed.php"
@@ -104,6 +152,12 @@ count = 1
 
 [[issues]]
 file = "src/Actions/CompileDte/Pipes/XsdValidation.php"
+code = "possibly-false-argument"
+message = "Argument #3 of function `str_replace` is possibly `false`, but parameter type `array<('K.str_replace() extends array-key), Stringable|null|scalar>|string` does not accept it."
+count = 1
+
+[[issues]]
+file = "src/Actions/CompileDte/Pipes/XsdValidation.php"
 code = "possibly-invalid-argument"
 message = 'Possible argument type mismatch for argument #1 of `Laragear\Dte\Xml\XsdValidator::validate`: expected `string`, but possibly received `array<array-key, string>|string`.'
 count = 1
@@ -116,14 +170,14 @@ count = 1
 
 [[issues]]
 file = "src/Actions/CreateEnvelope/Pipes/BuildCaratulaHeader.php"
-code = "impossible-condition"
+code = "docblock-type-contradiction"
 message = "This condition (type `false`) will always evaluate to false."
 count = 1
 
 [[issues]]
 file = "src/Actions/CreateEnvelope/Pipes/BuildCaratulaHeader.php"
 code = "invalid-argument"
-message = 'Invalid argument type for argument #2 of `Illuminate\Support\Traits\Conditionable::when`: expected `(callable($this(Illuminate\Database\Eloquent\Relations\HasMany<Laragear\Dte\Models\SiiDte, Laragear\Dte\Models\SiiDteEnvelope&static>), Laragear\Rut\Rut): void)|null`, but found `(closure(Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>, Laragear\Rut\Rut): void)`.'
+message = 'Invalid argument type for argument #2 of `Illuminate\Support\Traits\Conditionable::when`: expected `(callable(Illuminate\Database\Eloquent\Relations\HasMany<Laragear\Dte\Models\SiiDte, Laragear\Dte\Models\SiiDteEnvelope>, Laragear\Rut\Rut): void)|null`, but found `(closure(Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>, Laragear\Rut\Rut): void)`.'
 count = 1
 
 [[issues]]
@@ -134,20 +188,20 @@ count = 1
 
 [[issues]]
 file = "src/Actions/CreateEnvelope/Pipes/BuildCaratulaHeader.php"
-code = "redundant-logical-operation"
+code = "redundant-condition-given-docblock-type"
 message = "Redundant `&&` operation: left operand is always truthy and right operand is evaluated."
 count = 1
 
 [[issues]]
 file = "src/Actions/CreateEnvelope/Pipes/BuildCaratulaHeader.php"
-code = "redundant-type-comparison"
+code = "redundant-condition-given-docblock-type"
 message = "Redundant type assertion: `$value` is already `int`."
 count = 1
 
 [[issues]]
 file = "src/Actions/CreateEnvelope/Pipes/EmbedDteNodes.php"
 code = "invalid-argument"
-message = 'Invalid argument type for argument #2 of `Illuminate\Support\Traits\Conditionable::when`: expected `(callable($this(Illuminate\Database\Eloquent\Relations\HasManyThrough<Laragear\Dte\Models\SiiDtePayload, Laragear\Dte\Models\SiiDte, Laragear\Dte\Models\SiiDteEnvelope&static>), Laragear\Rut\Rut): void)|null`, but found `(closure(Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>, Laragear\Rut\Rut): void)`.'
+message = 'Invalid argument type for argument #2 of `Illuminate\Support\Traits\Conditionable::when`: expected `(callable(Illuminate\Database\Eloquent\Relations\HasManyThrough<Laragear\Dte\Models\SiiDtePayload, Laragear\Dte\Models\SiiDte, Laragear\Dte\Models\SiiDteEnvelope>, Laragear\Rut\Rut): void)|null`, but found `(closure(Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>, Laragear\Rut\Rut): void)`.'
 count = 1
 
 [[issues]]
@@ -165,13 +219,13 @@ count = 1
 [[issues]]
 file = "src/Actions/CreateEnvelope/Pipes/ValidateEnvelopeDocuments.php"
 code = "invalid-argument"
-message = 'Invalid argument type for argument #2 of `Illuminate\Support\Traits\Conditionable::when`: expected `(callable($this(Illuminate\Database\Eloquent\Relations\HasMany<Laragear\Dte\Models\SiiDte, Laragear\Dte\Models\SiiDteEnvelope&static>), Laragear\Rut\Rut): $this(Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>))|null`, but found `(closure(Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>, Laragear\Rut\Rut): $this(Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>))`.'
+message = 'Invalid argument type for argument #2 of `Illuminate\Support\Traits\Conditionable::when`: expected `(callable(Illuminate\Database\Eloquent\Relations\HasMany<Laragear\Dte\Models\SiiDte, Laragear\Dte\Models\SiiDteEnvelope>, Laragear\Rut\Rut): Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>)|null`, but found `(closure(Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>, Laragear\Rut\Rut): Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>)`.'
 count = 1
 
 [[issues]]
 file = "src/Actions/CreateEnvelope/Pipes/ValidateEnvelopeDocuments.php"
 code = "invalid-argument"
-message = 'Invalid argument type for argument #2 of `Illuminate\Support\Traits\Conditionable::when`: expected `(callable($this(Illuminate\Database\Eloquent\Relations\HasMany<Laragear\Dte\Models\SiiDte, Laragear\Dte\Models\SiiDteEnvelope&static>), Laragear\Rut\Rut): void)|null`, but found `(closure(Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>, Laragear\Rut\Rut): void)`.'
+message = 'Invalid argument type for argument #2 of `Illuminate\Support\Traits\Conditionable::when`: expected `(callable(Illuminate\Database\Eloquent\Relations\HasMany<Laragear\Dte\Models\SiiDte, Laragear\Dte\Models\SiiDteEnvelope>, Laragear\Rut\Rut): void)|null`, but found `(closure(Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>, Laragear\Rut\Rut): void)`.'
 count = 1
 
 [[issues]]
@@ -199,12 +253,6 @@ message = 'Returned type `array<array-key, mixed>` is less specific than the dec
 count = 1
 
 [[issues]]
-file = "src/Actions/InboundDte/Pipes/CreateInterchangeLog.php"
-code = "property-type-coercion"
-message = '''A value of a less specific type `('TModel.illuminate\database\eloquent\builder extends Illuminate\Database\Eloquent\Model)` is being assigned to property `$log` (Laragear\Dte\Models\SiiInterchangeLog|null).'''
-count = 1
-
-[[issues]]
 file = "src/Actions/InboundDte/Pipes/ParseInboundDocument.php"
 code = "possible-method-access-on-null"
 message = "Attempting to call a method on `null`."
@@ -212,14 +260,8 @@ count = 1
 
 [[issues]]
 file = "src/Actions/InboundDte/Pipes/ProcessEnvioDteDocuments.php"
-code = "invalid-iterator"
-message = "The expression provided to `foreach` is not iterable. It resolved to type `mixed`, which is not iterable."
-count = 1
-
-[[issues]]
-file = "src/Actions/InboundDte/Pipes/ProcessEnvioDteDocuments.php"
 code = "invalid-return-statement"
-message = '''Invalid return type for function `Laragear\Dte\Actions\InboundDte\Pipes\ProcessEnvioDteDocuments::extractMetadata`: expected `array{'amount': int, 'folio': int, 'issued_on': Illuminate\Support\Carbon, 'issuer': Laragear\Rut\Rut, 'type': enum(Laragear\Dte\Enums\DteType), 'xml': string}`, but found `array{'amount': int, 'folio': int, 'issued_on': Illuminate\Support\Carbon, 'issuer': Laragear\Rut\Rut, 'type': enum(laragear\dte\enums\dtetype), 'xml': bool|string}`.'''
+message = '''Invalid return type for function `Laragear\Dte\Actions\InboundDte\Pipes\ProcessEnvioDteDocuments::extractMetadata`: expected `array{'amount': int, 'folio': int, 'issued_on': Illuminate\Support\Carbon, 'issuer': Laragear\Rut\Rut, 'type': enum(Laragear\Dte\Enums\DteType), 'xml': string}`, but found `array{'amount': int, 'folio': int, 'issued_on': Illuminate\Support\Carbon, 'issuer': Laragear\Rut\Rut, 'type': enum(Laragear\Dte\Enums\DteType), 'xml': bool|string}`.'''
 count = 1
 
 [[issues]]
@@ -242,15 +284,15 @@ count = 1
 
 [[issues]]
 file = "src/Actions/InboundDte/Pipes/ProcessEnvioDteDocuments.php"
-code = "possibly-null-property-access"
-message = "Attempting to access a property on a possibly `null` value."
+code = "possibly-null-iterator"
+message = "Expression being iterated (type `SimpleXMLElement|null`) might be `null` at runtime."
 count = 1
 
 [[issues]]
-file = "src/Actions/InboundDte/Pipes/ProcessRespuestaDteDocuments.php"
-code = "invalid-iterator"
-message = "The expression provided to `foreach` is not iterable. It resolved to type `mixed`, which is not iterable."
-count = 1
+file = "src/Actions/InboundDte/Pipes/ProcessEnvioDteDocuments.php"
+code = "possibly-null-property-access"
+message = "Attempting to access a property on a possibly `null` value."
+count = 2
 
 [[issues]]
 file = "src/Actions/InboundDte/Pipes/ProcessRespuestaDteDocuments.php"
@@ -260,9 +302,15 @@ count = 1
 
 [[issues]]
 file = "src/Actions/InboundDte/Pipes/ProcessRespuestaDteDocuments.php"
+code = "possibly-null-iterator"
+message = "Expression being iterated (type `SimpleXMLElement|null`) might be `null` at runtime."
+count = 1
+
+[[issues]]
+file = "src/Actions/InboundDte/Pipes/ProcessRespuestaDteDocuments.php"
 code = "possibly-null-property-access"
 message = "Attempting to access a property on a possibly `null` value."
-count = 1
+count = 2
 
 [[issues]]
 file = "src/Actions/InboundDte/ProcessInboundDte.php"
@@ -290,26 +338,8 @@ count = 1
 
 [[issues]]
 file = "src/Actions/PersistDte/Pipes/PersistDocument.php"
-code = "less-specific-argument"
-message = '''Argument type mismatch for argument #1 of `Illuminate\Database\Eloquent\Model::forceFill`: expected `array<string, mixed>`, but provided type `array{'accepted_at': null, 'acknowledged_at': null, 'failure': null, 'rejected_at': null, 'repairs': null, 'status': enum(Laragear\Dte\Enums\DteStatus::Draft)|enum(Laragear\Dte\Enums\DteStatus::Pending), ...}` is less specific.'''
-count = 1
-
-[[issues]]
-file = "src/Actions/PersistDte/Pipes/PersistDocument.php"
-code = "less-specific-argument"
-message = '''Argument type mismatch for argument #1 of `Laragear\Dte\Actions\PersistDte\Pipes\PersistDocument::persistReferences`: expected `Laragear\Dte\Models\SiiDte`, but provided type `('TModel.illuminate\database\eloquent\builder extends Illuminate\Database\Eloquent\Model)` is less specific.'''
-count = 1
-
-[[issues]]
-file = "src/Actions/PersistDte/Pipes/PersistDocument.php"
-code = "less-specific-return-statement"
-message = '''Returned type `('TModel.illuminate\database\eloquent\builder extends Illuminate\Database\Eloquent\Model)` is less specific than the declared return type `Laragear\Dte\Models\SiiDte` for function `Laragear\Dte\Actions\PersistDte\Pipes\PersistDocument::persistCreate`.'''
-count = 1
-
-[[issues]]
-file = "src/Actions/PersistDte/Pipes/PersistDocument.php"
-code = "less-specific-return-statement"
-message = 'Returned type `Illuminate\Database\Eloquent\Collection<int, Laragear\Dte\Models\SiiDte|Laragear\Dte\Models\SiiDte&static>|Illuminate\Support\Collection<int, stdClass>` is less specific than the declared return type `Illuminate\Database\Eloquent\Collection<int, Laragear\Dte\Models\SiiDte>` for function `Laragear\Dte\Actions\PersistDte\Pipes\PersistDocument::retrieveDtes`.'
+code = "possibly-invalid-argument"
+message = '''Possible argument type mismatch for argument #1 of `Illuminate\Database\Eloquent\Model::forceFill`: expected `array<string, mixed>`, but possibly received `array{'accepted_at': null, 'acknowledged_at': null, 'failure': null, 'rejected_at': null, 'repairs': null, 'status': enum(Laragear\Dte\Enums\DteStatus::Draft)|enum(Laragear\Dte\Enums\DteStatus::Pending), ...<non-negative-int|string, mixed>}`.'''
 count = 1
 
 [[issues]]
@@ -327,19 +357,25 @@ count = 1
 [[issues]]
 file = "src/Actions/RcvParsing/Pipes/YieldLazyCollection.php"
 code = "invalid-argument"
-message = "Invalid argument type for argument #1 of `array_map`: expected `(callable(null|string): string)|(callable(null|string, ('S.array_map() extends mixed)): string)|null`, but found `(closure(string): string)`."
+message = "Invalid argument type for argument #1 of `array_map`: expected `(callable(null|string): string)|null`, but found `(closure(string): string)`."
 count = 1
 
 [[issues]]
 file = "src/Actions/RcvParsing/Pipes/YieldLazyCollection.php"
-code = "invalid-type-cast"
-message = "Non numeric string of type `string` implicitly cast to `float`."
+code = "mixed-array-index"
+message = "Invalid index type `truthy-mixed` used in array assignment on `array<array-key, string>`."
 count = 1
 
 [[issues]]
 file = "src/Actions/RcvParsing/Pipes/YieldLazyCollection.php"
 code = "possible-method-access-on-null"
 message = "Attempting to call a method on `null`."
+count = 1
+
+[[issues]]
+file = "src/Actions/RcvParsing/Pipes/YieldLazyCollection.php"
+code = "template-constraint-violation"
+message = "Argument type mismatch for template `TKey`."
 count = 1
 
 [[issues]]
@@ -351,7 +387,7 @@ count = 1
 [[issues]]
 file = "src/Builders/Concerns/HasCorrections.php"
 code = "less-specific-nested-return-statement"
-message = '''Returned type `list{enum(Laragear\Dte\Enums\DteType), string, mixed}` is less specific than the declared return type `array{0: enum(Laragear\Dte\Enums\DteType), 1: string, 2: DateTimeImmutable}` for function `Laragear\Dte\Builders\Concerns\HasCorrections::extractFromDte` due to nested 'mixed'.'''
+message = '''Returned type `list{enum(Laragear\Dte\Enums\DteType), decimal-int-string|string(''), mixed}` is less specific than the declared return type `array{0: enum(Laragear\Dte\Enums\DteType), 1: string, 2: DateTimeImmutable}` for function `Laragear\Dte\Builders\Concerns\HasCorrections::extractFromDte` due to nested 'mixed'.'''
 count = 1
 
 [[issues]]
@@ -423,12 +459,6 @@ count = 1
 [[issues]]
 file = "src/Builders/Concerns/PayloadSerializer.php"
 code = "non-existent-property"
-message = 'Property `$indMntNeto` does not exist on trait `Laragear\Dte\Builders\Concerns\PayloadSerializer`.'
-count = 1
-
-[[issues]]
-file = "src/Builders/Concerns/PayloadSerializer.php"
-code = "non-existent-property"
 message = 'Property `$issueDate` does not exist on trait `Laragear\Dte\Builders\Concerns\PayloadSerializer`.'
 count = 1
 
@@ -458,20 +488,8 @@ count = 1
 
 [[issues]]
 file = "src/Builders/CreditNoteBuilder.php"
-code = "incompatible-return-type"
-message = 'Return type `array<array-key, Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Builders\CreditNoteBuilder::references()` is incompatible with parent return type `list<Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Builders\DocumentBuilder::references()`'
-count = 1
-
-[[issues]]
-file = "src/Builders/CreditNoteBuilder.php"
 code = "possibly-null-operand"
 message = "Possibly null middle operand used in string concatenation (type `null|string`)."
-count = 1
-
-[[issues]]
-file = "src/Builders/DebitNoteBuilder.php"
-code = "incompatible-return-type"
-message = 'Return type `array<array-key, Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Builders\DebitNoteBuilder::references()` is incompatible with parent return type `list<Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Builders\DocumentBuilder::references()`'
 count = 1
 
 [[issues]]
@@ -494,32 +512,8 @@ count = 1
 
 [[issues]]
 file = "src/Builders/DispatchGuideBuilder.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('arrival_at')` used for array access on `Laragear\Dte\Casts\DteHeaderTransport`.'''
-count = 2
-
-[[issues]]
-file = "src/Builders/DispatchGuideBuilder.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('ind_traslado')` used for array access on `Laragear\Dte\Casts\DteHeaderIdDoc`.'''
-count = 1
-
-[[issues]]
-file = "src/Builders/DispatchGuideBuilder.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('tipo_despacho')` used for array access on `Laragear\Dte\Casts\DteHeaderIdDoc`.'''
-count = 1
-
-[[issues]]
-file = "src/Builders/DispatchGuideBuilder.php"
 code = "invalid-property-assignment-value"
 message = '''Invalid type for property `$transport`: expected `array{'arrival_at'?: DateTimeImmutable, 'carrier'?: Laragear\Rut\Rut, 'departure_at'?: DateTimeImmutable, 'destination_address'?: string, 'destination_city'?: string, 'destination_commune'?: string, 'driver'?: Laragear\Rut\Rut, 'driver_name'?: string, 'ind_traslado'?: int, 'tipo_despacho'?: int, 'trailer_plate'?: string, 'vehicle_plate'?: string}`, but got `array{'arrival_at': DateTimeImmutable|null, 'carrier': Laragear\Rut\Rut|null, 'departure_at': DateTimeImmutable|null, 'destination_address': null|string, 'destination_city': null|string, 'destination_commune': null|string, 'driver': Laragear\Rut\Rut|null, 'driver_name': null|string, 'trailer_plate': null|string, 'vehicle_plate': null|string}`.'''
-count = 1
-
-[[issues]]
-file = "src/Builders/DispatchGuideBuilder.php"
-code = "less-specific-nested-argument-type"
-message = '''Argument type mismatch for argument #1 of `DateTimeImmutable::__construct`: expected `string`, but provided type `('TValue.illuminate\support\fluent extends mixed)` is less specific.'''
 count = 1
 
 [[issues]]
@@ -545,18 +539,6 @@ file = "src/Builders/DocumentBuilder.php"
 code = "invalid-property-assignment-value"
 message = 'Invalid type for property `$references`: expected `list<Laragear\Dte\Data\ReferenceData>`, but got `array<array-key, Laragear\Dte\Data\ReferenceData&static>|list<Laragear\Dte\Data\ReferenceData&static>`.'
 count = 1
-
-[[issues]]
-file = "src/Builders/DocumentBuilder.php"
-code = "less-specific-nested-argument-type"
-message = '''Argument type mismatch for argument #2 of `DateTimeImmutable::createFromFormat`: expected `string`, but provided type `('TValue.illuminate\support\fluent extends nonnull)` is less specific.'''
-count = 1
-
-[[issues]]
-file = "src/Builders/DocumentBuilder.php"
-code = "less-specific-nested-argument-type"
-message = '''Argument type mismatch for argument #2 of `array_map`: expected `array<('K.array_map() extends array-key), array<array-key, mixed>>`, but provided type `('TValue.illuminate\support\fluent extends nonnull)|array{}` is less specific.'''
-count = 2
 
 [[issues]]
 file = "src/Builders/DocumentBuilder.php"
@@ -608,12 +590,6 @@ count = 1
 
 [[issues]]
 file = "src/Builders/Iecv/IecvBuilder.php"
-code = "array-to-string-conversion"
-message = "Potentially casting `array` to `string`."
-count = 1
-
-[[issues]]
-file = "src/Builders/Iecv/IecvBuilder.php"
 code = "invalid-argument"
 message = 'Invalid argument type for argument #2 of `Laragear\Dte\Builders\Iecv\IecvBuilder::appendResumenIvaUsoComun`: expected `Illuminate\Support\Collection<int, Laragear\Dte\Models\SiiDte>`, but found `bool`.'
 count = 1
@@ -621,8 +597,14 @@ count = 1
 [[issues]]
 file = "src/Builders/Iecv/IecvBuilder.php"
 code = "invalid-method-access"
-message = "Attempting to access a method on a non-object type (`bool`)."
-count = 2
+message = "Attempting to call method `isNotEmpty()` on a non-object type (`bool`)."
+count = 1
+
+[[issues]]
+file = "src/Builders/Iecv/IecvBuilder.php"
+code = "invalid-method-access"
+message = "Attempting to call method `sum()` on a non-object type (`bool`)."
+count = 1
 
 [[issues]]
 file = "src/Builders/Iecv/IecvBuilder.php"
@@ -669,19 +651,25 @@ count = 1
 [[issues]]
 file = "src/Builders/Iecv/IecvPurchasesBuilder.php"
 code = "invalid-method-access"
-message = "Attempting to access a method on a non-object type (`string`)."
+message = 'Attempting to call method `formatBasic()` on type `Laragear\Rut\Rut|string`, which can be `string`.'
 count = 1
 
 [[issues]]
 file = "src/Builders/Iecv/IecvPurchasesBuilder.php"
 code = "invalid-property-access"
-message = "Attempting to access a property on a non-object type (`int`)."
-count = 3
+message = 'Attempting to access property `$value` on type `enum(Laragear\Dte\Enums\DteType)|int`, which can be `int`.'
+count = 2
+
+[[issues]]
+file = "src/Builders/Iecv/IecvPurchasesBuilder.php"
+code = "invalid-property-access"
+message = 'Attempting to access property `$value` on type `enum(Laragear\Dte\Enums\DteType)|int|null`, which can be `int`.'
+count = 1
 
 [[issues]]
 file = "src/Builders/Iecv/IecvPurchasesBuilder.php"
 code = "invalid-return-statement"
-message = '''Invalid return type for function `Laragear\Dte\Builders\Iecv\IecvPurchasesBuilder::groupEntriesByType`: expected `array<int|string, array{'count': int, 'exempt': int, 'iva_common_use': bool, 'net': int, 'taxes': int, 'total': int, 'type': int|string}>`, but found `array<enum(Laragear\Dte\Enums\DteType)|int|string(''), array{'count': non-negative-int, 'exempt': int, 'iva_common_use': bool, 'net': int, 'taxes': int, 'total': int, 'type': enum(Laragear\Dte\Enums\DteType)|int|null}>`.'''
+message = '''Invalid return type for function `Laragear\Dte\Builders\Iecv\IecvPurchasesBuilder::groupEntriesByType`: expected `array<int|string, array{'count': int, 'exempt': int, 'iva_common_use': bool, 'net': int, 'taxes': int, 'total': int, 'type': int|string}>`, but found `array<int|string(''), array{'count': non-negative-int, 'exempt': int, 'iva_common_use': bool, 'net': int, 'taxes': int, 'total': int, 'type': enum(Laragear\Dte\Enums\DteType)|int|null}>`.'''
 count = 1
 
 [[issues]]
@@ -705,14 +693,14 @@ count = 8
 [[issues]]
 file = "src/Builders/Iecv/IecvPurchasesBuilder.php"
 code = "possibly-null-array-index"
-message = "Possibly using `null` as an array index to access element."
-count = 7
+message = "Possibly using `null` as an array index to access element of variable $grouped."
+count = 1
 
 [[issues]]
 file = "src/Builders/Iecv/IecvPurchasesBuilder.php"
 code = "possibly-null-array-index"
-message = "Possibly using `null` as an array index to access elementof variable $grouped."
-count = 2
+message = "Possibly using `null` as an array index to access element."
+count = 7
 
 [[issues]]
 file = "src/Builders/Iecv/IecvPurchasesBuilder.php"
@@ -724,12 +712,6 @@ count = 1
 file = "src/Builders/InvoiceBuilder.php"
 code = "incompatible-return-type"
 message = 'Return type `array<array-key, Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Builders\InvoiceBuilder::references()` is incompatible with parent return type `list<Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Builders\DocumentBuilder::references()`'
-count = 1
-
-[[issues]]
-file = "src/Builders/InvoiceBuilder.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('payment')` used for array access on `Laragear\Dte\Casts\DteHeaderIdDoc`.'''
 count = 1
 
 [[issues]]
@@ -776,20 +758,8 @@ count = 3
 
 [[issues]]
 file = "src/Caf/CafManager.php"
-code = "less-specific-argument"
-message = '''Argument type mismatch for argument #1 of `Laragear\Dte\Events\CafLoaded::__construct`: expected `Laragear\Dte\Models\SiiCaf`, but provided type `('TModel.illuminate\database\eloquent\builder extends Illuminate\Database\Eloquent\Model)` is less specific.'''
-count = 1
-
-[[issues]]
-file = "src/Caf/CafManager.php"
 code = "less-specific-nested-argument-type"
 message = 'Argument type mismatch for argument #1 of `Laragear\Dte\Caf\Folio::normalize`: expected `array<array-key, array{0: int, 1: int}|int>`, but provided type `array<array-key, mixed>` is less specific.'
-count = 1
-
-[[issues]]
-file = "src/Caf/CafManager.php"
-code = "less-specific-return-statement"
-message = '''Returned type `('TModel.illuminate\database\eloquent\builder extends Illuminate\Database\Eloquent\Model)` is less specific than the declared return type `Laragear\Dte\Models\SiiCaf` for function `Laragear\Dte\Caf\CafManager::store`.'''
 count = 1
 
 [[issues]]
@@ -806,8 +776,14 @@ count = 1
 
 [[issues]]
 file = "src/Caf/CafParser.php"
-code = "redundant-condition"
+code = "redundant-condition-given-docblock-type"
 message = "Redundant ternary operator: condition is always truthy."
+count = 1
+
+[[issues]]
+file = "src/Caf/CafParser.php"
+code = "redundant-condition-given-docblock-type"
+message = "Redundant type assertion: `$details` is already `array<string, mixed>`."
 count = 1
 
 [[issues]]
@@ -820,12 +796,6 @@ count = 1
 file = "src/Caf/CafParser.php"
 code = "redundant-type-comparison"
 message = "Redundant condition: variable `$nodes[0]` (type `SimpleXMLElement`) is already known to be `SimpleXMLElement`."
-count = 1
-
-[[issues]]
-file = "src/Caf/CafParser.php"
-code = "redundant-type-comparison"
-message = "Redundant type assertion: `$details` is already `array<string, mixed>`."
 count = 1
 
 [[issues]]
@@ -879,13 +849,13 @@ count = 1
 [[issues]]
 file = "src/Casts/DteBlockCast.php"
 code = "falsable-return-statement"
-message = '''Function `Laragear\Dte\Casts\DteBlockCast::set` is declared to return `null|string` but possibly returns 'false' (inferred as `false|string`).'''
+message = '''Function `Laragear\Dte\Casts\DteBlockCast::set` is declared to return `null|string` but possibly returns 'false' (inferred as `false|non-empty-string`).'''
 count = 1
 
 [[issues]]
 file = "src/Casts/DteBlockCast.php"
 code = "invalid-return-statement"
-message = 'Invalid return type for function `Laragear\Dte\Casts\DteBlockCast::set`: expected `null|string`, but found `false|string`.'
+message = 'Invalid return type for function `Laragear\Dte\Casts\DteBlockCast::set`: expected `null|string`, but found `false|non-empty-string`.'
 count = 1
 
 [[issues]]
@@ -902,20 +872,8 @@ count = 1
 
 [[issues]]
 file = "src/Casts/DteCommissions.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('items')` used for array access on `$this(Laragear\Dte\Casts\DteCommissions)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteCommissions.php"
 code = "invalid-iterator"
 message = "The expression provided to `foreach` is not iterable. It resolved to type `mixed`, which is not iterable."
-count = 1
-
-[[issues]]
-file = "src/Casts/DteDetailItems.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('items')` used for array access on `$this(Laragear\Dte\Casts\DteDetailItems)`.'''
 count = 1
 
 [[issues]]
@@ -937,30 +895,6 @@ message = "Casting `mixed` to `float`."
 count = 7
 
 [[issues]]
-file = "src/Casts/DteEmissionGeoref.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('latitude')` used for array access on `$this(Laragear\Dte\Casts\DteEmissionGeoref)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteEmissionGeoref.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('longitude')` used for array access on `$this(Laragear\Dte\Casts\DteEmissionGeoref)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteEmissionGeoref.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('reference_system')` used for array access on `$this(Laragear\Dte\Casts\DteEmissionGeoref)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteGlobalModifiers.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('items')` used for array access on `$this(Laragear\Dte\Casts\DteGlobalModifiers)`.'''
-count = 1
-
-[[issues]]
 file = "src/Casts/DteGlobalModifiers.php"
 code = "invalid-iterator"
 message = "The expression provided to `foreach` is not iterable. It resolved to type `mixed`, which is not iterable."
@@ -974,86 +908,14 @@ count = 1
 
 [[issues]]
 file = "src/Casts/DteHeaderIdDoc.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('document_type')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderIdDoc)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderIdDoc.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('ind_mnt_neto')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderIdDoc)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderIdDoc.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('ind_traslado')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderIdDoc)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderIdDoc.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('issued_on')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderIdDoc)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderIdDoc.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('non_rebillable')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderIdDoc)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderIdDoc.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('payment')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderIdDoc)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderIdDoc.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('payments')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderIdDoc)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderIdDoc.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('tipo_despacho')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderIdDoc)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderIdDoc.php"
-code = "possibly-invalid-iterator"
-message = '''The expression provided to `foreach` (type `('TValue.illuminate\support\fluent extends nonnull)|array{}`) might not be iterable at runtime.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderIssuer.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('activity')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderIssuer)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderIssuer.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('activity_code')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderIssuer)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderIssuer.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('name')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderIssuer)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderIssuer.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('rut')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderIssuer)`.'''
+code = "invalid-iterator"
+message = "The expression provided to `foreach` is not iterable. It resolved to type `nonnull`, which is not iterable."
 count = 1
 
 [[issues]]
 file = "src/Casts/DteHeaderIssuer.php"
 code = "invalid-type-cast"
-message = '''Cannot reliably cast type `'TValue.illuminate\support\fluent extends mixed` to `array`.'''
+message = "Casting `mixed` to `array`."
 count = 1
 
 [[issues]]
@@ -1063,87 +925,9 @@ message = 'Argument type mismatch for argument #2 of `Laragear\Dte\Casts\DteBloc
 count = 1
 
 [[issues]]
-file = "src/Casts/DteHeaderIssuer.php"
-code = "less-specific-nested-argument-type"
-message = '''Argument type mismatch for argument #1 of `Laragear\Rut\Rut::parse`: expected `Laragear\Rut\Rut|int|null|string`, but provided type `('TValue.illuminate\support\fluent extends mixed)` is less specific.'''
-count = 1
-
-[[issues]]
 file = "src/Casts/DteHeaderOtherCurrency.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('commercial_margin')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderOtherCurrency)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderOtherCurrency.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('currency')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderOtherCurrency)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderOtherCurrency.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('exchange_rate')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderOtherCurrency)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderOtherCurrency.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('exempt')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderOtherCurrency)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderOtherCurrency.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('livestock_base')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderOtherCurrency)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderOtherCurrency.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('net')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderOtherCurrency)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderOtherCurrency.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('tax')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderOtherCurrency)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderOtherCurrency.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('total')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderOtherCurrency)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderOtherCurrency.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('unretained_tax')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderOtherCurrency)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderOtherCurrency.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('withheld_taxes')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderOtherCurrency)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderOtherCurrency.php"
-code = "possibly-invalid-iterator"
-message = '''The expression provided to `foreach` (type `('TValue.illuminate\support\fluent extends nonnull)|array{}`) might not be iterable at runtime.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderReceiver.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('name')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderReceiver)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderReceiver.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('rut')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderReceiver)`.'''
+code = "invalid-iterator"
+message = "The expression provided to `foreach` is not iterable. It resolved to type `nonnull`, which is not iterable."
 count = 1
 
 [[issues]]
@@ -1153,117 +937,15 @@ message = 'Argument type mismatch for argument #2 of `Laragear\Dte\Casts\DteBloc
 count = 1
 
 [[issues]]
-file = "src/Casts/DteHeaderReceiver.php"
-code = "less-specific-nested-argument-type"
-message = '''Argument type mismatch for argument #1 of `Laragear\Rut\Rut::parse`: expected `Laragear\Rut\Rut|int|null|string`, but provided type `('TValue.illuminate\support\fluent extends mixed)` is less specific.'''
-count = 1
-
-[[issues]]
 file = "src/Casts/DteHeaderTotals.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('exempt')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTotals)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderTotals.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('net')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTotals)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderTotals.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('non_billable')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTotals)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderTotals.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('tax')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTotals)`.'''
-count = 2
-
-[[issues]]
-file = "src/Casts/DteHeaderTotals.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('taxes')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTotals)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderTotals.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('total')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTotals)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderTotals.php"
-code = "possibly-invalid-iterator"
-message = '''The expression provided to `foreach` (type `('TValue.illuminate\support\fluent extends nonnull)|array{}`) might not be iterable at runtime.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderTransport.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('carrier_rut')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTransport)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderTransport.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('destination_address')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTransport)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderTransport.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('destination_city')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTransport)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderTransport.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('destination_commune')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTransport)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderTransport.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('driver_name')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTransport)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderTransport.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('driver_rut')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTransport)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderTransport.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('trailer_plate')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTransport)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteHeaderTransport.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('vehicle_plate')` used for array access on `$this(Laragear\Dte\Casts\DteHeaderTransport)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteReferences.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('items')` used for array access on `$this(Laragear\Dte\Casts\DteReferences)`.'''
+code = "invalid-iterator"
+message = "The expression provided to `foreach` is not iterable. It resolved to type `nonnull`, which is not iterable."
 count = 1
 
 [[issues]]
 file = "src/Casts/DteReferences.php"
 code = "invalid-iterator"
 message = "The expression provided to `foreach` is not iterable. It resolved to type `mixed`, which is not iterable."
-count = 1
-
-[[issues]]
-file = "src/Casts/DteSubtotals.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('items')` used for array access on `$this(Laragear\Dte\Casts\DteSubtotals)`.'''
 count = 1
 
 [[issues]]
@@ -1276,84 +958,6 @@ count = 1
 file = "src/Casts/DteSubtotals.php"
 code = "invalid-iterator"
 message = "The expression provided to `foreach` is not iterable. It resolved to type `nonnull`, which is not iterable."
-count = 1
-
-[[issues]]
-file = "src/Casts/DteTimberHandling.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('conaf_plan_code')` used for array access on `$this(Laragear\Dte\Casts\DteTimberHandling)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteTimberHandling.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('destination_block')` used for array access on `$this(Laragear\Dte\Casts\DteTimberHandling)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteTimberHandling.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('destination_commune')` used for array access on `$this(Laragear\Dte\Casts\DteTimberHandling)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteTimberHandling.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('destination_latitude')` used for array access on `$this(Laragear\Dte\Casts\DteTimberHandling)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteTimberHandling.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('destination_longitude')` used for array access on `$this(Laragear\Dte\Casts\DteTimberHandling)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteTimberHandling.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('destination_property')` used for array access on `$this(Laragear\Dte\Casts\DteTimberHandling)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteTimberHandling.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('logging_notice')` used for array access on `$this(Laragear\Dte\Casts\DteTimberHandling)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteTimberHandling.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('origin_block')` used for array access on `$this(Laragear\Dte\Casts\DteTimberHandling)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteTimberHandling.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('origin_commune')` used for array access on `$this(Laragear\Dte\Casts\DteTimberHandling)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteTimberHandling.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('origin_latitude')` used for array access on `$this(Laragear\Dte\Casts\DteTimberHandling)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteTimberHandling.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('origin_longitude')` used for array access on `$this(Laragear\Dte\Casts\DteTimberHandling)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteTimberHandling.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('origin_property')` used for array access on `$this(Laragear\Dte\Casts\DteTimberHandling)`.'''
-count = 1
-
-[[issues]]
-file = "src/Casts/DteTimberHandling.php"
-code = "invalid-array-index"
-message = '''Invalid index type `string('reference_system')` used for array access on `$this(Laragear\Dte\Casts\DteTimberHandling)`.'''
 count = 1
 
 [[issues]]
@@ -1378,7 +982,7 @@ count = 1
 file = "src/Configuration/ConfigurationManager.php"
 code = "possibly-null-argument"
 message = 'Argument #1 of method `Illuminate\Contracts\Container\Container::call` is possibly `null`, but parameter type `(callable(...mixed): mixed)|string` does not accept it.'
-count = 3
+count = 2
 
 [[issues]]
 file = "src/Console/Commands/CheckNearDepletedCafsCommand.php"
@@ -1412,8 +1016,8 @@ count = 1
 
 [[issues]]
 file = "src/Console/Commands/CompileDteXmlCommand.php"
-code = "less-specific-argument"
-message = '''Argument type mismatch for argument #1 of `Laragear\Dte\Actions\CompileDte\Compile::forDte`: expected `Laragear\Dte\Models\SiiDte`, but provided type `('TModel.illuminate\database\eloquent\builder extends Illuminate\Database\Eloquent\Model)|Illuminate\Database\Eloquent\Collection<int, ('TModel.illuminate\database\eloquent\builder extends Illuminate\Database\Eloquent\Model)>` is less specific.'''
+code = "possibly-invalid-argument"
+message = 'Possible argument type mismatch for argument #1 of `Laragear\Dte\Actions\CompileDte\Compile::forDte`: expected `Laragear\Dte\Models\SiiDte`, but possibly received `Illuminate\Database\Eloquent\Collection<int, Laragear\Dte\Models\SiiDte>|Laragear\Dte\Models\SiiDte`.'
 count = 1
 
 [[issues]]
@@ -1443,7 +1047,7 @@ count = 1
 [[issues]]
 file = "src/Console/Commands/FetchInboundMailboxCommand.php"
 code = "possibly-invalid-argument"
-message = 'Possible argument type mismatch for argument #1 of `Laragear\Dte\Mailbox\MailboxManager::driver`: expected `null|string`, but possibly received `float|int|non-empty-array<array-key, mixed>|true|truthy-string`.'
+message = 'Possible argument type mismatch for argument #1 of `Laragear\Dte\Mailbox\MailboxManager::driver`: expected `null|string`, but possibly received `float|negative-int|non-empty-array<array-key, mixed>|positive-int|true|truthy-string`.'
 count = 1
 
 [[issues]]
@@ -1457,6 +1061,12 @@ file = "src/Console/Commands/FetchInboundMailboxCommand.php"
 code = "redundant-null-coalesce"
 message = "Redundant null coalesce: left-hand side can never be `null` or undefined."
 count = 1
+
+[[issues]]
+file = "src/Console/Commands/MakeFakeCafCommand.php"
+code = "array-to-int-cast"
+message = "Casting an array to int instead of counting its elements."
+count = 3
 
 [[issues]]
 file = "src/Console/Commands/MakeFakeCafCommand.php"
@@ -1515,31 +1125,13 @@ count = 1
 [[issues]]
 file = "src/Console/Commands/PackManualDtesCommand.php"
 code = "possibly-invalid-argument"
-message = '''Possible argument type mismatch for argument #1 of `collect`: expected `Illuminate\Contracts\Support\Arrayable<('TKey.collect() extends array-key), ('TValue.collect() extends mixed)>|iterable<('TKey.collect() extends array-key), ('TValue.collect() extends mixed)>|null`, but possibly received `array<array-key, mixed>|bool|float|int|null|string`.'''
-count = 1
-
-[[issues]]
-file = "src/Console/Commands/PollIecvStatusCommand.php"
-code = "invalid-return-statement"
-message = 'Invalid return type for function `Laragear\Dte\Console\Commands\PollIecvStatusCommand::books`: expected `Illuminate\Support\LazyCollection<int, Laragear\Dte\Models\SiiIecv>`, but found `Illuminate\Support\LazyCollection<int, Laragear\Dte\Models\SiiIecv|Laragear\Dte\Models\SiiIecv&static|stdClass>`.'
-count = 1
-
-[[issues]]
-file = "src/Console/Commands/PollTrackStatusCommand.php"
-code = "invalid-return-statement"
-message = 'Invalid return type for function `Laragear\Dte\Console\Commands\PollTrackStatusCommand::envelopes`: expected `Illuminate\Support\LazyCollection<int, Laragear\Dte\Models\SiiDteEnvelope>`, but found `Illuminate\Support\LazyCollection<int, Laragear\Dte\Models\SiiDteEnvelope|Laragear\Dte\Models\SiiDteEnvelope&static|stdClass>`.'
+message = 'Possible argument type mismatch for argument #1 of `collect`: expected `Illuminate\Contracts\Support\Arrayable<array-key, mixed>|iterable<array-key, mixed>|null`, but possibly received `array<array-key, mixed>|bool|float|int|null|string`.'
 count = 1
 
 [[issues]]
 file = "src/Console/Commands/ProcessAndSendEnvelopeCommand.php"
 code = "invalid-return-statement"
 message = 'Invalid return type for function `Laragear\Dte\Console\Commands\ProcessAndSendEnvelopeCommand::reclaimStaleEnvelopes`: expected `int`, but found `bool|int`.'
-count = 1
-
-[[issues]]
-file = "src/Console/Commands/ProcessAndSendEnvelopeCommand.php"
-code = "less-specific-return-statement"
-message = '''Returned type `('TModel.illuminate\database\eloquent\builder extends Illuminate\Database\Eloquent\Model)|Laragear\Dte\Models\SiiDteEnvelope` is less specific than the declared return type `Laragear\Dte\Models\SiiDteEnvelope` for function `Laragear\Dte\Console\Commands\ProcessAndSendEnvelopeCommand::envelope`.'''
 count = 1
 
 [[issues]]
@@ -1561,9 +1153,15 @@ message = "Attempting to access a property on a possibly `null` value."
 count = 2
 
 [[issues]]
+file = "src/Console/Commands/ProcessAndSendEnvelopeCommand.php"
+code = "redundant-docblock-type"
+message = "Redundant docblock type for variable `$dte`."
+count = 1
+
+[[issues]]
 file = "src/Console/Commands/RejectExpiringPhantomInvoicesCommand.php"
-code = "less-specific-return-statement"
-message = 'Returned type `Illuminate\Database\Eloquent\Collection<int, Laragear\Dte\Models\SiiInboundDocument|Laragear\Dte\Models\SiiInboundDocument&static>|Illuminate\Support\Collection<int, stdClass>` is less specific than the declared return type `Illuminate\Database\Eloquent\Collection<int, Laragear\Dte\Models\SiiInboundDocument>` for function `Laragear\Dte\Console\Commands\RejectExpiringPhantomInvoicesCommand::queryExpiringPhantomInvoices`.'
+code = "array-to-int-cast"
+message = "Casting an array to int instead of counting its elements."
 count = 1
 
 [[issues]]
@@ -1617,12 +1215,6 @@ count = 1
 [[issues]]
 file = "src/Data/ReferenceData.php"
 code = "redundant-type-comparison"
-message = "Redundant condition: variable `$value` (type `string`) is already known to be `string`."
-count = 1
-
-[[issues]]
-file = "src/Data/ReferenceData.php"
-code = "redundant-type-comparison"
 message = "Redundant type assertion: `$value` is already `string`."
 count = 1
 
@@ -1635,7 +1227,7 @@ count = 1
 [[issues]]
 file = "src/Data/TrackStatus.php"
 code = "less-specific-return-statement"
-message = 'Returned type `Laragear\Dte\Data\TrackStatus` is less specific than the declared return type `laragear\dte\data\trackstatus&static` for function `Laragear\Dte\Data\TrackStatus::fromResponse`.'
+message = 'Returned type `Laragear\Dte\Data\TrackStatus` is less specific than the declared return type `Laragear\Dte\Data\TrackStatus&static` for function `Laragear\Dte\Data\TrackStatus::fromResponse`.'
 count = 1
 
 [[issues]]
@@ -1648,12 +1240,6 @@ count = 1
 file = "src/Data/TransportData.php"
 code = "redundant-logical-operation"
 message = "Redundant `||` operation: left operand is always false and right operand is evaluated."
-count = 1
-
-[[issues]]
-file = "src/Data/TransportData.php"
-code = "redundant-type-comparison"
-message = "Redundant condition: variable `$value` (type `string`) is already known to be `string`."
 count = 1
 
 [[issues]]
@@ -1682,8 +1268,8 @@ count = 1
 
 [[issues]]
 file = "src/Enums/Concerns/EnumHelpers.php"
-code = "invalid-array-element-key"
-message = "Invalid array key type."
+code = "mixed-array-index"
+message = "Possibly invalid array key type."
 count = 1
 
 [[issues]]
@@ -1730,13 +1316,13 @@ count = 1
 
 [[issues]]
 file = "src/Gateways/BoletaRestGateway.php"
-code = "redundant-logical-operation"
+code = "redundant-condition-given-docblock-type"
 message = "Redundant `&&` operation: left operand is always truthy and right operand is evaluated."
 count = 1
 
 [[issues]]
 file = "src/Gateways/BoletaRestGateway.php"
-code = "redundant-null-coalesce"
+code = "redundant-condition-given-docblock-type"
 message = "Redundant null coalesce: left-hand side can never be `null` or undefined."
 count = 1
 
@@ -1773,8 +1359,14 @@ count = 1
 [[issues]]
 file = "src/Gateways/SignedTokenRequestBuilder.php"
 code = "invalid-method-access"
-message = "Attempting to access a method on a non-object type (`false`)."
-count = 2
+message = "Attempting to call method `appendChild()` on type `DOMElement|false`, which can be `false`."
+count = 1
+
+[[issues]]
+file = "src/Gateways/SignedTokenRequestBuilder.php"
+code = "invalid-method-access"
+message = "Attempting to call method `setAttribute()` on type `DOMElement|false`, which can be `false`."
+count = 1
 
 [[issues]]
 file = "src/Gateways/SignedTokenRequestBuilder.php"
@@ -1797,7 +1389,7 @@ count = 3
 [[issues]]
 file = "src/Gateways/SignedTokenRequestBuilder.php"
 code = "possibly-false-argument"
-message = "Argument #3 of function `str_replace` is possibly `false`, but parameter type `array<array-key, string>|string` does not accept it."
+message = "Argument #3 of function `str_replace` is possibly `false`, but parameter type `array<('K.str_replace() extends array-key), Stringable|null|scalar>|string` does not accept it."
 count = 1
 
 [[issues]]
@@ -1815,7 +1407,7 @@ count = 1
 [[issues]]
 file = "src/Gateways/SoapGateway.php"
 code = "invalid-method-access"
-message = "Attempting to access a method on a non-object type (`false`)."
+message = "Attempting to call method `appendChild()` on type `DOMElement|false`, which can be `false`."
 count = 2
 
 [[issues]]
@@ -1881,7 +1473,7 @@ count = 1
 [[issues]]
 file = "src/Jobs/PollDteStatusJob.php"
 code = "possibly-false-operand"
-message = "Possibly false right operand used in string concatenation (type `false|string`)."
+message = "Possibly false right operand used in string concatenation (type `false|non-empty-string`)."
 count = 1
 
 [[issues]]
@@ -1911,7 +1503,7 @@ count = 1
 [[issues]]
 file = "src/Jobs/PollEnvelopeTrackIdJob.php"
 code = "possibly-false-operand"
-message = "Possibly false right operand used in string concatenation (type `false|string`)."
+message = "Possibly false right operand used in string concatenation (type `false|non-empty-string`)."
 count = 1
 
 [[issues]]
@@ -1930,12 +1522,6 @@ count = 1
 file = "src/Jobs/SendInterchangeEnvelopeJob.php"
 code = "possibly-null-property-access"
 message = "Attempting to access a property on a possibly `null` value."
-count = 1
-
-[[issues]]
-file = "src/Jobs/SendInterchangeEnvelopeJob.php"
-code = "too-many-arguments"
-message = 'Too many arguments provided for method `Illuminate\Database\Query\Builder::select`.'
 count = 1
 
 [[issues]]
@@ -1970,7 +1556,7 @@ count = 1
 
 [[issues]]
 file = "src/Mailbox/Drivers/GoogleWorkspaceDriver.php"
-code = "redundant-null-coalesce"
+code = "redundant-condition-given-docblock-type"
 message = "Redundant null coalesce: left-hand side can never be `null` or undefined."
 count = 2
 
@@ -2012,12 +1598,6 @@ count = 1
 
 [[issues]]
 file = "src/Mailbox/Drivers/Microsoft365Driver.php"
-code = "invalid-iterator"
-message = "The expression provided to `foreach` is not iterable. It resolved to type `mixed`, which is not iterable."
-count = 2
-
-[[issues]]
-file = "src/Mailbox/Drivers/Microsoft365Driver.php"
 code = "invalid-return-statement"
 message = 'Invalid return type for function `Laragear\Dte\Mailbox\Drivers\Microsoft365Driver::client`: expected `Microsoft\Graph\GraphServiceClient`, but found `Microsoft\Graph\GraphServiceClient|null`.'
 count = 1
@@ -2042,6 +1622,12 @@ count = 1
 
 [[issues]]
 file = "src/Mailbox/Drivers/Microsoft365Driver.php"
+code = "possibly-null-argument"
+message = 'Argument #1 of method `Microsoft\Graph\Generated\Users\Item\Messages\MessagesRequestBuilder::byMessageId` is possibly `null`, but parameter type `string` does not accept it.'
+count = 1
+
+[[issues]]
+file = "src/Mailbox/Drivers/Microsoft365Driver.php"
 code = "possibly-null-property-access"
 message = "Attempting to access a property on a possibly `null` value."
 count = 5
@@ -2062,12 +1648,12 @@ count = 6
 file = "src/Models/Concerns/HasCorrections.php"
 code = "non-existent-property"
 message = 'Property `$payload` does not exist on trait `Laragear\Dte\Models\Concerns\HasCorrections`.'
-count = 6
+count = 5
 
 [[issues]]
 file = "src/Models/Concerns/HasDocumentReplication.php"
 code = "less-specific-return-statement"
-message = 'Returned type `Laragear\Dte\Models\SiiDte` is less specific than the declared return type `laragear\dte\models\concerns\hasdocumentreplication&static` for function `Laragear\Dte\Models\Concerns\HasDocumentReplication::finalizeClonedDraft`.'
+message = 'Returned type `Laragear\Dte\Models\SiiDte` is less specific than the declared return type `Laragear\Dte\Models\Concerns\HasDocumentReplication&static` for function `Laragear\Dte\Models\Concerns\HasDocumentReplication::finalizeClonedDraft`.'
 count = 1
 
 [[issues]]
@@ -2077,16 +1663,10 @@ message = 'Property `$payload` does not exist on trait `Laragear\Dte\Models\Conc
 count = 2
 
 [[issues]]
-file = "src/Models/Concerns/HasDocumentReplication.php"
-code = "template-constraint-violation"
-message = "Argument type mismatch for template `TRelatedModel`."
-count = 1
-
-[[issues]]
 file = "src/Models/Concerns/HasDocumentType.php"
-code = "docblock-type-mismatch"
-message = 'Docblock return type `Illuminate\Database\Eloquent\Builder<Laragear\Dte\Models\Concerns\HasDocumentType&static>` is incompatible with native return type `Illuminate\Database\Eloquent\Builder`.'
-count = 9
+code = "invalid-template-parameter"
+message = 'Template argument for `Illuminate\Database\Eloquent\Builder` does not satisfy its constraint.'
+count = 27
 
 [[issues]]
 file = "src/Models/Concerns/HasRetries.php"
@@ -2096,9 +1676,9 @@ count = 2
 
 [[issues]]
 file = "src/Models/Concerns/HasSiiStatus.php"
-code = "docblock-type-mismatch"
-message = 'Docblock return type `Illuminate\Database\Eloquent\Builder<Laragear\Dte\Models\Concerns\HasSiiStatus&static>` is incompatible with native return type `Illuminate\Database\Eloquent\Builder`.'
-count = 3
+code = "invalid-template-parameter"
+message = 'Template argument for `Illuminate\Database\Eloquent\Builder` does not satisfy its constraint.'
+count = 9
 
 [[issues]]
 file = "src/Models/SiiAecCession.php"
@@ -2134,6 +1714,12 @@ count = 1
 file = "src/Models/SiiDte.php"
 code = "docblock-type-mismatch"
 message = "Docblock type mismatch for variable `$query`."
+count = 1
+
+[[issues]]
+file = "src/Models/SiiDte.php"
+code = "excess-template-parameter"
+message = 'Too many template arguments for `Laragear\Dte\Database\Factories\SiiDteFactory`: expected 0, but found 1.'
 count = 1
 
 [[issues]]
@@ -2301,6 +1887,12 @@ count = 1
 [[issues]]
 file = "src/Pdf/Ted/Pdf417Encoder.php"
 code = "possibly-invalid-argument"
+message = 'Possible argument type mismatch for argument #2 of `Laragear\Dte\Pdf\Ted\Pdf417Encoder::getPadding`: expected `int`, but possibly received `float|int`.'
+count = 1
+
+[[issues]]
+file = "src/Pdf/Ted/Pdf417Encoder.php"
+code = "possibly-invalid-argument"
 message = "Possible argument type mismatch for argument #2 of `array_chunk`: expected `positive-int`, but possibly received `int`."
 count = 1
 
@@ -2309,6 +1901,12 @@ file = "src/Pdf/Ted/Pdf417Encoder.php"
 code = "possibly-invalid-argument"
 message = "Possible argument type mismatch for argument #2 of `array_fill`: expected `non-negative-int`, but possibly received `int`."
 count = 1
+
+[[issues]]
+file = "src/Pdf/Ted/Pdf417Renderer.php"
+code = "invalid-argument"
+message = "Cannot unpack argument of type `null` because it is not an iterable type."
+count = 4
 
 [[issues]]
 file = "src/Pdf/Ted/Pdf417Renderer.php"
@@ -2323,15 +1921,15 @@ message = 'Possible argument type mismatch for argument #1 of `Laragear\Dte\Pdf\
 count = 5
 
 [[issues]]
-file = "src/Pdf/Ted/Pdf417Renderer.php"
-code = "too-few-arguments"
-message = 'Too few arguments provided for method `Laragear\Dte\Proxies\GDProxy::allocateColor`.'
-count = 4
+file = "src/Pdf/TedExtractor.php"
+code = "invalid-method-access"
+message = "Attempting to call method `item()` on type `DOMNodeList<DOMNameSpaceNode|DOMNode>|false`, which can be `false`."
+count = 1
 
 [[issues]]
 file = "src/Pdf/TedExtractor.php"
 code = "invalid-return-statement"
-message = 'Invalid return type for function `Laragear\Dte\Pdf\TedExtractor::extract`: expected `string`, but found `non-empty-array<array-key, string>|truthy-string`.'
+message = 'Invalid return type for function `Laragear\Dte\Pdf\TedExtractor::getTed`: expected `DOMNode`, but found `DOMNameSpaceNode|DOMNode`.'
 count = 1
 
 [[issues]]
@@ -2342,14 +1940,8 @@ count = 1
 
 [[issues]]
 file = "src/Pdf/TedExtractor.php"
-code = "invalid-return-statement"
-message = "Invalid return type for function `{closure:src/Pdf/TedExtractor.php:36:21}`: expected `string`, but found `array<array-key, string>|string`."
-count = 1
-
-[[issues]]
-file = "src/Pdf/TedExtractor.php"
-code = "nullable-return-statement"
-message = "Function `{closure:src/Pdf/TedExtractor.php:35:21}` is declared to return `string` but possibly returns a nullable value (inferred as `array<array-key, string>|null|string`)."
+code = "possibly-false-argument"
+message = "Argument #3 of function `preg_replace` is possibly `false`, but parameter type `array<('K.preg_replace() extends array-key), Stringable|null|scalar>|string` does not accept it."
 count = 1
 
 [[issues]]
@@ -2402,12 +1994,6 @@ count = 1
 
 [[issues]]
 file = "src/Proxies/OpenSslProxy.php"
-code = "invalid-return-statement"
-message = '''Invalid return type for function `Laragear\Dte\Proxies\OpenSslProxy::parsePem`: expected `array{'cert': string, 'extracerts'?: list<string>, 'pkey': string}`, but found `array{'cert': string, 'extracerts'?: non-empty-array<array-key, string>|non-empty-list<string>, 'pkey': string}`.'''
-count = 1
-
-[[issues]]
-file = "src/Proxies/OpenSslProxy.php"
 code = "less-specific-nested-return-statement"
 message = '''Returned type `array{'cert': string, 'extracerts'?: list<mixed>, 'pkey': string}` is less specific than the declared return type `array{'cert': string, 'extracerts'?: list<string>, 'pkey': string}` for function `Laragear\Dte\Proxies\OpenSslProxy::normalizeCertificates` due to nested 'mixed'.'''
 count = 1
@@ -2425,24 +2011,6 @@ message = "Redundant null coalesce: left-hand side can never be `null` or undefi
 count = 2
 
 [[issues]]
-file = "src/Proxies/OpenSslProxy.php"
-code = "redundant-type-comparison"
-message = "Redundant condition: variable `$metadata['validFrom_time_t']` (type `int`) is already known to be `int`."
-count = 2
-
-[[issues]]
-file = "src/Proxies/OpenSslProxy.php"
-code = "redundant-type-comparison"
-message = "Redundant condition: variable `$metadata['validTo_time_t']` (type `int`) is already known to be `int`."
-count = 1
-
-[[issues]]
-file = "src/Proxies/OpenSslProxy.php"
-code = "too-many-arguments"
-message = "Too many arguments provided for function `openssl_verify`."
-count = 1
-
-[[issues]]
 file = "src/Proxies/StreamProxy.php"
 code = "less-specific-return-statement"
 message = 'Returned type `array<array-key, mixed>|false` is less specific than the declared return type `array<int, null|string>|false|null` for function `Laragear\Dte\Proxies\StreamProxy::fgetcsv`.'
@@ -2456,9 +2024,15 @@ count = 1
 
 [[issues]]
 file = "src/Services/DteAuthenticityVerifier.php"
+code = "possible-method-access-on-null"
+message = "Attempting to call a method on `null`."
+count = 1
+
+[[issues]]
+file = "src/Services/DteAuthenticityVerifier.php"
 code = "possibly-null-property-access"
 message = "Attempting to access a property on a possibly `null` value."
-count = 1
+count = 2
 
 [[issues]]
 file = "src/Services/DteLifecycleService.php"
@@ -2480,8 +2054,14 @@ count = 1
 
 [[issues]]
 file = "src/Services/IecvService.php"
-code = "less-specific-return-statement"
-message = '''Returned type `('TModel.illuminate\database\eloquent\builder extends Illuminate\Database\Eloquent\Model)` is less specific than the declared return type `Laragear\Dte\Models\SiiIecv` for function `Laragear\Dte\Services\IecvService::persist`.'''
+code = "redundant-docblock-type"
+message = "Redundant docblock type for variable `$documents`."
+count = 1
+
+[[issues]]
+file = "src/Services/PackDtesService.php"
+code = "invalid-return-statement"
+message = 'Invalid return type for function `Laragear\Dte\Services\PackDtesService::groupByIssuerAndReceiver`: expected `Illuminate\Support\Collection<string, Illuminate\Support\Collection<int, Laragear\Dte\Models\SiiDte>>`, but found `Illuminate\Database\Eloquent\Collection<truthy-lowercase-non-decimal-int-string, Illuminate\Database\Eloquent\Collection<int, Laragear\Dte\Models\SiiDte>>`.'
 count = 1
 
 [[issues]]
@@ -2499,25 +2079,7 @@ count = 1
 [[issues]]
 file = "src/Services/PackDtesService.php"
 code = "less-specific-argument"
-message = 'Argument type mismatch for argument #1 of `Laragear\Dte\Services\PackDtesService::createEnvelope`: expected `Illuminate\Database\Eloquent\Collection<int, Laragear\Dte\Models\SiiDte>`, but provided type `Illuminate\Support\Collection<int, Laragear\Dte\Models\SiiDte>&static` is less specific.'
-count = 1
-
-[[issues]]
-file = "src/Services/PackDtesService.php"
-code = "less-specific-return-statement"
-message = '''Returned type `('TModel.illuminate\database\eloquent\builder extends Illuminate\Database\Eloquent\Model)` is less specific than the declared return type `Laragear\Dte\Models\SiiDteEnvelope` for function `Laragear\Dte\Services\PackDtesService::createEnvelopeInDatabase`.'''
-count = 1
-
-[[issues]]
-file = "src/Services/PackDtesService.php"
-code = "less-specific-return-statement"
-message = 'Returned type `Illuminate\Database\Eloquent\Collection<array-key, Illuminate\Database\Eloquent\Collection<int, mixed>&static>&static` is less specific than the declared return type `Illuminate\Support\Collection<string, Illuminate\Support\Collection<int, Laragear\Dte\Models\SiiDte>>` for function `Laragear\Dte\Services\PackDtesService::groupByIssuerAndReceiver`.'
-count = 1
-
-[[issues]]
-file = "src/Services/PackDtesService.php"
-code = "less-specific-return-statement"
-message = 'Returned type `Illuminate\Database\Eloquent\Collection<int, Laragear\Dte\Models\SiiDte|Laragear\Dte\Models\SiiDte&static>|Illuminate\Support\Collection<int, stdClass>` is less specific than the declared return type `Illuminate\Database\Eloquent\Collection<int, Laragear\Dte\Models\SiiDte>` for function `Laragear\Dte\Services\PackDtesService::fetchReadyDtes`.'
+message = 'Argument type mismatch for argument #1 of `Laragear\Dte\Services\PackDtesService::createEnvelope`: expected `Illuminate\Database\Eloquent\Collection<int, Laragear\Dte\Models\SiiDte>`, but provided type `Illuminate\Support\Collection<int, Laragear\Dte\Models\SiiDte>` is less specific.'
 count = 1
 
 [[issues]]
@@ -2528,15 +2090,27 @@ count = 2
 
 [[issues]]
 file = "src/Services/PackDtesService.php"
+code = "missing-template-parameter"
+message = 'Too few template arguments for `Illuminate\Support\Collection`: expected at least 2, but found 1.'
+count = 3
+
+[[issues]]
+file = "src/Services/PackDtesService.php"
 code = "possible-method-access-on-null"
 message = "Attempting to call a method on `null`."
-count = 3
+count = 4
 
 [[issues]]
 file = "src/Services/PackDtesService.php"
 code = "possibly-null-property-access"
 message = "Attempting to access a property on a possibly `null` value."
-count = 2
+count = 3
+
+[[issues]]
+file = "src/Services/PackDtesService.php"
+code = "redundant-docblock-type"
+message = "Redundant docblock type for variable `$chunk`."
+count = 1
 
 [[issues]]
 file = "src/Services/TotalsCalculator.php"
@@ -2559,7 +2133,7 @@ count = 2
 [[issues]]
 file = "src/Testing/DteFake.php"
 code = "invalid-property-access"
-message = "Attempting to access a property on a non-object type (`int`)."
+message = 'Attempting to access property `$value` on type `enum(Laragear\Dte\Enums\DteType)|int`, which can be `int`.'
 count = 2
 
 [[issues]]
@@ -2571,32 +2145,8 @@ count = 1
 [[issues]]
 file = "src/Testing/DteFake.php"
 code = "possibly-null-array-index"
-message = "Possibly using `null` as an array index to access elementof variable $all."
+message = "Possibly using `null` as an array index to access element of variable $all."
 count = 1
-
-[[issues]]
-file = "src/Testing/Fakes/FakeCreditNoteBuilder.php"
-code = "incompatible-return-type"
-message = 'Return type `array<array-key, Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Testing\Fakes\FakeCreditNoteBuilder::references()` is incompatible with parent return type `list<Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Builders\DocumentBuilder::references()`'
-count = 1
-
-[[issues]]
-file = "src/Testing/Fakes/FakeDebitNoteBuilder.php"
-code = "incompatible-return-type"
-message = 'Return type `array<array-key, Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Testing\Fakes\FakeDebitNoteBuilder::references()` is incompatible with parent return type `list<Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Builders\DocumentBuilder::references()`'
-count = 1
-
-[[issues]]
-file = "src/Testing/Fakes/FakeDispatchGuideBuilder.php"
-code = "incompatible-return-type"
-message = 'Return type `array<array-key, Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Testing\Fakes\FakeDispatchGuideBuilder::references()` is incompatible with parent return type `list<Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Builders\DocumentBuilder::references()`'
-count = 1
-
-[[issues]]
-file = "src/Testing/Fakes/FakeDocumentBuilder.php"
-code = "invalid-argument"
-message = 'Invalid argument type for argument #1 of `Laragear\Dte\Events\DteCreating::__construct`: expected `Laragear\Dte\Builders\DocumentBuilder`, but found `$this(Laragear\Dte\Testing\Fakes\FakeDocumentBuilder)`.'
-count = 2
 
 [[issues]]
 file = "src/Testing/Fakes/FakeDocumentBuilder.php"
@@ -2624,6 +2174,18 @@ count = 2
 
 [[issues]]
 file = "src/Testing/Fakes/FakeDocumentBuilder.php"
+code = "possibly-invalid-argument"
+message = '''Possible argument type mismatch for argument #1 of `Illuminate\Database\Eloquent\Model::fill`: expected `array<string, mixed>`, but possibly received `array{'status': enum(Laragear\Dte\Enums\DteStatus), ...<non-negative-int|string, mixed>}`.'''
+count = 1
+
+[[issues]]
+file = "src/Testing/Fakes/FakeDocumentBuilder.php"
+code = "possibly-invalid-argument"
+message = 'Possible argument type mismatch for argument #1 of `Laragear\Dte\Events\DteCreating::__construct`: expected `Laragear\Dte\Builders\DocumentBuilder`, but possibly received `$this(Laragear\Dte\Testing\Fakes\FakeDocumentBuilder)`.'
+count = 2
+
+[[issues]]
+file = "src/Testing/Fakes/FakeDocumentBuilder.php"
 code = "possibly-non-existent-method"
 message = "Call to documented magic method `attributes()` on a class that may not handle it."
 count = 2
@@ -2643,37 +2205,25 @@ count = 2
 [[issues]]
 file = "src/Testing/Fakes/FakeDocumentBuilder.php"
 code = "possibly-null-array-index"
-message = 'Possibly using `null` as an array index to access elementof variable laragear\dte\testing\fakes\fakedocumentbuilder::$created.'
-count = 1
-
-[[issues]]
-file = "src/Testing/Fakes/FakeInvoiceBuilder.php"
-code = "incompatible-return-type"
-message = 'Return type `array<array-key, Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Testing\Fakes\FakeInvoiceBuilder::references()` is incompatible with parent return type `list<Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Builders\DocumentBuilder::references()`'
-count = 1
-
-[[issues]]
-file = "src/Testing/Fakes/FakeInvoiceLiquidationBuilder.php"
-code = "incompatible-return-type"
-message = 'Return type `array<array-key, Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Testing\Fakes\FakeInvoiceLiquidationBuilder::references()` is incompatible with parent return type `list<Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Builders\DocumentBuilder::references()`'
-count = 1
-
-[[issues]]
-file = "src/Testing/Fakes/FakePurchaseInvoiceBuilder.php"
-code = "incompatible-return-type"
-message = 'Return type `array<array-key, Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Testing\Fakes\FakePurchaseInvoiceBuilder::references()` is incompatible with parent return type `list<Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Builders\DocumentBuilder::references()`'
-count = 1
-
-[[issues]]
-file = "src/Testing/Fakes/FakeReceiptBuilder.php"
-code = "incompatible-return-type"
-message = 'Return type `array<array-key, Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Testing\Fakes\FakeReceiptBuilder::references()` is incompatible with parent return type `list<Laragear\Dte\Data\ReferenceData>` of `Laragear\Dte\Builders\DocumentBuilder::references()`'
+message = "Possibly using `null` as an array index to access element of variable static::$created."
 count = 1
 
 [[issues]]
 file = "src/Testing/Fakes/FakesBuilder.php"
-code = "less-specific-return-statement"
-message = 'Returned type `Illuminate\Foundation\Application` is less specific than the declared return type `Laragear\Dte\Testing\Fakes\FakeDocumentBuilder|laragear\dte\testing\fakes\fakesbuilder&static` for function `Laragear\Dte\Testing\Fakes\FakesBuilder::fake`.'
+code = "impossible-assignment"
+message = "Invalid assignment: the right-hand side has type `never` and cannot produce a value."
+count = 1
+
+[[issues]]
+file = "src/Testing/Fakes/FakesBuilder.php"
+code = "no-value"
+message = "Argument #1 passed to function `app` has type `never`, meaning it cannot produce a value."
+count = 1
+
+[[issues]]
+file = "src/Testing/Fakes/FakesBuilder.php"
+code = "no-value"
+message = 'Argument #1 passed to method `Illuminate\Container\Container::forgetInstance` has type `never`, meaning it cannot produce a value.'
 count = 1
 
 [[issues]]
@@ -2695,21 +2245,15 @@ message = 'Static property `$fakeClass` does not exist on trait `Laragear\Dte\Te
 count = 2
 
 [[issues]]
-file = "src/Testing/Fakes/FakesBuilder.php"
-code = "null-argument"
-message = 'Argument #1 of method `Illuminate\Container\Container::forgetInstance` is `null`, but parameter type `string` does not accept it.'
+file = "src/Testing/InteractsWithDigitalCertificates.php"
+code = "invalid-method-access"
+message = 'Attempting to call method `isEqual()` on type `Laragear\Rut\Rut|int|string`, which can be `int`.'
 count = 1
 
 [[issues]]
 file = "src/Testing/InteractsWithDigitalCertificates.php"
 code = "invalid-method-access"
-message = "Attempting to access a method on a non-object type (`int`)."
-count = 1
-
-[[issues]]
-file = "src/Testing/InteractsWithDigitalCertificates.php"
-code = "invalid-method-access"
-message = "Attempting to access a method on a non-object type (`string`)."
+message = 'Attempting to call method `isEqual()` on type `Laragear\Rut\Rut|int|string`, which can be `string`.'
 count = 1
 
 [[issues]]
@@ -2734,6 +2278,12 @@ count = 2
 file = "src/Testing/InteractsWithDigitalCertificates.php"
 code = "possibly-null-argument"
 message = 'Argument #1 of method `Laragear\Dte\Certificate\DigitalCertificate::__construct` is possibly `null`, but parameter type `string` does not accept it.'
+count = 1
+
+[[issues]]
+file = "src/Testing/InteractsWithSiiDte.php"
+code = "invalid-return-statement"
+message = 'Invalid return type for function `Laragear\Dte\Testing\InteractsWithSiiDte::fakeDte`: expected `Laragear\Dte\Testing\DteFake`, but found `Laragear\Dte\Testing\DteFake|null`.'
 count = 1
 
 [[issues]]
@@ -2840,6 +2390,12 @@ count = 1
 
 [[issues]]
 file = "src/Testing/InteractsWithSiiDte.php"
+code = "nullable-return-statement"
+message = 'Function `Laragear\Dte\Testing\InteractsWithSiiDte::fakeDte` is declared to return `Laragear\Dte\Testing\DteFake` but possibly returns a nullable value (inferred as `Laragear\Dte\Testing\DteFake|null`).'
+count = 1
+
+[[issues]]
+file = "src/Testing/InteractsWithSiiDte.php"
 code = "possible-method-access-on-null"
 message = "Attempting to call a method on `null`."
 count = 4
@@ -2857,18 +2413,6 @@ message = "Argument type mismatch for template `TBuilder`."
 count = 7
 
 [[issues]]
-file = "src/Testing/InteractsWithSiiDte.php"
-code = "too-few-arguments"
-message = 'Too few arguments provided for method `Laragear\Dte\Data\Item::make`.'
-count = 1
-
-[[issues]]
-file = "src/Testing/InteractsWithSiiDte.php"
-code = "unknown-iterator-type"
-message = "Cannot determine the type of the expression provided to `foreach`."
-count = 1
-
-[[issues]]
 file = "src/Validation/Rules/SiiCertificate.php"
 code = "possibly-invalid-argument"
 message = "Possible argument type mismatch for argument #1 of `Closure`: expected `string`, but possibly received `array<array-key, mixed>|string`."
@@ -2876,7 +2420,7 @@ count = 1
 
 [[issues]]
 file = "src/Validation/SiiCertificateValidator.php"
-code = "impossible-condition"
+code = "docblock-type-contradiction"
 message = "This condition (type `false`) will always evaluate to false."
 count = 1
 
@@ -2895,8 +2439,14 @@ count = 1
 [[issues]]
 file = "src/Xml/TimbreSigner.php"
 code = "invalid-method-access"
-message = "Attempting to access a method on a non-object type (`false`)."
-count = 3
+message = "Attempting to call method `appendChild()` on type `DOMElement|false`, which can be `false`."
+count = 2
+
+[[issues]]
+file = "src/Xml/TimbreSigner.php"
+code = "invalid-method-access"
+message = "Attempting to call method `setAttribute()` on type `DOMElement|false`, which can be `false`."
+count = 1
 
 [[issues]]
 file = "src/Xml/TimbreSigner.php"
@@ -2913,13 +2463,7 @@ count = 1
 [[issues]]
 file = "src/Xml/TimbreSigner.php"
 code = "less-specific-nested-argument-type"
-message = "Argument type mismatch for argument #3 of `preg_replace`: expected `array<array-key, string>|string`, but provided type `array<array-key, mixed>|false|string` is less specific."
-count = 1
-
-[[issues]]
-file = "src/Xml/TimbreSigner.php"
-code = "nullable-return-statement"
-message = 'Function `Laragear\Dte\Xml\TimbreSigner::flatten` is declared to return `string` but possibly returns a nullable value (inferred as `array<array-key, string>|null|string`).'
+message = "Argument type mismatch for argument #3 of `preg_replace`: expected `array<array-key, Stringable|null|scalar>|string`, but provided type `array<array-key, mixed>|false|string` is less specific."
 count = 1
 
 [[issues]]
@@ -2931,7 +2475,13 @@ count = 1
 [[issues]]
 file = "src/Xml/TimbreSigner.php"
 code = "possibly-false-argument"
-message = "Argument #3 of function `preg_replace` is possibly `false`, but parameter type `array<array-key, string>|string` does not accept it."
+message = "Argument #1 of function `mb_convert_encoding` is possibly `false`, but parameter type `array<array-key, mixed>|string` does not accept it."
+count = 1
+
+[[issues]]
+file = "src/Xml/TimbreSigner.php"
+code = "possibly-false-argument"
+message = "Argument #3 of function `preg_replace` is possibly `false`, but parameter type `array<array-key, Stringable|null|scalar>|string` does not accept it."
 count = 1
 
 [[issues]]
@@ -2960,8 +2510,20 @@ count = 1
 
 [[issues]]
 file = "src/Xml/XmlSigner.php"
+code = "invalid-method-access"
+message = "Attempting to call method `item()` on type `DOMNodeList<DOMNameSpaceNode|DOMNode>|false`, which can be `false`."
+count = 1
+
+[[issues]]
+file = "src/Xml/XmlSigner.php"
 code = "invalid-return-statement"
 message = 'Invalid return type for function `Laragear\Dte\Xml\XmlSigner::signString`: expected `string`, but found `false|string`.'
+count = 1
+
+[[issues]]
+file = "src/Xml/XmlSigner.php"
+code = "less-specific-argument"
+message = 'Argument type mismatch for argument #1 of `Laragear\Dte\Xml\XmlSigner::sign`: expected `DOMElement`, but provided type `DOMNameSpaceNode|DOMNode` is less specific.'
 count = 1
 
 [[issues]]
@@ -2984,6 +2546,84 @@ count = 1
 
 [[issues]]
 file = "src/Xml/XmlValidator.php"
+code = "invalid-method-access"
+message = "Attempting to call method `item()` on type `DOMNodeList<DOMNameSpaceNode|DOMNode>|false`, which can be `false`."
+count = 7
+
+[[issues]]
+file = "src/Xml/XmlValidator.php"
+code = "non-existent-method"
+message = "Method `C14N` does not exist on type `DOMNameSpaceNode`."
+count = 2
+
+[[issues]]
+file = "src/Xml/XmlValidator.php"
+code = "non-existent-method"
+message = "Method `getAttribute` does not exist on type `DOMNameSpaceNode`."
+count = 1
+
+[[issues]]
+file = "src/Xml/XmlValidator.php"
+code = "non-existent-method"
+message = "Method `getAttribute` does not exist on type `DOMNode`."
+count = 1
+
+[[issues]]
+file = "src/Xml/XmlValidator.php"
+code = "non-existent-property"
+message = "Property `$textContent` does not exist on class `DOMNameSpaceNode`."
+count = 2
+
+[[issues]]
+file = "src/Xml/XmlValidator.php"
 code = "possible-method-access-on-null"
 message = "Attempting to call a method on `null`."
 count = 2
+
+[[issues]]
+file = "src/Xml/XmlValidator.php"
+code = "possibly-false-argument"
+message = "Argument #1 of function `sha1` is possibly `false`, but parameter type `string` does not accept it."
+count = 1
+
+[[issues]]
+file = "src/Xml/XmlValidator.php"
+code = "possibly-false-argument"
+message = 'Argument #1 of method `Laragear\Dte\Proxies\OpenSslProxy::verify` is possibly `false`, but parameter type `string` does not accept it.'
+count = 1
+
+[[issues]]
+file = "src/Xml/XmlValidator.php"
+code = "possibly-invalid-argument"
+message = 'Possible argument type mismatch for argument #1 of `Laragear\Dte\Xml\XmlValidator::extractX509Cert`: expected `DOMNode`, but possibly received `DOMNameSpaceNode|DOMNode`.'
+count = 1
+
+[[issues]]
+file = "src/Xml/XmlValidator.php"
+code = "possibly-invalid-argument"
+message = "Possible argument type mismatch for argument #2 of `DOMXPath::query`: expected `DOMNode|null`, but possibly received `DOMNameSpaceNode|DOMNode`."
+count = 1
+
+[[issues]]
+file = "src/Xml/XmlValidator.php"
+code = "possibly-invalid-argument"
+message = 'Possible argument type mismatch for argument #2 of `Laragear\Dte\Xml\XmlValidator::verifyDigest`: expected `DOMNode`, but possibly received `DOMNameSpaceNode|DOMNode`.'
+count = 1
+
+[[issues]]
+file = "src/Xml/XmlValidator.php"
+code = "possibly-invalid-argument"
+message = 'Possible argument type mismatch for argument #2 of `Laragear\Dte\Xml\XmlValidator::verifySignatureValue`: expected `DOMNode`, but possibly received `DOMNameSpaceNode|DOMNode`.'
+count = 1
+
+[[issues]]
+file = "src/Xml/XmlValidator.php"
+code = "possibly-null-argument"
+message = "Argument #1 of function `trim` is possibly `null`, but parameter type `string` does not accept it."
+count = 1
+
+[[issues]]
+file = "src/Xml/XmlValidator.php"
+code = "possibly-null-property-access"
+message = "Attempting to access a property on a possibly `null` value."
+count = 1

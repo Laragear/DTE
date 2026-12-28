@@ -147,4 +147,20 @@ class DteFakeTest extends TestCase
         $fake = new DteFake;
         $fake->assertCreatedFor(DteType::Invoice, 3);
     }
+
+    public function test_assert_created_for_reports_an_integer_type(): void
+    {
+        $this->expectException(AssertionFailedError::class);
+        $this->expectExceptionMessageIs('No documents of type 33 were created.');
+
+        (new DteFake)->assertCreatedFor(33);
+    }
+
+    public function test_assert_created_for_reports_an_integer_type_on_count_mismatch(): void
+    {
+        $this->expectException(AssertionFailedError::class);
+        $this->expectExceptionMessageIs('Expected 1 documents of type 33 to be created, but 0 were created.');
+
+        (new DteFake)->assertCreatedFor(33, 1);
+    }
 }

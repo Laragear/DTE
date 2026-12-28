@@ -153,6 +153,7 @@ class IecvPurchasesBuilder
         $grouped = [];
 
         foreach ($entries as $entry) {
+            /** @var int $typeKey */
             $typeKey = $entry->documentType instanceof DteType
                 ? $entry->documentType->value
                 : $entry->documentType;
@@ -171,13 +172,14 @@ class IecvPurchasesBuilder
             }
 
             $amounts = $this->computeEntryAmounts($entry);
+            $common = (int) $entry->ivaCommonUse;
             $grouped[$typeKey]['count']++;
             $grouped[$typeKey]['exempt'] += $entry->amountExempt;
             $grouped[$typeKey]['net'] += $entry->amountNet;
             $grouped[$typeKey]['taxes'] += $amounts['taxes'];
             $grouped[$typeKey]['total'] += $amounts['total'];
-            $grouped[$typeKey]['common_count'] += (int) $entry->ivaCommonUse;
-            $grouped[$typeKey]['common_taxes'] += $entry->ivaCommonUse ? $amounts['taxes'] : 0;
+            $grouped[$typeKey]['common_count'] += $common;
+            $grouped[$typeKey]['common_taxes'] += $common * $amounts['taxes'];
         }
 
         return $grouped;

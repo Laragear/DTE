@@ -25,7 +25,8 @@ class ZbatesonMimeMessageParser implements MimeMessageParser
             $parts[] = new MimePart(
                 $part->getContentType(),
                 $part->getFilename(),
-                $part->getContent(),
+                // Binary, not getContent(): converting to UTF-8 would contradict the XML's own encoding declaration.
+                $part->getBinaryContentStream()?->getContents(),
             );
         }
 

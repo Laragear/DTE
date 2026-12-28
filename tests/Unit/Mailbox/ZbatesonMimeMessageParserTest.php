@@ -41,6 +41,17 @@ class ZbatesonMimeMessageParserTest extends TestCase
         static::assertSame('<?xml version="1.0"?><DTE></DTE>', $parts[0]->content);
     }
 
+    public function test_keeps_the_attachment_bytes_in_their_declared_encoding(): void
+    {
+        $xml = mb_convert_encoding('<?xml version="1.0" encoding="ISO-8859-1"?><DTE>Ñandú</DTE>', 'ISO-8859-1', 'UTF-8');
+
+        $message = (new ZbatesonMimeMessageParser)->parse(
+            $this->multipart($xml, 'text/xml; charset=ISO-8859-1', 'envio.xml'),
+        );
+
+        static::assertSame($xml, $message->getParts()[0]->content);
+    }
+
     public function test_maps_the_text_body(): void
     {
         $parser = new ZbatesonMimeMessageParser;

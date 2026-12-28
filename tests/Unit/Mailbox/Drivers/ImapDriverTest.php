@@ -22,6 +22,9 @@ if (! defined('SE_UID')) {
 if (! defined('FT_UID')) {
     define('FT_UID', 1);
 }
+if (! defined('FT_PEEK')) {
+    define('FT_PEEK', 2);
+}
 if (! defined('ST_UID')) {
     define('ST_UID', 1);
 }
@@ -59,6 +62,32 @@ class ImapDriverTest extends TestCase
         return $this->app->make(ImapDriver::class);
     }
 
+    public function test_decodes_a_mime_attachment(): void
+    {
+        $connection = $this->fakeConnection();
+
+        $header = "Content-Type: multipart/mixed; boundary=b\r\nMIME-Version: 1.0\r\n\r\n";
+        $body = "--b\r\nContent-Type: application/xml\r\nContent-Disposition: attachment; filename=dte.xml\r\n"
+            ."Content-Transfer-Encoding: base64\r\n\r\n"
+            .base64_encode('<?xml version="1.0"?><EnvioDTE></EnvioDTE>')."\r\n--b--\r\n";
+
+        $this->mock(ImapProxy::class, static function (MockInterface $mock) use ($connection, $header, $body): void {
+            $mock->expects('open')->andReturn($connection);
+            $mock->expects('search')->andReturn([10]);
+            $mock->allows('msgno')->andReturn(1);
+            $mock->allows('headerinfo')->andReturn((object) ['message_id' => 'msg-10']);
+            $mock->allows('fetchheader')->andReturn($header);
+            $mock->allows('body')->andReturn($body);
+            $mock->expects('close');
+        });
+
+        $this->mock(MailerContract::class);
+
+        $emails = iterator_to_array($this->makeDriver()->unread());
+
+        static::assertSame('<?xml version="1.0"?><EnvioDTE></EnvioDTE>', $emails[0]->xmlAttachment);
+    }
+
     public function test_yields_unread_emails_and_extracts_xml(): void
     {
         $connection = $this->fakeConnection();
@@ -74,9 +103,15 @@ class ImapDriverTest extends TestCase
                 ->with($connection, 'UNSEEN', SE_UID)
                 ->andReturn([10, 11, 12]);
 
+            // Sequence numbers differ from UIDs.
+            foreach ([10 => 1, 11 => 2, 12 => 3] as $uid => $number) {
+                $mock->expects('msgno')->with($connection, $uid)->andReturn($number);
+                $mock->expects('fetchheader')->with($connection, $uid, FT_UID)->andReturn("Subject: x\r\n\r\n");
+            }
+
             $mock
                 ->expects('headerinfo')
-                ->with($connection, 10)
+                ->with($connection, 1)
                 ->andReturn((object) [
                     'message_id' => 'msg-10',
                     'subject' => 'Factura 10',
@@ -85,12 +120,12 @@ class ImapDriverTest extends TestCase
 
             $mock
                 ->expects('body')
-                ->with($connection, 10, FT_UID)
+                ->with($connection, 10, FT_UID | FT_PEEK)
                 ->andReturn("Some text\n\n<?xml version=\"1.0\"?><EnvioDTE></EnvioDTE>");
 
             $mock
                 ->expects('headerinfo')
-                ->with($connection, 11)
+                ->with($connection, 2)
                 ->andReturn((object) [
                     'message_id' => 'msg-11',
                     'subject' => 'Factura 11',
@@ -98,11 +133,11 @@ class ImapDriverTest extends TestCase
 
             $mock
                 ->expects('body')
-                ->with($connection, 11, FT_UID)
+                ->with($connection, 11, FT_UID | FT_PEEK)
                 ->andReturn("Some text\n\n".base64_encode('<?xml version="1.0"?><EnvioDTE></EnvioDTE>'));
 
-            $mock->expects('headerinfo')->with($connection, 12)->andReturn(false);
-            $mock->expects('body')->with($connection, 12, FT_UID)->andReturn(false);
+            $mock->expects('headerinfo')->with($connection, 3)->andReturn(false);
+            $mock->expects('body')->with($connection, 12, FT_UID | FT_PEEK)->andReturn(false);
 
             $mock->expects('close')->with($connection);
         });
@@ -136,8 +171,13 @@ class ImapDriverTest extends TestCase
 
             $mock
                 ->expects('search')
-                ->with($connection, 'HEADER Message-ID msg-10', SE_UID)
-                ->andReturn([10]);
+                ->with($connection, 'UNSEEN TEXT "<msg-10>"', SE_UID)
+                ->andReturn([10, 11]);
+
+            $mock->allows('msgno')->andReturnArg(1);
+            // The second message only quotes the ID in its text.
+            $mock->allows('headerinfo')->with($connection, 10)->andReturn((object) ['message_id' => ' <msg-10>']);
+            $mock->allows('headerinfo')->with($connection, 11)->andReturn((object) ['message_id' => '<reply>']);
 
             $mock
                 ->expects('setflag_full')
@@ -150,7 +190,19 @@ class ImapDriverTest extends TestCase
 
         $driver = $this->makeDriver();
 
-        $driver->markAsRead(new InboundEmailData('msg-10', '', '', ''));
+        $driver->markAsRead(new InboundEmailData('<msg-10>', '', '', ''));
+    }
+
+    public function test_marks_nothing_without_a_message_id(): void
+    {
+        $this->mock(ImapProxy::class, static function (MockInterface $mock): void {
+            $mock->expects('open')->never();
+            $mock->expects('setflag_full')->never();
+        });
+
+        $this->mock(MailerContract::class);
+
+        $this->makeDriver()->markAsRead(new InboundEmailData('', '', '', ''));
     }
 
     public function test_throws_exception_on_connection_failure(): void
@@ -178,6 +230,8 @@ class ImapDriverTest extends TestCase
             $mock->expects('open')->andReturn($connection);
 
             $mock->expects('search')->andReturn([10, 11]);
+            $mock->allows('msgno')->andReturnArg(1);
+            $mock->allows('fetchheader')->andReturn("Subject: x\r\n\r\n");
             $mock->expects('close')->with($connection);
 
             $mock
@@ -191,7 +245,7 @@ class ImapDriverTest extends TestCase
 
             $mock
                 ->expects('body')
-                ->with($connection, 10, SE_UID)
+                ->with($connection, 10, FT_UID | FT_PEEK)
                 ->andReturn('plain text email without xml');
 
             $mock
@@ -205,7 +259,7 @@ class ImapDriverTest extends TestCase
 
             $mock
                 ->expects('body')
-                ->with($connection, 11, FT_UID)
+                ->with($connection, 11, FT_UID | FT_PEEK)
                 ->andReturn(base64_encode('plain text without xml tag'));
         });
 

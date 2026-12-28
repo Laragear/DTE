@@ -4,6 +4,7 @@ namespace Tests\Unit\Casts;
 
 use Laragear\Dte\Casts\DteCommissions;
 use Laragear\Dte\Casts\DteEmissionGeoref;
+use Laragear\Dte\Casts\DteGlobalModifiers;
 use Laragear\Dte\Casts\DteHeaderIdDoc;
 use Laragear\Dte\Casts\DteHeaderOtherCurrency;
 use Laragear\Dte\Casts\DteSubtotals;

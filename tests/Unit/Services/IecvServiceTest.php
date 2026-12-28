@@ -114,6 +114,24 @@ class IecvServiceTest extends DatabaseTestCase
         static::assertSame(IecvStatus::Failed, SiiIecv::query()->sole()->status);
     }
 
+    public function test_marks_the_book_as_failed_when_generation_throws(): void
+    {
+        $dte = SiiDte::factory()->create();
+
+        $generator = $this->mock(IecvGenerator::class);
+        $generator->expects('generateSales')->andThrow(new RuntimeException('Signing failed'));
+
+        try {
+            $this->makeService($generator)->sendSales(
+                $dte->issuer_rut, collect([$dte]), '2026-09', '2026-08-24', 0, $dte->issuer_rut
+            );
+        } catch (RuntimeException) {
+            // Expected: the generation failed.
+        }
+
+        static::assertSame(IecvStatus::Failed, SiiIecv::query()->sole()->status);
+    }
+
     public function test_send_purchases_persists_and_uploads_the_book(): void
     {
         $issuer = Rut::parse('76123456-0');

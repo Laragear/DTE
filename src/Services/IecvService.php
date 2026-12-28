@@ -2,6 +2,7 @@
 
 namespace Laragear\Dte\Services;
 
+use Closure;
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
@@ -88,9 +89,9 @@ class IecvService
         $book = $this->persist($issuer, $senderRut, IecvType::Sales, $period, $resolutionDate, $resolutionNumber);
         $book->update(['status' => IecvStatus::Building]);
 
-        $xml = $this->generator->generateSales(
+        $xml = $this->generate($book, fn (): string => $this->generator->generateSales(
             $issuer, $dtes, $period, $resolutionDate, $resolutionNumber, $senderRut, $properties
-        );
+        ));
 
         return $this->dispatch($book, $xml, $dtes);
     }
@@ -119,13 +120,29 @@ class IecvService
         $book = $this->persist($issuer, $senderRut, IecvType::Purchases, $period, $resolutionDate, $resolutionNumber);
         $book->update(['status' => IecvStatus::Building]);
 
-        $xml = $this->generator->generatePurchases(
+        $xml = $this->generate($book, fn (): string => $this->generator->generatePurchases(
             $issuer, $entries, $period, $resolutionDate, $resolutionNumber, $senderRut, $properties
-        );
+        ));
 
         // Purchase entries carry their own RUTs, so the documents to link are
         // resolved from the entries rather than from a collection of models.
         return $this->dispatch($book, $xml, $this->documentsFor($entries, $period));
+    }
+
+    /**
+     * Build the book XML, marking the book as failed so it does not block the period.
+     *
+     * @param  Closure(): string  $build
+     */
+    protected function generate(SiiIecv $book, Closure $build): string
+    {
+        try {
+            return $build();
+        } catch (Throwable $e) {
+            $book->update(['status' => IecvStatus::Failed]);
+
+            throw $e;
+        }
     }
 
     /**

@@ -4,6 +4,7 @@ namespace Tests\Unit\Casts;
 
 use Laragear\Dte\Casts\DteCommissions;
 use Laragear\Dte\Casts\DteEmissionGeoref;
+use Laragear\Dte\Casts\DteGlobalModifiers;
 use Laragear\Dte\Casts\DteHeaderIdDoc;
 use Laragear\Dte\Casts\DteHeaderOtherCurrency;
 use Laragear\Dte\Casts\DteSubtotals;
@@ -127,6 +128,18 @@ class DteBlockXmlTest extends TestCase
         static::assertStringContainsString('<ValComNeto>500</ValComNeto>', $xml);
         static::assertStringContainsString('<ValComExe>0</ValComExe>', $xml);
         static::assertStringContainsString('<ValComIVA>95</ValComIVA>', $xml);
+    }
+
+    public function test_global_modifier_gloss_is_cut_by_characters(): void
+    {
+        $writer = new XMLWriter;
+        $writer->openMemory();
+
+        DteGlobalModifiers::make([
+            'items' => [['type' => 'D', 'value_type' => '%', 'value' => 1, 'description' => str_repeat('a', 44).'ñandú']],
+        ])->toXml($writer);
+
+        static::assertStringContainsString('<GlosaDR>'.str_repeat('a', 44).'ñ</GlosaDR>', $writer->outputMemory());
     }
 
     public function test_emission_georef_appends_the_geo_ref_block(): void

@@ -155,13 +155,9 @@ class PdfBuilder implements Responsable
             ?? $this->config->get('dte.pdf.views.'.$this->dte->document_type->value)
             ?? $this->config->get('dte.pdf.views.default');
 
-        $xml = $this->dte->payload?->xml;
+        $this->compileIfPending();
 
-        // PDFs render from the signed XML; pending documents compile inline first.
-        if (! is_string($xml) && $this->dte->payload !== null && $this->dte->status->isCompilable()) {
-            $this->dte = $this->compile->forDte($this->dte);
-            $xml = $this->dte->payload?->xml;
-        }
+        $xml = $this->dte->payload?->xml;
 
         $xml ?? throw new InvalidArgumentException('The DTE must have an XML payload to generate a PDF.');
 
@@ -184,6 +180,16 @@ class PdfBuilder implements Responsable
     }
 
     /**
+     * Compile a pending document, as PDFs render from the signed XML.
+     */
+    protected function compileIfPending(): void
+    {
+        if (! is_string($this->dte->payload?->xml) && $this->dte->payload !== null && $this->dte->status->isCompilable()) {
+            $this->dte = $this->compile->forDte($this->dte);
+        }
+    }
+
+    /**
      * Resolve the disk and path for this DTE's PDF.
      *
      * @return array{disk: string, path: string}
@@ -203,6 +209,9 @@ class PdfBuilder implements Responsable
      */
     public function generate(): PdfData
     {
+        // The folio is part of the file name and is assigned on compilation.
+        $this->compileIfPending();
+
         ['disk' => $disk, 'path' => $path] = $this->resolveDiskAndPath();
 
         $storage = $this->storage->disk($disk);
@@ -227,6 +236,8 @@ class PdfBuilder implements Responsable
      */
     public function download(?string $name = null, array $headers = []): SpatiePdfBuilder|FakePdfBuilder
     {
+        $this->compileIfPending();
+
         return $this->resolveSpatieBuilder()->headers($headers)->download($name ?? $this->uniqueName('.pdf'));
     }
 

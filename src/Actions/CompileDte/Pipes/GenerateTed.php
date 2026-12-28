@@ -133,7 +133,9 @@ class GenerateTed
      */
     protected function element(DOMElement $parent, string $name, string|int|null $value): DOMElement
     {
-        $element = $parent->ownerDocument->createElement($name, (string) $value);
+        $element = $parent->ownerDocument->createElement($name);
+        // As a text node, so "&" is escaped instead of dropped.
+        $element->appendChild($parent->ownerDocument->createTextNode((string) $value));
         $parent->appendChild($element);
 
         return $element;

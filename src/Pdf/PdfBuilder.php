@@ -20,6 +20,7 @@ use Spatie\LaravelPdf\PdfBuilder as SpatiePdfBuilder;
 use Symfony\Component\HttpFoundation\Response;
 
 use function implode;
+use function mb_convert_encoding;
 use function trim;
 
 class PdfBuilder implements Responsable
@@ -154,17 +155,14 @@ class PdfBuilder implements Responsable
             ?? $this->config->get('dte.pdf.views.'.$this->dte->document_type->value)
             ?? $this->config->get('dte.pdf.views.default');
 
-        $xml = $this->dte->payload?->xml;
+        $this->compileIfPending();
 
-        // PDFs render from the signed XML; pending documents compile inline first.
-        if (! is_string($xml) && $this->dte->payload !== null && $this->dte->status->isCompilable()) {
-            $this->dte = $this->compile->forDte($this->dte);
-            $xml = $this->dte->payload?->xml;
-        }
+        $xml = $this->dte->payload?->xml;
 
         $xml ?? throw new InvalidArgumentException('The DTE must have an XML payload to generate a PDF.');
 
-        $ted = $this->extractor->extract($xml);
+        // The stamp is signed as ISO-8859-1, so the barcode must carry those same bytes.
+        $ted = (string) mb_convert_encoding($this->extractor->extract($xml), 'ISO-8859-1', 'UTF-8');
 
         if ($this->barcodeColumns !== null) {
             $this->barcode->setColumns($this->barcodeColumns);
@@ -179,6 +177,16 @@ class PdfBuilder implements Responsable
             'barcode' => $this->barcode->generate($ted),
             'cedible' => false,
         ], $data));
+    }
+
+    /**
+     * Compile a pending document, as PDFs render from the signed XML.
+     */
+    protected function compileIfPending(): void
+    {
+        if (! is_string($this->dte->payload?->xml) && $this->dte->payload !== null && $this->dte->status->isCompilable()) {
+            $this->dte = $this->compile->forDte($this->dte);
+        }
     }
 
     /**
@@ -201,6 +209,9 @@ class PdfBuilder implements Responsable
      */
     public function generate(): PdfData
     {
+        // The folio is part of the file name and is assigned on compilation.
+        $this->compileIfPending();
+
         ['disk' => $disk, 'path' => $path] = $this->resolveDiskAndPath();
 
         $storage = $this->storage->disk($disk);
@@ -225,6 +236,8 @@ class PdfBuilder implements Responsable
      */
     public function download(?string $name = null, array $headers = []): SpatiePdfBuilder|FakePdfBuilder
     {
+        $this->compileIfPending();
+
         return $this->resolveSpatieBuilder()->headers($headers)->download($name ?? $this->uniqueName('.pdf'));
     }
 

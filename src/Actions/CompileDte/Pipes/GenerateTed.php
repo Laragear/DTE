@@ -133,7 +133,11 @@ class GenerateTed
      */
     protected function element(DOMElement $parent, string $name, string|int|null $value): DOMElement
     {
-        $element = $parent->ownerDocument->createElement($name, (string) $value);
+        // The tag names are constants, so the element is always created.
+        /** @var DOMElement $element */
+        $element = $parent->ownerDocument->createElement($name);
+        // Set as text, not as the createElement() value, which drops "&".
+        $element->textContent = (string) $value;
         $parent->appendChild($element);
 
         return $element;

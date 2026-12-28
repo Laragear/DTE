@@ -84,23 +84,29 @@
 </head>
 <body>
 <div class="container">
+    @php
+        $issuer = $dte->payload->header_issuer->toArray();
+        $receiver = $dte->payload->header_receiver->toArray();
+        $payment = $dte->payload->header_id_doc->toArray()['payment'] ?? [];
+        $references = $dte->payload->references->toArray()['items'] ?? [];
+    @endphp
     <!-- ENCABEZADO (Emisor y Recuadro SII) -->
     <table>
         <tr>
             <!-- Datos del Emisor -->
             <td style="width: 60%; padding-right: 20px;">
                 <!-- Opcional: <img src="logo.png" style="max-height: 60px;" /> -->
-                <h2 class="m-0">{{ data_get($dte->payload->data, 'issuer.legal_name') }}</h2>
-                <p class="m-0 bold">{{ data_get($dte->payload->data, 'issuer.business_activity') }}</p>
-                <p class="m-0"><strong>Dirección:</strong> {{ data_get($dte->payload->data, 'issuer.address') }}</p>
-                <p class="m-0"><strong>Comuna/Ciudad:</strong> {{ data_get($dte->payload->data, 'issuer.commune') }}, {{ data_get($dte->payload->data, 'issuer.city') }}</p>
-                @if($tel = data_get($dte->payload->data, 'issuer.telephone'))
+                <h2 class="m-0">{{ data_get($issuer, 'name') }}</h2>
+                <p class="m-0 bold">{{ data_get($issuer, 'activity') }}</p>
+                <p class="m-0"><strong>Dirección:</strong> {{ data_get($issuer, 'address') }}</p>
+                <p class="m-0"><strong>Comuna/Ciudad:</strong> {{ data_get($issuer, 'commune') }}, {{ data_get($issuer, 'city') }}</p>
+                @if($tel = data_get($issuer, 'telephone'))
                     <p class="m-0"><strong>Teléfono:</strong> {{ $tel }}</p>
                 @endif
-                @if($email = data_get($dte->payload->data, 'issuer.email'))
+                @if($email = data_get($issuer, 'email'))
                     <p class="m-0"><strong>Email:</strong> {{ $email }}</p>
                 @endif
-                @if($branch = data_get($dte->payload->data, 'issuer.branch'))
+                @if($branch = data_get($issuer, 'branch'))
                     <p class="m-0"><strong>Sucursal:</strong> {{ $branch }}</p>
                 @endif
             </td>
@@ -114,6 +120,8 @@
                             33 => 'FACTURA ELECTRÓNICA',
                             34 => 'FACTURA NO AFECTA O EXENTA ELECTRÓNICA',
                             39 => 'BOLETA ELECTRÓNICA',
+                            43 => 'LIQUIDACIÓN FACTURA ELECTRÓNICA',
+                            46 => 'FACTURA DE COMPRA ELECTRÓNICA',
                             41 => 'BOLETA NO AFECTA O EXENTA ELECTRÓNICA',
                             52 => 'GUÍA DE DESPACHO ELECTRÓNICA',
                             56 => 'NOTA DE DÉBITO ELECTRÓNICA',
@@ -122,7 +130,7 @@
                         } }}
                     </div>
                     <div class="sii-folio">N° {{ $dte->folio }}</div>
-                    <div class="sii-ciudad">S.I.I. - {{ mb_strtoupper(data_get($dte->payload->data, 'issuer.city', 'SANTIAGO')) }}</div>
+                    <div class="sii-ciudad">S.I.I. - {{ mb_strtoupper($issuer['city'] ?? 'SANTIAGO') }}</div>
                 </div>
             </td>
         </tr>
@@ -132,32 +140,32 @@
     <table class="border-table">
         <tr>
             <td style="width: 15%;" class="bold">Señor(es):</td>
-            <td style="width: 45%;">{{ data_get($dte->payload->data, 'receiver.legal_name') }}</td>
+            <td style="width: 45%;">{{ data_get($receiver, 'name') }}</td>
             <td style="width: 15%;" class="bold">R.U.T.:</td>
             <td style="width: 25%;">{{ $dte->receiver_rut->format() }}</td>
         </tr>
         <tr>
             <td class="bold">Giro:</td>
-            <td>{{ data_get($dte->payload->data, 'receiver.business_activity') }}</td>
+            <td>{{ data_get($receiver, 'activity') }}</td>
             <td class="bold">Fecha Emisión:</td>
             <td>{{ $dte->issued_on?->format('d/m/Y') }}</td>
         </tr>
         <tr>
             <td class="bold">Dirección:</td>
-            <td>{{ data_get($dte->payload->data, 'receiver.address') }}</td>
+            <td>{{ data_get($receiver, 'address') }}</td>
             <td class="bold">Cond. Pago:</td>
-            <td>{{ data_get($dte->payload->data, 'payment.condition') }}</td>
+            <td>{{ data_get($payment, 'condition') }}</td>
         </tr>
         <tr>
             <td class="bold">Comuna:</td>
-            <td>{{ data_get($dte->payload->data, 'receiver.commune') }}, {{ data_get($dte->payload->data, 'receiver.city') }}</td>
+            <td>{{ data_get($receiver, 'commune') }}, {{ data_get($receiver, 'city') }}</td>
             <td class="bold">Vencimiento:</td>
-            <td>{{ data_get($dte->payload->data, 'payment.expiration_date') }}</td>
+            <td>{{ data_get($payment, 'expiration_date') }}</td>
         </tr>
     </table>
 
     <!-- REFERENCIAS (Opcional, útil para Notas de Crédito/Débito y Guías) -->
-    @if(!empty(data_get($dte->payload->data, 'references')))
+    @if(!empty($references))
     <table class="border-table">
         <thead>
         <tr>
@@ -171,7 +179,7 @@
         </tr>
         </thead>
         <tbody>
-        @foreach(data_get($dte->payload->data, 'references', []) as $ref)
+        @foreach($references as $ref)
         <tr>
             <td>{{ data_get($ref, 'document_type') }}</td>
             <td>{{ data_get($ref, 'folio') }}</td>
@@ -196,14 +204,20 @@
         </tr>
         </thead>
         <tbody>
-        @foreach(data_get($dte->payload->data, 'items', []) as $item)
+        @foreach($dte->items as $item)
         <tr>
-            <td class="text-center">{{ data_get($item, 'code') }}</td>
-            <td>{{ data_get($item, 'name') }} {{ data_get($item, 'description') }}</td>
-            <td class="text-center">{{ data_get($item, 'quantity') }}</td>
-            <td class="text-right">${{ number_format(data_get($item, 'unit_price', 0), 0, ',', '.') }}</td>
-            <td class="text-right">{{ data_get($item, 'discount_percentage', 0) }}%</td>
-            <td class="text-right">${{ number_format(round(data_get($item, 'quantity', 0) * data_get($item, 'unit_price', 0) * (1 - data_get($item, 'discount_percentage', 0) / 100)), 0, ',', '.') }}</td>
+            <td class="text-center">{{ $item->code }}</td>
+            <td>{{ $item->name }} {{ $item->description }}</td>
+            <td class="text-center">{{ $item->quantity }}</td>
+            <td class="text-right">${{ number_format($item->unitPrice, 0, ',', '.') }}</td>
+            <td class="text-right">
+                @if($item->discountPercentage > 0)
+                    {{ $item->discountPercentage }}%
+                @elseif($item->discountAmount > 0)
+                    ${{ number_format($item->discountAmount, 0, ',', '.') }}
+                @endif
+            </td>
+            <td class="text-right">${{ number_format($item->calculateAmount(), 0, ',', '.') }}</td>
         </tr>
         @endforeach
 
@@ -226,7 +240,7 @@
                         <img src="{{ $barcode }}" alt="Timbre Electrónico SII" style="width: 100%; max-height: 110px;">
                     </div>
                     <p class="bold m-0">Timbre Electrónico SII</p>
-                    <p class="m-0">Res. {{ data_get($dte->payload->data, 'issuer.resolution_number') }} de {{ \Carbon\Carbon::parse(data_get($dte->payload->data, 'issuer.resolution_date'))->year }} - Verifique documento: www.sii.cl</p>
+                    <p class="m-0">Res. {{ data_get($issuer, 'resolution_number') }} de {{ \Carbon\Carbon::parse(data_get($issuer, 'resolution_date'))->year }} - Verifique documento: www.sii.cl</p>
                 </div>
             </td>
 

@@ -17,6 +17,7 @@ use Laragear\Dte\Models\SiiDteEnvelope;
 use Laragear\Dte\Support\TokenAuthenticator;
 use Mockery;
 use Mockery\MockInterface;
+use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Tests\DatabaseTestCase;
 
@@ -86,6 +87,20 @@ class UploadGatewayTest extends DatabaseTestCase
         $trackId = $gateway->upload($envelope, '<EnvioDTE>...</EnvioDTE>');
 
         static::assertSame('987654', $trackId);
+    }
+
+    public function test_never_logs_the_token(): void
+    {
+        HttpFacade::fake(['*' => HttpFacade::response('<RESPONSE><STATUS>7</STATUS></RESPONSE>', 200)]);
+
+        $this->mock(LoggerInterface::class)
+            ->expects('debug')
+            ->twice()
+            ->withArgs(static fn (string $message, array $context): bool => ! isset($context['token']));
+
+        $this->expectException(RuntimeException::class);
+
+        $this->makeGateway()->upload($this->makeEnvelope(), '<EnvioDTE>...</EnvioDTE>');
     }
 
     public function test_returns_fake_track_id_in_local_environment(): void

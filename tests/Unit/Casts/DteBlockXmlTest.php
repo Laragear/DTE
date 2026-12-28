@@ -97,7 +97,7 @@ class DteBlockXmlTest extends TestCase
         $xml = $writer->outputMemory();
 
         static::assertStringContainsString('<SubTotInfo>', $xml);
-        static::assertStringContainsString('<GlosaSTI>Group A</GlosaSTI>', $xml);
+        static::assertStringContainsString('<NroSTI>1</NroSTI><GlosaSTI>Group A</GlosaSTI>', $xml);
         static::assertStringContainsString('<OrdenSTI>1</OrdenSTI>', $xml);
         static::assertStringContainsString('<SubTotNetoSTI>1000</SubTotNetoSTI>', $xml);
         static::assertStringContainsString('<SubTotIVASTI>190</SubTotIVASTI>', $xml);
@@ -127,6 +127,18 @@ class DteBlockXmlTest extends TestCase
         static::assertStringContainsString('<ValComNeto>500</ValComNeto>', $xml);
         static::assertStringContainsString('<ValComExe>0</ValComExe>', $xml);
         static::assertStringContainsString('<ValComIVA>95</ValComIVA>', $xml);
+    }
+
+    public function test_commissions_write_zero_for_missing_amounts(): void
+    {
+        $writer = new XMLWriter;
+        $writer->openMemory();
+
+        DteCommissions::make([
+            'items' => [['type' => 'C', 'description' => 'Fee', 'net' => null, 'exempt' => null]],
+        ])->toXml($writer);
+
+        static::assertStringContainsString('<ValComNeto>0</ValComNeto><ValComExe>0</ValComExe>', $writer->outputMemory());
     }
 
     public function test_emission_georef_appends_the_geo_ref_block(): void

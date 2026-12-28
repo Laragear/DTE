@@ -5,6 +5,7 @@ namespace Laragear\Dte\Mailbox\Drivers;
 use Google\Client;
 use Google\Service\Gmail;
 use Google\Service\Gmail\Message;
+use Google\Service\Gmail\MessagePart;
 use Google\Service\Gmail\ModifyMessageRequest;
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
 use Laragear\Dte\Contracts\MailboxDriver;
@@ -12,6 +13,7 @@ use Laragear\Dte\Data\InboundEmailData;
 use Laragear\Dte\Mailbox\XmlExtractor;
 use function base64_decode;
 use function strtr;
+use function in_array;
 
 /**
  * Fetches UNREAD DTE exchange emails via the Gmail REST API.
@@ -102,24 +104,48 @@ class GoogleWorkspaceDriver implements MailboxDriver
             $headers[$header->getName()] = $header->getValue();
         }
 
-        $xmlAttachment = '';
-
-        foreach ($message->getPayload()->getParts() ?? [] as $part) {
-            $mimeType = $part->getMimeType();
-
-            if ($mimeType === 'text/xml' || $mimeType === 'application/xml') {
-                $data = strtr($part->getBody()->getData() ?? '', ['-' => '+', '_' => '/']);
-                $decoded = base64_decode($data, true) ?: '';
-                $xmlAttachment = $this->xmlExtractor->extractFromString($decoded);
-                break;
-            }
-        }
+        /** @var array<int, MessagePart> $parts */
+        $parts = $message->getPayload()->getParts() ?? [];
 
         return new InboundEmailData(
             messageId: $headers['Message-ID'] ?? $message->getId(),
             sender: $headers['From'] ?? '',
             subject: $headers['Subject'] ?? '',
-            xmlAttachment: $xmlAttachment,
+            xmlAttachment: $this->xmlFromParts($message->getId(), $parts),
         );
+    }
+
+    /**
+     * Find the first XML part of a message, looking inside multipart containers.
+     *
+     * @param  array<int, MessagePart>  $parts
+     */
+    protected function xmlFromParts(?string $messageId, array $parts): string
+    {
+        foreach ($parts as $part) {
+            if (in_array($part->getMimeType(), ['text/xml', 'application/xml'], true)) {
+                /** @var string|null $data */
+                $data = $part->getBody()->getData();
+
+                // Gmail omits the content of attachments, which must be downloaded by their ID.
+                if ($data === null && $attachmentId = $part->getBody()->getAttachmentId()) {
+                    $data = $this->gmail()->users_messages_attachments->get('me', $messageId, $attachmentId)->getData();
+                }
+
+                $decoded = base64_decode(strtr((string) $data, ['-' => '+', '_' => '/']), true) ?: '';
+
+                return $this->xmlExtractor->extractFromString($decoded);
+            }
+
+            /** @var array<int, MessagePart> $children */
+            $children = $part->getParts() ?? [];
+            $xml = $this->xmlFromParts($messageId, $children);
+
+            if ($xml !== '') {
+                return $xml;
+            }
+        }
+
+        return '';
     }
 }

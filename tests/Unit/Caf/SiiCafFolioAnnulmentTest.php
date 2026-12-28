@@ -155,6 +155,19 @@ class SiiCafFolioAnnulmentTest extends DatabaseTestCase
         static::assertSame([[12, 12]], $caf->fresh()->folio_annuled);
     }
 
+    public function test_restoring_folios_of_a_depleted_caf_makes_it_available_again(): void
+    {
+        $caf = $this->caf();
+
+        $caf->annulFolios([[$caf->folios->current, $caf->folios->to]], 'Damaged');
+
+        static::assertNotNull($caf->fresh()->depleted_at);
+
+        $caf->restoreFolios([$caf->folios->to]);
+
+        static::assertNull($caf->fresh()->depleted_at);
+    }
+
     public function test_annuls_folios_and_persists(): void
     {
         $caf = $this->caf();

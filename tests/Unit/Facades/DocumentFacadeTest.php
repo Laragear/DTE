@@ -64,6 +64,12 @@ class DocumentFacadeTest extends DatabaseTestCase
     }
 
     #[DataProvider('providesFacades')]
+    public function test_every_call_resolves_a_new_builder(string $facadeClass, string $fakeClass): void
+    {
+        static::assertNotSame($facadeClass::getFacadeRoot(), $facadeClass::getFacadeRoot());
+    }
+
+    #[DataProvider('providesFacades')]
     public function test_assert_not_created_passes_when_no_documents(string $facadeClass, string $fakeClass): void
     {
         $facadeClass::assertNotCreated();

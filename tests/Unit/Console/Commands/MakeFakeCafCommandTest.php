@@ -5,6 +5,7 @@ namespace Tests\Unit\Console\Commands;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Laragear\Dte\Caf\CafParser;
 use Laragear\Dte\Configuration\ConfigurationManager;
 use Laragear\Dte\Data\IssuerData;
 use Laragear\Dte\Enums\DteType;
@@ -64,6 +65,16 @@ class MakeFakeCafCommandTest extends DatabaseTestCase
             ->artisan('dte:make-fake-caf')
             ->expectsOutputToContain('76111222-3')
             ->assertSuccessful();
+    }
+
+    public function test_the_generated_caf_passes_the_package_parser(): void
+    {
+        $this->artisan('dte:make-fake-caf', ['--rut' => '76.123.456-0', '--file' => $this->path])
+            ->assertSuccessful();
+
+        $data = $this->app->make(CafParser::class)->parse($this->app->make(Filesystem::class)->get($this->path));
+
+        static::assertSame(1, $data['folio_from']);
     }
 
     public function test_generates_fake_caf_and_writes_to_file(): void

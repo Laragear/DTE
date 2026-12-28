@@ -41,6 +41,22 @@ class ImapProxy
     }
 
     /**
+     * Get the message sequence number of a UID.
+     */
+    public function msgno(mixed $connection, int $uid): int
+    {
+        return imap_msgno($connection, $uid);
+    }
+
+    /**
+     * Read the raw header of the message.
+     */
+    public function fetchheader(mixed $connection, int $uid, int $flags = 0): string|false
+    {
+        return imap_fetchheader($connection, $uid, $flags);
+    }
+
+    /**
      * Read the message body.
      */
     public function body(mixed $connection, int $uid, int $flags = 0): string|false

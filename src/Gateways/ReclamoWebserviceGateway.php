@@ -90,7 +90,12 @@ class ReclamoWebserviceGateway
                         'DvEmisor' => $document->issuer_rut->vd,
                         'TipoDoc' => $document->document_type->value,
                         'Folio' => $document->folio,
-                        'AccionDoc' => $action->value,
+                        // The SII codes differ from the enum values for these two actions.
+                        'AccionDoc' => match ($action) {
+                            ReclamoAction::RejectGoods => 'RFT',
+                            ReclamoAction::GoodsReceipt => 'ERM',
+                            default => $action->value,
+                        },
                         'MotivoReclamo' => $reason,
                     ],
                 ]);

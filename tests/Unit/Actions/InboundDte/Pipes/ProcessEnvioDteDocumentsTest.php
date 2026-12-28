@@ -224,6 +224,44 @@ class ProcessEnvioDteDocumentsTest extends DatabaseTestCase
         static::assertSame(1, $document->payload()->count());
     }
 
+    public function test_re_delivered_xml_keeps_an_answered_status(): void
+    {
+        Event::fake([InboundDteReceived::class, InboundForgedDteReceived::class]);
+
+        $xmlString = static::getStub('EnvioDteSingleDocument.xml');
+
+        $tenant = (object) ['id' => 1];
+
+        $this->mock(TenantResolver::class, static function ($mock) use ($tenant) {
+            $mock->allows('resolve')->andReturn($tenant);
+        });
+
+        $this->mock(DteAuthenticityVerifier::class, static function ($mock) {
+            $mock->allows('verify')->andReturn(true);
+        });
+
+        $data = new InboundDteData(
+            new InboundEmailData('msg-1', 'a@b.cl', 'Subject', $xmlString),
+            xml: $this->app->make(XmlDomFactory::class)->simpleXml($xmlString),
+            rootName: 'EnvioDTE',
+        );
+
+        $data->log = SiiInterchangeLog::factory()->create();
+
+        $this->pipeline(ProcessInboundDte::class)->isolatePipe(ProcessEnvioDteDocuments::class)->send($data);
+
+        SiiInboundDocument::query()->first()->update(['status' => InboundDteStatus::CommercialAccepted]);
+
+        $this->pipeline(ProcessInboundDte::class)->isolatePipe(ProcessEnvioDteDocuments::class)->send($data);
+
+        static::assertSame(1, SiiInboundDocument::query()->count());
+
+        $document = SiiInboundDocument::query()->first();
+
+        static::assertSame(InboundDteStatus::CommercialAccepted, $document->status);
+        static::assertSame(1, $document->payload()->count());
+    }
+
     /*
     |--------------------------------------------------------------------------
     | Sad paths

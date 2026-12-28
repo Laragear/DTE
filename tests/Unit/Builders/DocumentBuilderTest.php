@@ -295,6 +295,34 @@ class DocumentBuilderTest extends DatabaseTestCase
         static::assertSame(DteStatus::Draft, $updated->status);
     }
 
+    public function test_rebuild_as_another_type_drops_the_folio(): void
+    {
+        Queue::fake();
+
+        $dte = $this->app
+            ->make(InvoiceBuilder::class)
+            ->issuedBy(BuilderFixture::issuer())
+            ->receivedBy(BuilderFixture::receiver())
+            ->addItem(BuilderFixture::item())
+            ->draft();
+
+        $dte->forceFill(['folio' => 5])->saveQuietly();
+
+        $same = $this->app->make(InvoiceBuilder::class)->hydrate($dte->fresh())->draft()->fresh();
+
+        static::assertSame(5, $same->folio);
+
+        $exempt = $this->app
+            ->make(InvoiceBuilder::class)
+            ->hydrate($dte->fresh())
+            ->asExempt()
+            ->draft()
+            ->fresh();
+
+        static::assertSame(DteType::InvoiceExempt, $exempt->document_type);
+        static::assertNull($exempt->folio);
+    }
+
     public function test_build_on_hydrated_draft_promotes_to_pending(): void
     {
         Queue::fake();

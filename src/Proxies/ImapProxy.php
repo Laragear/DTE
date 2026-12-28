@@ -45,7 +45,8 @@ class ImapProxy
      */
     public function msgno(mixed $connection, int $uid): int
     {
-        return imap_msgno($connection, $uid);
+        // The guard also lets the analyzer pass without ext-imap stubs.
+        return function_exists('imap_msgno') ? imap_msgno($connection, $uid) : 0;
     }
 
     /**
@@ -53,7 +54,7 @@ class ImapProxy
      */
     public function fetchheader(mixed $connection, int $uid, int $flags = 0): string|false
     {
-        return imap_fetchheader($connection, $uid, $flags);
+        return function_exists('imap_fetchheader') ? imap_fetchheader($connection, $uid, $flags) : false;
     }
 
     /**

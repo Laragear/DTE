@@ -171,8 +171,13 @@ class ImapDriverTest extends TestCase
 
             $mock
                 ->expects('search')
-                ->with($connection, 'HEADER Message-ID msg-10', SE_UID)
-                ->andReturn([10]);
+                ->with($connection, 'UNSEEN TEXT "<msg-10>"', SE_UID)
+                ->andReturn([10, 11]);
+
+            $mock->allows('msgno')->andReturnArg(1);
+            // The second message only quotes the ID in its text.
+            $mock->allows('headerinfo')->with($connection, 10)->andReturn((object) ['message_id' => ' <msg-10>']);
+            $mock->allows('headerinfo')->with($connection, 11)->andReturn((object) ['message_id' => '<reply>']);
 
             $mock
                 ->expects('setflag_full')
@@ -185,7 +190,19 @@ class ImapDriverTest extends TestCase
 
         $driver = $this->makeDriver();
 
-        $driver->markAsRead(new InboundEmailData('msg-10', '', '', ''));
+        $driver->markAsRead(new InboundEmailData('<msg-10>', '', '', ''));
+    }
+
+    public function test_marks_nothing_without_a_message_id(): void
+    {
+        $this->mock(ImapProxy::class, static function (MockInterface $mock): void {
+            $mock->expects('open')->never();
+            $mock->expects('setflag_full')->never();
+        });
+
+        $this->mock(MailerContract::class);
+
+        $this->makeDriver()->markAsRead(new InboundEmailData('', '', '', ''));
     }
 
     public function test_throws_exception_on_connection_failure(): void

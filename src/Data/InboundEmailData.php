@@ -6,12 +6,15 @@ readonly class InboundEmailData
 {
     /**
      * Create a new Inbound Email Data instance.
+     *
+     * @param  string|null  $reference  The driver's own locator for the message, when the Message-ID is not enough.
      */
     public function __construct(
         public string $messageId,
         public string $sender,
         public string $subject,
         public string $xmlAttachment,
+        public ?string $reference = null,
     ) {
         //
     }

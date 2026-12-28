@@ -71,6 +71,21 @@ class MakeFakeCertificateCommandTest extends TestCase
         static::assertSame('76123456-7', $certInfo['subject']['serialNumber']);
     }
 
+    public function test_uses_the_configured_password_when_none_is_given(): void
+    {
+        Storage::fake('local');
+
+        $this->app->make('config')->set('dte.certificate.password', 'configured-pass');
+
+        $this->artisan('dte:make-fake-cert', ['--rut' => '76.123.456-7', '--path' => 'certificate.p12'])
+            ->expectsOutput('Password: configured-pass')
+            ->assertSuccessful();
+
+        static::assertTrue(
+            openssl_pkcs12_read(Storage::disk('local')->get('certificate.p12'), $certs, 'configured-pass'),
+        );
+    }
+
     protected function mockOpenSsl(): MockInterface
     {
         return $this->mock(OpenSslProxy::class, function (MockInterface $mock) {

@@ -6,8 +6,8 @@ use Laragear\Dte\Validation\DteRules;
 use XMLWriter;
 
 use function filled;
+use function mb_substr;
 use function round;
-use function substr;
 
 /**
  * The Documento > DscRcgGlobal block: global discounts and surcharges.
@@ -46,7 +46,7 @@ class DteGlobalModifiers extends DteBlock
             $writer->writeElement('TpoMov', (string) $modifier['type']);
 
             if (filled($modifier['description'] ?? null)) {
-                $writer->writeElement('GlosaDR', substr((string) $modifier['description'], 0, 45));
+                $writer->writeElement('GlosaDR', mb_substr((string) $modifier['description'], 0, 45));
             }
 
             $writer->writeElement('TpoValor', (string) $modifier['value_type']);

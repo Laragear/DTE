@@ -6,6 +6,7 @@ use Laragear\Dte\Enums\ReclamoAction;
 use Laragear\Dte\Environment\EnvironmentResolver;
 use Laragear\Dte\Gateways\Exceptions\TokenInvalidException;
 use Laragear\Dte\Models\SiiInboundDocument;
+use Laragear\Dte\Support\SiiEndpoints;
 use Laragear\Dte\Support\SoapRetry;
 use Laragear\Dte\Support\TokenAuthenticator;
 use RuntimeException;
@@ -66,12 +67,16 @@ class ReclamoWebserviceGateway
 
     /**
      * Send a claim action against a vendor invoice at the SII.
+     *
+     * The SII operation has no reason parameter, so the public methods accept a reason but none is sent.
      */
     protected function claim(SiiInboundDocument $document, ReclamoAction $action, string $reason): void
     {
+        unset($reason);
+
         $issuer = $document->receiver_rut;
 
-        $this->authenticator->retryWithFreshToken(function () use ($document, $action, $reason, $issuer): void {
+        $this->authenticator->retryWithFreshToken(function () use ($document, $action, $issuer): void {
             $token = $this->authenticator->token($issuer);
             $baseUrl = $this->environment->resolve()->reclamoBaseUrl();
 
@@ -83,25 +88,26 @@ class ReclamoWebserviceGateway
 
             $client = $this->soapClientFactory->createAuthenticatedClient($wsdlUrl, $token);
 
-            $result = SoapRetry::call(function () use ($client, $document, $action, $reason) {
-                return $client->__soapCall('ReclamoDoc', [
-                    [
-                        'RutEmisor' => $document->issuer_rut->num,
-                        'DvEmisor' => $document->issuer_rut->vd,
-                        'TipoDoc' => $document->document_type->value,
-                        'Folio' => $document->folio,
-                        // The SII codes differ from the enum values for these two actions.
-                        'AccionDoc' => match ($action) {
-                            ReclamoAction::RejectGoods => 'RFT',
-                            ReclamoAction::GoodsReceipt => 'ERM',
-                            default => $action->value,
-                        },
-                        'MotivoReclamo' => $reason,
-                    ],
+            // The service also expects the token as a cookie.
+            $client->__setCookie(SiiEndpoints::TOKEN_COOKIE, $token->value);
+
+            $result = SoapRetry::call(function () use ($client, $document, $action) {
+                // The service is RPC style: parameters are positional, in this order.
+                return $client->__soapCall('ingresarAceptacionReclamoDoc', [
+                    (string) $document->issuer_rut->num,
+                    $document->issuer_rut->vd,
+                    (string) $document->document_type->value,
+                    (string) $document->folio,
+                    // The SII codes differ from the enum values for these two actions.
+                    match ($action) {
+                        ReclamoAction::RejectGoods => 'RFT',
+                        ReclamoAction::GoodsReceipt => 'ERM',
+                        default => $action->value,
+                    },
                 ]);
             });
 
-            $status = (string) ($result->ReclamoDocResult->status ?? '-1');
+            $status = (string) ($result->codResp ?? '-1');
 
             // SII signals an inactive/invalid token with 001/002/003: refresh and retry.
             if (TokenStatus::isNotValid($status)) {

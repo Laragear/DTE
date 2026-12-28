@@ -3,6 +3,7 @@
 namespace Laragear\Dte\Casts;
 
 use Laragear\Dte\Validation\DteRules;
+use Laragear\Rut\Rut;
 use function filled;
 use XMLWriter;
 
@@ -41,13 +42,15 @@ class DteHeaderTransport extends DteBlock
         $writer->startElement('Transporte');
 
         $this->optionalElement($writer, 'Patente', $this['vehicle_plate'] ?? null);
-        $this->optionalElement($writer, 'PatenteVehiculo', $this['trailer_plate'] ?? null);
-        $this->optionalElement($writer, 'RUTTrans', $this['carrier_rut'] ?? null);
+        $this->optionalElement($writer, 'PatenteCarro', $this['trailer_plate'] ?? null);
+        if (filled($this['carrier_rut'] ?? null)) {
+            $writer->writeElement('RUTTrans', Rut::parse($this['carrier_rut'])->formatBasic());
+        }
 
         if (filled($this['driver_rut'] ?? null)) {
             $writer->startElement('Chofer');
-            $writer->writeElement('RUT', (string) $this['driver_rut']);
-            $this->optionalElement($writer, 'Nombre', $this['driver_name'] ?? null);
+            $writer->writeElement('RUTChofer', Rut::parse($this['driver_rut'])->formatBasic());
+            $this->optionalElement($writer, 'NombreChofer', $this['driver_name'] ?? null);
             $writer->endElement(); // Chofer
         }
 

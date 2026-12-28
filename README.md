@@ -380,7 +380,7 @@ $item = Item::make(
     name: 'Crema de Leche', 
     unitPrice: 1_200,
     quantity: 10,
-    discountPercentage: 0.15,
+    discountPercentage: 15, // 15%
     taxes: [15 => 1_900] // Automatically subtracts Retention Code 15
 );
 

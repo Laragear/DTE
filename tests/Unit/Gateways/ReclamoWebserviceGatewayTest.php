@@ -21,8 +21,10 @@ use Tests\DatabaseTestCase;
 
 class ReclamoWebserviceGatewayTest extends DatabaseTestCase
 {
-    protected function makeGateway(DteEnv $environment = DteEnv::Production): ReclamoWebserviceGateway
-    {
+    protected function makeGateway(
+        DteEnv $environment = DteEnv::Production,
+        ?string $action = null,
+    ): ReclamoWebserviceGateway {
         $token = new Token('sii-reclamo-token', time() + 3600);
         $this->mock(TokenAuthenticator::class, static function (MockInterface $mock) use ($token): void {
             $mock->expects('token')->zeroOrMoreTimes()->andReturn($token);
@@ -30,11 +32,13 @@ class ReclamoWebserviceGatewayTest extends DatabaseTestCase
                 ->andReturnUsing(fn($request, $issuer) => $request());
         });
 
-        $mockClient = Mockery::mock(SoapClient::class, static function (MockInterface $mock): void {
+        $mockClient = Mockery::mock(SoapClient::class, static function (MockInterface $mock) use ($action): void {
             $mock->expects('__setSoapHeaders');
             $mock
                 ->expects('__soapCall')
-                ->with('ReclamoDoc', Mockery::any())
+                ->with('ReclamoDoc', Mockery::on(
+                    static fn (array $args): bool => $action === null || $args[0]['AccionDoc'] === $action,
+                ))
                 ->andReturn((object) [
                     'ReclamoDocResult' => (object) ['status' => '0'],
                 ]);
@@ -120,6 +124,16 @@ class ReclamoWebserviceGatewayTest extends DatabaseTestCase
         $gateway = $this->makeGateway();
 
         $gateway->rejectGoods($document, 'Mercadería no recibida');
+    }
+
+    public function test_sends_the_sii_code_for_a_total_goods_claim(): void
+    {
+        $this->makeGateway(action: 'RFT')->rejectGoods($this->makeDocument());
+    }
+
+    public function test_sends_the_sii_code_for_a_goods_receipt(): void
+    {
+        $this->makeGateway(action: 'ERM')->confirmGoodsReceipt($this->makeDocument());
     }
 
     public function test_throws_on_non_zero_reclamo_status(): void

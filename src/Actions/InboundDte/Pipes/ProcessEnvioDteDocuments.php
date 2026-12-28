@@ -19,6 +19,8 @@ use Laragear\Rut\Rut;
 use RuntimeException;
 use SimpleXMLElement;
 
+use function in_array;
+
 class ProcessEnvioDteDocuments
 {
     /**
@@ -101,11 +103,16 @@ class ProcessEnvioDteDocuments
             $document->amount_total,
         );
 
-        $document->update([
-            'status' => $isAuthentic
-                ? InboundDteStatus::Received
-                : InboundDteStatus::Forged,
-        ]);
+        // A re-delivery must not undo a technical or commercial answer already given.
+        $unanswered = [InboundDteStatus::Received, InboundDteStatus::PhantomPending, InboundDteStatus::Forged];
+
+        if (in_array($document->status, $unanswered, true)) {
+            $document->update([
+                'status' => $isAuthentic
+                    ? InboundDteStatus::Received
+                    : InboundDteStatus::Forged,
+            ]);
+        }
 
         $this->dispatchResult($document, $tenant, $isAuthentic);
     }

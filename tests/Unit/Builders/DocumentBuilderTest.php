@@ -295,6 +295,28 @@ class DocumentBuilderTest extends DatabaseTestCase
         static::assertSame(DteStatus::Draft, $updated->status);
     }
 
+    public function test_draft_rebuild_stores_the_amounts_of_the_new_items(): void
+    {
+        Queue::fake();
+
+        $dte = $this->app
+            ->make(InvoiceBuilder::class)
+            ->issuedBy(BuilderFixture::issuer())
+            ->receivedBy(BuilderFixture::receiver())
+            ->addItem(BuilderFixture::item())
+            ->draft();
+
+        $updated = $this->app
+            ->make(InvoiceBuilder::class)
+            ->hydrate($dte->fresh())
+            ->addItem(BuilderFixture::item())
+            ->draft()
+            ->fresh();
+
+        static::assertSame($dte->amount_total * 2, $updated->amount_total);
+        static::assertSame($updated->amount_total, $updated->payload()->first()->header_totals['total']);
+    }
+
     public function test_build_on_hydrated_draft_promotes_to_pending(): void
     {
         Queue::fake();

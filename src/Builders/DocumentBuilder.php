@@ -317,6 +317,10 @@ abstract class DocumentBuilder
 
         $this->nonBillableAmount = $payload->header_totals['non_billable'] ?? 0;
 
+        $this->indMntNeto = $idDoc['ind_mnt_neto'] ?? null;
+
+        $this->metadata = $dte->metadata;
+
         // The flag lives on the model column rather than the payload, so it is
         // restored from the document itself to survive a rehydrate-and-rebuild.
         // Coerced because an unhydrated or partial model may expose no value.

@@ -48,7 +48,7 @@ class DteHeaderTotals extends DteBlock
         }
 
         $writer->writeElement('MntTotal', (string) $this['total']);
-        $this->positiveElement($writer, 'MontoNoFacturable', (int) ($this['non_billable'] ?? 0));
+        $this->positiveElement($writer, 'MontoNF', (int) ($this['non_billable'] ?? 0));
 
         $writer->endElement(); // Totales
     }

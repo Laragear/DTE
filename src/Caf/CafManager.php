@@ -98,9 +98,8 @@ class CafManager
         // pipeline calls this same entry, so allocation is never nested.
         return SiiCaf::query()
             ->getConnection()
-            // Each iteration consumes all remaining folios of one CAF, so more than these
-            // many consecutive depleted CAFs indicates a data integrity problem. We need
-            // to use a transaction to retry, because "save()" can skip that model save.
+            // The attempts only retry on concurrency errors, like a deadlock between
+            // two allocations of the same CAF.
             ->transaction(fn(): mixed => $this->attemptAllocate($issuer, $documentType, $callback),
                 static::MAX_ALLOCATE_ATTEMPTS);
     }
@@ -140,19 +139,21 @@ class CafManager
      */
     protected function doAllocate(Rut $issuer, DteType $documentType, Closure $callback): mixed
     {
-        $caf = $this->availableCaf($issuer, $documentType);
+        for ($attempt = 0; $attempt < static::MAX_ALLOCATE_ATTEMPTS; $attempt++) {
+            $caf = $this->availableCaf($issuer, $documentType);
 
-        $folio = $caf->folios->next();
+            // Checked without advancing the current folio, so annulled ones can still be restored.
+            if ($caf->folios->first() !== null) {
+                $folio = (int) $caf->folios->next();
 
-        // If a valid folio was successfully pulled, execute the callback.
-        // Otherwise, the loop continues to look for the next valid CAF.
-        if ($folio !== null) {
-            $caf->save();
+                $caf->save();
 
-            return $callback($caf, $folio);
+                return $callback($caf, $folio);
+            }
+
+            // Marked and skipped, not thrown on: a throw here would roll the mark back.
+            $caf->markAsDepleted();
         }
-
-        $caf->markAsDepleted();
 
         throw new DepletionException(
             "Unable to allocate a folio issuer [$issuer] and document type [$documentType->value]."

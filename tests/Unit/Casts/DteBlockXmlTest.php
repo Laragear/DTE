@@ -4,7 +4,6 @@ namespace Tests\Unit\Casts;
 
 use Laragear\Dte\Casts\DteCommissions;
 use Laragear\Dte\Casts\DteEmissionGeoref;
-use Laragear\Dte\Casts\DteGlobalModifiers;
 use Laragear\Dte\Casts\DteHeaderIdDoc;
 use Laragear\Dte\Casts\DteHeaderOtherCurrency;
 use Laragear\Dte\Casts\DteSubtotals;
@@ -98,7 +97,7 @@ class DteBlockXmlTest extends TestCase
         $xml = $writer->outputMemory();
 
         static::assertStringContainsString('<SubTotInfo>', $xml);
-        static::assertStringContainsString('<GlosaSTI>Group A</GlosaSTI>', $xml);
+        static::assertStringContainsString('<NroSTI>1</NroSTI><GlosaSTI>Group A</GlosaSTI>', $xml);
         static::assertStringContainsString('<OrdenSTI>1</OrdenSTI>', $xml);
         static::assertStringContainsString('<SubTotNetoSTI>1000</SubTotNetoSTI>', $xml);
         static::assertStringContainsString('<SubTotIVASTI>190</SubTotIVASTI>', $xml);
@@ -128,6 +127,18 @@ class DteBlockXmlTest extends TestCase
         static::assertStringContainsString('<ValComNeto>500</ValComNeto>', $xml);
         static::assertStringContainsString('<ValComExe>0</ValComExe>', $xml);
         static::assertStringContainsString('<ValComIVA>95</ValComIVA>', $xml);
+    }
+
+    public function test_commissions_write_zero_for_missing_amounts(): void
+    {
+        $writer = new XMLWriter;
+        $writer->openMemory();
+
+        DteCommissions::make([
+            'items' => [['type' => 'C', 'description' => 'Fee', 'net' => null, 'exempt' => null]],
+        ])->toXml($writer);
+
+        static::assertStringContainsString('<ValComNeto>0</ValComNeto><ValComExe>0</ValComExe>', $writer->outputMemory());
     }
 
     public function test_global_modifier_gloss_is_cut_by_characters(): void

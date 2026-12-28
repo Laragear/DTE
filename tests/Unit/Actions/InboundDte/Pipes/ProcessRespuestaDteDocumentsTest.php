@@ -111,4 +111,64 @@ class ProcessRespuestaDteDocumentsTest extends DatabaseTestCase
                     && $dte->acknowledged_at !== null;
             });
     }
+
+    public function test_marks_accepted_with_discrepancies(): void
+    {
+        $dte = SiiDte::factory()->create([
+            'document_type' => DteType::Invoice,
+            'issuer_rut' => '76123456-0',
+            'folio' => 501,
+        ]);
+
+        $xmlString = '<RespuestaDTE><Resultado><Caratula><RutResponde>77123456-9</RutResponde><RutRecibe>76123456-0</RutRecibe></Caratula><ResultadoDTE><TipoDTE>33</TipoDTE><Folio>501</Folio><EstadoDTE>1</EstadoDTE></ResultadoDTE></Resultado></RespuestaDTE>';
+
+        $data = new InboundDteData(
+            new InboundEmailData('msg-1', 'a@b.cl', 'Subject', $xmlString),
+            xml: $this->app->make(XmlDomFactory::class)->simpleXml($xmlString),
+            rootName: 'RespuestaDTE',
+        );
+
+        $this
+            ->pipeline(ProcessInboundDte::class)
+            ->isolatePipe(ProcessRespuestaDteDocuments::class)
+            ->send($data)
+            ->assertPassable(function (InboundDteData $result) use ($dte) {
+                $dte->refresh();
+
+                return $result->rootName === 'RespuestaDTE'
+                    && $dte->accepted_at !== null
+                    && $dte->rejected_at === null
+                    && $dte->acknowledged_at !== null;
+            });
+    }
+
+    public function test_marks_rejected_numeric_code(): void
+    {
+        $dte = SiiDte::factory()->create([
+            'document_type' => DteType::Invoice,
+            'issuer_rut' => '76123456-0',
+            'folio' => 501,
+        ]);
+
+        $xmlString = '<RespuestaDTE><Resultado><Caratula><RutResponde>77123456-9</RutResponde><RutRecibe>76123456-0</RutRecibe></Caratula><ResultadoDTE><TipoDTE>33</TipoDTE><Folio>501</Folio><EstadoDTE>2</EstadoDTE></ResultadoDTE></Resultado></RespuestaDTE>';
+
+        $data = new InboundDteData(
+            new InboundEmailData('msg-1', 'a@b.cl', 'Subject', $xmlString),
+            xml: $this->app->make(XmlDomFactory::class)->simpleXml($xmlString),
+            rootName: 'RespuestaDTE',
+        );
+
+        $this
+            ->pipeline(ProcessInboundDte::class)
+            ->isolatePipe(ProcessRespuestaDteDocuments::class)
+            ->send($data)
+            ->assertPassable(function (InboundDteData $result) use ($dte) {
+                $dte->refresh();
+
+                return $result->rootName === 'RespuestaDTE'
+                    && $dte->rejected_at !== null
+                    && $dte->accepted_at === null
+                    && $dte->acknowledged_at !== null;
+            });
+    }
 }

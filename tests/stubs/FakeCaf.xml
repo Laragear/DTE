@@ -10,7 +10,7 @@
 <RSAPK><M>dGVzdC1uLXZhbHVl</M><E>dGVzdC1lLXZhbHVl</E></RSAPK>
 <IDK>100</IDK>
 </DA>
-<FRMA algoritmo="SHA1withRSA">dummy-signature</FRMA>
+<FRMA algoritmo="SHA1withRSA">ZHVtbXktc2lnbmF0dXJl</FRMA>
 </CAF>
 <RSASK>test-private-key
 </RSASK>

@@ -67,6 +67,7 @@ trait InteractsWithDigitalCertificates
                 '--rut' => $rut,
                 '--disk' => $disk,
                 '--path' => $path,
+                '--password' => 'secret',
             ]);
         }
 

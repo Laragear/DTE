@@ -110,6 +110,20 @@ class DteLifecycleTest extends DatabaseTestCase
         $builder->draft();
     }
 
+    public function test_persist_refuses_to_rebuild_an_accepted_document(): void
+    {
+        $dte = SiiDte::factory()->has(SiiDtePayload::factory(), 'payload')->create([
+            'status' => DteStatus::Accepted,
+        ]);
+
+        $builder = $this->app->make(InvoiceBuilder::class)->hydrate($dte);
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessageIsOrContains('is [accepted] and cannot be rebuilt.');
+
+        $this->lifecycle()->persist($builder, true);
+    }
+
     /*
     |--------------------------------------------------------------------------
     | Compilation

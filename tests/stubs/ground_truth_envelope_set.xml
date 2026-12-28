@@ -128,35 +128,14 @@ wR53DLHC+GPOhY3Ewdw=
 <CmnaRecep>LA FLORIDA</CmnaRecep>
 </Receptor>
 <Totales>
-<MntNeto>1705589</MntNeto>
+<MntNeto>1605589</MntNeto>
 <TasaIVA>19</TasaIVA>
-<IVA>324062</IVA>
-<MntTotal>2029651</MntTotal>
+<IVA>305062</IVA>
+<MntTotal>1910651</MntTotal>
 </Totales>
 </Encabezado>
 <Detalle>
 <NroLinDet>1</NroLinDet>
-<NmbItem>Parlantes Multimedia 180W.</NmbItem>
-<QtyItem>20</QtyItem>
-<PrcItem>4500</PrcItem>
-<MontoItem>90000</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>2</NroLinDet>
-<NmbItem>Mouse Inalambrico PS/2</NmbItem>
-<QtyItem>1</QtyItem>
-<PrcItem>5000</PrcItem>
-<MontoItem>5000</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>3</NroLinDet>
-<NmbItem>Caja de Diskettes 10 Unidades</NmbItem>
-<QtyItem>5</QtyItem>
-<PrcItem>1000</PrcItem>
-<MontoItem>5000</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>4</NroLinDet>
 <NmbItem>Pañuelo AFECTO</NmbItem>
 <QtyItem>373</QtyItem>
 <PrcItem>2966</PrcItem>
@@ -165,7 +144,7 @@ wR53DLHC+GPOhY3Ewdw=
 <MontoItem>1051002</MontoItem>
 </Detalle>
 <Detalle>
-<NroLinDet>5</NroLinDet>
+<NroLinDet>2</NroLinDet>
 <NmbItem>ITEM 2 AFECTO</NmbItem>
 <QtyItem>304</QtyItem>
 <PrcItem>2027</PrcItem>
@@ -173,7 +152,7 @@ wR53DLHC+GPOhY3Ewdw=
 <DescuentoMonto>61621</DescuentoMonto>
 <MontoItem>554587</MontoItem>
 </Detalle>
-<TED version="1.0"><DD><RE>11111111-1</RE><TD>33</TD><F>2</F><FE>2020-09-27</FE><RR>77777777-7</RR><RSR>EMPRESA  LTDA</RSR><MNT>2029651</MNT><IT1>Parlantes Multimedia 180W.</IT1><CAF version="1.0">
+<TED version="1.0"><DD><RE>11111111-1</RE><TD>33</TD><F>2</F><FE>2020-09-27</FE><RR>77777777-7</RR><RSR>EMPRESA  LTDA</RSR><MNT>1910651</MNT><IT1>Pañuelo AFECTO</IT1><CAF version="1.0">
 <DA>
 <RE>11111111-1</RE>
 <RS>EJEMPLO S.A.</RS>
@@ -184,7 +163,7 @@ wR53DLHC+GPOhY3Ewdw=
 <IDK>100</IDK>
 </DA>
 <FRMA algoritmo="SHA1withRSA">s8jKW4d5E9NR/gaVkllgzJGwAQmtn35v0ZIQEO99pFITXLOmmX/M0TL2uLQZL/b4FYLj2uWZhG3AZ8TOjGs0WQ==</FRMA>
-</CAF><TSTED>2020-09-27T18:37:31</TSTED></DD><FRMT algoritmo="SHA1withRSA">CcEKBMdy76g4kF2Evg9o91JQ0KWOcJWuTN3GeFUwHF0Cdy8ylnBDiBQG1LA22rMOTkmNWNaPUbMT1u9OiCjqQw==</FRMT></TED><TmstFirma>2020-09-27T18:37:31</TmstFirma>
+</CAF><TSTED>2020-09-27T18:37:31</TSTED></DD><FRMT algoritmo="SHA1withRSA">kavwEQfjn0tlrbJSST8IPHh8wds0HPqWeb3obpkeR3MmJeOKfMxHxlkXB6aLT+gJxVV/LJ1KX1eb34UNb5ClZw==</FRMT></TED><TmstFirma>2020-09-27T18:37:31</TmstFirma>
 </Documento>
 <Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
 <SignedInfo>
@@ -195,13 +174,13 @@ wR53DLHC+GPOhY3Ewdw=
 <Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
 </Transforms>
 <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
-<DigestValue>+RQ5XlxmhidI9zxlADJbO73buNU=</DigestValue>
+<DigestValue>ALEBZTwdaEnok5YG6Q7N1uWd1Gc=</DigestValue>
 </Reference>
 </SignedInfo>
 
-<SignatureValue>cePyEJvYJ/cvhwBFR8tbrEjCMnt6Xus3fnz3BX9wGSUUP853XgiiCw50cWmlVji4tVbmhDi6nAiH
-QgT/WIQ0oQySAEIEXGmhu7rBWJVQx9If7Ume6NWR5Gw+tqgQanU8d9urXdanU1svnDaWk3n7t6le
-tR6q3qFAPJH4VsICRuo=
+<SignatureValue>JR4Nt8PIYmpMPAgMNnJLn611o6044VJanhlYZozwlrFkGqqx4OJRRcBz+mEJEXAD4O4oOVSyAUny
+Q5N4iwMRmkRhONWNTTJtPNwV1AdXXz1kbHCwSvQZv3AwjjUVIyO/IG7iXT70msG9Hul174II/9N8
+El0xkiwnY9eN4gPohA8=
 </SignatureValue>
 <KeyInfo>
 <KeyValue>
@@ -238,75 +217,36 @@ tR6q3qFAPJH4VsICRuo=
 <CmnaRecep>LA FLORIDA</CmnaRecep>
 </Receptor>
 <Totales>
-<MntNeto>2351807</MntNeto>
+<MntNeto>646218</MntNeto>
 <MntExe>34859</MntExe>
 <TasaIVA>19</TasaIVA>
-<IVA>446843</IVA>
-<MntTotal>2833509</MntTotal>
+<IVA>122781</IVA>
+<MntTotal>803858</MntTotal>
 </Totales>
 </Encabezado>
 <Detalle>
 <NroLinDet>1</NroLinDet>
-<NmbItem>Parlantes Multimedia 180W.</NmbItem>
-<QtyItem>20</QtyItem>
-<PrcItem>4500</PrcItem>
-<MontoItem>90000</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>2</NroLinDet>
-<NmbItem>Mouse Inalambrico PS/2</NmbItem>
-<QtyItem>1</QtyItem>
-<PrcItem>5000</PrcItem>
-<MontoItem>5000</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>3</NroLinDet>
-<NmbItem>Caja de Diskettes 10 Unidades</NmbItem>
-<QtyItem>5</QtyItem>
-<PrcItem>1000</PrcItem>
-<MontoItem>5000</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>4</NroLinDet>
-<NmbItem>Pañuelo AFECTO</NmbItem>
-<QtyItem>373</QtyItem>
-<PrcItem>2966</PrcItem>
-<DescuentoPct>5</DescuentoPct>
-<DescuentoMonto>55316</DescuentoMonto>
-<MontoItem>1051002</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>5</NroLinDet>
-<NmbItem>ITEM 2 AFECTO</NmbItem>
-<QtyItem>304</QtyItem>
-<PrcItem>2027</PrcItem>
-<DescuentoPct>10</DescuentoPct>
-<DescuentoMonto>61621</DescuentoMonto>
-<MontoItem>554587</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>6</NroLinDet>
 <NmbItem>Pintura B&amp;W AFECTO</NmbItem>
 <QtyItem>30</QtyItem>
 <PrcItem>3343</PrcItem>
 <MontoItem>100290</MontoItem>
 </Detalle>
 <Detalle>
-<NroLinDet>7</NroLinDet>
+<NroLinDet>2</NroLinDet>
 <NmbItem>ITEM 2 AFECTO</NmbItem>
 <QtyItem>172</QtyItem>
 <PrcItem>3174</PrcItem>
 <MontoItem>545928</MontoItem>
 </Detalle>
 <Detalle>
-<NroLinDet>8</NroLinDet>
+<NroLinDet>3</NroLinDet>
 <IndExe>1</IndExe>
 <NmbItem>ITEM 3 SERVICIO EXENTO</NmbItem>
 <QtyItem>1</QtyItem>
 <PrcItem>34859</PrcItem>
 <MontoItem>34859</MontoItem>
 </Detalle>
-<TED version="1.0"><DD><RE>11111111-1</RE><TD>33</TD><F>3</F><FE>2020-09-27</FE><RR>77777777-7</RR><RSR>EMPRESA  LTDA</RSR><MNT>2833509</MNT><IT1>Parlantes Multimedia 180W.</IT1><CAF version="1.0">
+<TED version="1.0"><DD><RE>11111111-1</RE><TD>33</TD><F>3</F><FE>2020-09-27</FE><RR>77777777-7</RR><RSR>EMPRESA  LTDA</RSR><MNT>803858</MNT><IT1>Pintura B&amp;W AFECTO</IT1><CAF version="1.0">
 <DA>
 <RE>11111111-1</RE>
 <RS>EJEMPLO S.A.</RS>
@@ -317,7 +257,7 @@ tR6q3qFAPJH4VsICRuo=
 <IDK>100</IDK>
 </DA>
 <FRMA algoritmo="SHA1withRSA">s8jKW4d5E9NR/gaVkllgzJGwAQmtn35v0ZIQEO99pFITXLOmmX/M0TL2uLQZL/b4FYLj2uWZhG3AZ8TOjGs0WQ==</FRMA>
-</CAF><TSTED>2020-09-27T18:37:31</TSTED></DD><FRMT algoritmo="SHA1withRSA">hJvMbDnddgBOW7qprzYLTlqfGB/idSJYlYp1WyuRxb366Mi0+2BQGKWu4/9prDgK68eD5U5GWsYGuWoPA/Tw9g==</FRMT></TED><TmstFirma>2020-09-27T18:37:31</TmstFirma>
+</CAF><TSTED>2020-09-27T18:37:31</TSTED></DD><FRMT algoritmo="SHA1withRSA">yKjC7FJf1LCOVC8S+DW/L5UyQfLurn39IY6iIOpP3q0olKaSpMDB+Ctp/wvyeiBIDEhGZ5Mujk2p/Tlkp4CpiQ==</FRMT></TED><TmstFirma>2020-09-27T18:37:31</TmstFirma>
 </Documento>
 <Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
 <SignedInfo>
@@ -328,13 +268,13 @@ tR6q3qFAPJH4VsICRuo=
 <Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
 </Transforms>
 <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
-<DigestValue>DW0lajPgal+LuEHcPqh3OMr4Rx4=</DigestValue>
+<DigestValue>E8pWtS4gQKX5DHH/ugPXDa1l5Qs=</DigestValue>
 </Reference>
 </SignedInfo>
 
-<SignatureValue>NGJ0e9GX0I+W12RdSgKn2D6OKNhS4WiVeeUI0Mg/F9DgFDXs4ts994GlJB6J31jfCrhdTG84yxho
-FyaZWW2zm29Emvf6Z4ak5vOBB2/G0IDjSsyC7JzAHAmpv2HmjHjLX4mOpBH3NyxdFjh4jyG8QlHC
-4cID38UYktnlW1JhHaI=
+<SignatureValue>HKKLboQq7J1pvFC/yHLEty4s91aXsHc0qHGQGfv/QucBw7Ths0EgTaAzpRkbqueO9hKs1YUFi6Kh
+BrSseKrOKp6ds3SeBBkshwi7oTCj4vzVjHkhHk3I7kJTjd4hwuZeESMf56EOwGGajJwP8pgdRHLp
+LJqcLOCRzAz4o9I6+Xs=
 </SignatureValue>
 <KeyInfo>
 <KeyValue>
@@ -371,90 +311,29 @@ FyaZWW2zm29Emvf6Z4ak5vOBB2/G0IDjSsyC7JzAHAmpv2HmjHjLX4mOpBH3NyxdFjh4jyG8QlHC
 <CmnaRecep>LA FLORIDA</CmnaRecep>
 </Receptor>
 <Totales>
-<MntNeto>2700849</MntNeto>
-<MntExe>48429</MntExe>
+<MntNeto>607741</MntNeto>
+<MntExe>13570</MntExe>
 <TasaIVA>19</TasaIVA>
-<IVA>513161</IVA>
-<MntTotal>3262439</MntTotal>
+<IVA>115471</IVA>
+<MntTotal>736782</MntTotal>
 </Totales>
 </Encabezado>
 <Detalle>
 <NroLinDet>1</NroLinDet>
-<NmbItem>Parlantes Multimedia 180W.</NmbItem>
-<QtyItem>20</QtyItem>
-<PrcItem>4500</PrcItem>
-<MontoItem>90000</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>2</NroLinDet>
-<NmbItem>Mouse Inalambrico PS/2</NmbItem>
-<QtyItem>1</QtyItem>
-<PrcItem>5000</PrcItem>
-<MontoItem>5000</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>3</NroLinDet>
-<NmbItem>Caja de Diskettes 10 Unidades</NmbItem>
-<QtyItem>5</QtyItem>
-<PrcItem>1000</PrcItem>
-<MontoItem>5000</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>4</NroLinDet>
-<NmbItem>Pañuelo AFECTO</NmbItem>
-<QtyItem>373</QtyItem>
-<PrcItem>2966</PrcItem>
-<DescuentoPct>5</DescuentoPct>
-<DescuentoMonto>55316</DescuentoMonto>
-<MontoItem>1051002</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>5</NroLinDet>
-<NmbItem>ITEM 2 AFECTO</NmbItem>
-<QtyItem>304</QtyItem>
-<PrcItem>2027</PrcItem>
-<DescuentoPct>10</DescuentoPct>
-<DescuentoMonto>61621</DescuentoMonto>
-<MontoItem>554587</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>6</NroLinDet>
-<NmbItem>Pintura B&amp;W AFECTO</NmbItem>
-<QtyItem>30</QtyItem>
-<PrcItem>3343</PrcItem>
-<MontoItem>100290</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>7</NroLinDet>
-<NmbItem>ITEM 2 AFECTO</NmbItem>
-<QtyItem>172</QtyItem>
-<PrcItem>3174</PrcItem>
-<MontoItem>545928</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>8</NroLinDet>
-<IndExe>1</IndExe>
-<NmbItem>ITEM 3 SERVICIO EXENTO</NmbItem>
-<QtyItem>1</QtyItem>
-<PrcItem>34859</PrcItem>
-<MontoItem>34859</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>9</NroLinDet>
 <NmbItem>ITEM 1 AFECTO</NmbItem>
 <QtyItem>169</QtyItem>
 <PrcItem>2791</PrcItem>
 <MontoItem>471679</MontoItem>
 </Detalle>
 <Detalle>
-<NroLinDet>10</NroLinDet>
+<NroLinDet>2</NroLinDet>
 <NmbItem>ITEM 2 AFECTO</NmbItem>
 <QtyItem>72</QtyItem>
 <PrcItem>2933</PrcItem>
 <MontoItem>211176</MontoItem>
 </Detalle>
 <Detalle>
-<NroLinDet>11</NroLinDet>
+<NroLinDet>3</NroLinDet>
 <IndExe>1</IndExe>
 <NmbItem>ITEM 3 SERVICIO EXENTO</NmbItem>
 <QtyItem>2</QtyItem>
@@ -467,7 +346,7 @@ FyaZWW2zm29Emvf6Z4ak5vOBB2/G0IDjSsyC7JzAHAmpv2HmjHjLX4mOpBH3NyxdFjh4jyG8QlHC
 <TpoValor>%</TpoValor>
 <ValorDR>11</ValorDR>
 </DscRcgGlobal>
-<TED version="1.0"><DD><RE>11111111-1</RE><TD>33</TD><F>4</F><FE>2020-09-27</FE><RR>77777777-7</RR><RSR>EMPRESA  LTDA</RSR><MNT>3262439</MNT><IT1>Parlantes Multimedia 180W.</IT1><CAF version="1.0">
+<TED version="1.0"><DD><RE>11111111-1</RE><TD>33</TD><F>4</F><FE>2020-09-27</FE><RR>77777777-7</RR><RSR>EMPRESA  LTDA</RSR><MNT>736782</MNT><IT1>ITEM 1 AFECTO</IT1><CAF version="1.0">
 <DA>
 <RE>11111111-1</RE>
 <RS>EJEMPLO S.A.</RS>
@@ -478,7 +357,7 @@ FyaZWW2zm29Emvf6Z4ak5vOBB2/G0IDjSsyC7JzAHAmpv2HmjHjLX4mOpBH3NyxdFjh4jyG8QlHC
 <IDK>100</IDK>
 </DA>
 <FRMA algoritmo="SHA1withRSA">s8jKW4d5E9NR/gaVkllgzJGwAQmtn35v0ZIQEO99pFITXLOmmX/M0TL2uLQZL/b4FYLj2uWZhG3AZ8TOjGs0WQ==</FRMA>
-</CAF><TSTED>2020-09-27T18:37:31</TSTED></DD><FRMT algoritmo="SHA1withRSA">QFmfgFOki7LjmBO/c4mhIgw/3giFUiNk8lgLBzg0a269ezbnXLu034xf67dvY8vSu0n4ygjFacMa+cvs4qLTzA==</FRMT></TED><TmstFirma>2020-09-27T18:37:31</TmstFirma>
+</CAF><TSTED>2020-09-27T18:37:31</TSTED></DD><FRMT algoritmo="SHA1withRSA">0W/5OZZLgzB6DqR8jMoonaEfwUKPaAayyLKD5E+mm71jdPmL1v5qR/18FEgyiMgWt/b2uM9NIPEDUnWmHWdDPg==</FRMT></TED><TmstFirma>2020-09-27T18:37:31</TmstFirma>
 </Documento>
 <Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
 <SignedInfo>
@@ -489,13 +368,13 @@ FyaZWW2zm29Emvf6Z4ak5vOBB2/G0IDjSsyC7JzAHAmpv2HmjHjLX4mOpBH3NyxdFjh4jyG8QlHC
 <Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
 </Transforms>
 <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
-<DigestValue>BSKGEvPpbHWnl/txC4xG76bKe1k=</DigestValue>
+<DigestValue>m/2d2dBKcoQsEbZluqVIiyWU+K0=</DigestValue>
 </Reference>
 </SignedInfo>
 
-<SignatureValue>TU5h+Y/Kn+KkixvEOSJ9PYZs6Oh40vzVNBzjn06TUO7iUv7MdHdGteFDebLd/RH9GfRi3fxUjmYX
-IAd6X8U5J1ZT1nwLgHNZWk6CYTrXfBLPrqRBVXfPjAx63CA1Vhc/fzsQZ1F8YUXFF0MGc20bx1Df
-q1JH9wW1UnZVy/z/A5g=
+<SignatureValue>TAHg4SoNGnLKaf5q1SVS5tWIlSaIxYV8CjskGLQ+2wUSrm2D2AqLuHsqROnnvwgCgMKN/90zLW3G
+3CADVdZ0iUEyCVwex+RoKS82YgbulykfpnoTiCOIsT7OyoRhPu9qNthJR4wlnq9L/zjVcZeMZr1C
+SdOjitvOf1DPQnWk0AY=
 </SignatureValue>
 <KeyInfo>
 <KeyValue>
@@ -616,28 +495,21 @@ i16Ua6FgFxfZmZtRSyM=
 <CmnaRecep>LA FLORIDA</CmnaRecep>
 </Receptor>
 <Totales>
-<MntNeto>823905</MntNeto>
+<MntNeto>823904</MntNeto>
 <TasaIVA>19</TasaIVA>
 <IVA>156542</IVA>
-<MntTotal>980447</MntTotal>
+<MntTotal>980446</MntTotal>
 </Totales>
 </Encabezado>
 <Detalle>
 <NroLinDet>1</NroLinDet>
-<NmbItem>CORRIGE GIRO DEL RECEPTOR</NmbItem>
-<QtyItem>1</QtyItem>
-<PrcItem>1</PrcItem>
-<MontoItem>1</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>2</NroLinDet>
 <NmbItem>Pañuelo AFECTO</NmbItem>
 <QtyItem>137</QtyItem>
 <PrcItem>2966</PrcItem>
 <MontoItem>406342</MontoItem>
 </Detalle>
 <Detalle>
-<NroLinDet>3</NroLinDet>
+<NroLinDet>2</NroLinDet>
 <NmbItem>ITEM 2 AFECTO</NmbItem>
 <QtyItem>206</QtyItem>
 <PrcItem>2027</PrcItem>
@@ -651,7 +523,7 @@ i16Ua6FgFxfZmZtRSyM=
 <CodRef>3</CodRef>
 <RazonRef>Devolución de mercaderías</RazonRef>
 </Referencia>
-<TED version="1.0"><DD><RE>11111111-1</RE><TD>61</TD><F>2</F><FE>2020-09-27</FE><RR>77777777-7</RR><RSR>EMPRESA  LTDA</RSR><MNT>980447</MNT><IT1>CORRIGE GIRO DEL RECEPTOR</IT1><CAF version="1.0">
+<TED version="1.0"><DD><RE>11111111-1</RE><TD>61</TD><F>2</F><FE>2020-09-27</FE><RR>77777777-7</RR><RSR>EMPRESA  LTDA</RSR><MNT>980446</MNT><IT1>Pañuelo AFECTO</IT1><CAF version="1.0">
 <DA>
 <RE>11111111-1</RE>
 <RS>DUMMY COMPANY</RS>
@@ -662,7 +534,7 @@ i16Ua6FgFxfZmZtRSyM=
 <IDK>100</IDK>
 </DA>
 <FRMA algoritmo="SHA1withRSA">c2lpLXNpZ25hdHVyZQ==</FRMA>
-</CAF><TSTED>2020-09-27T18:37:31</TSTED></DD><FRMT algoritmo="SHA1withRSA">TEWzoWPNh3nzf/IZwOI0f69uJYonJ03LbTmUiUzFXeefag581MZnlSQNrAYrqaomLARjrq0vRORvQhSJPRfrBHVD0DiiKKy2tT35H+umHX7P7Ias3uuQRFh9zlY5r2uPyJFN+rmCurt4FGrbHQthoc1dTJOMq9B9EcMDJhPM+ng=</FRMT></TED><TmstFirma>2020-09-27T18:37:31</TmstFirma>
+</CAF><TSTED>2020-09-27T18:37:31</TSTED></DD><FRMT algoritmo="SHA1withRSA">h83UAP0Hz/quYMylWa5Uwv1ZAYxD1rA2o1+Lb1LWoVzU6YJ1897dOgpFKYWoqcgTrpI0N3wCut0MOcooqbdVtvrMyGCc+eeuf8bGisfHJjFP5ukMQm+W9tz5SqRh5qeQq3Dj2wD1iQnjKUnSFyUefBU3QVnfIz5i3//LISueh9o=</FRMT></TED><TmstFirma>2020-09-27T18:37:31</TmstFirma>
 </Documento>
 <Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
 <SignedInfo>
@@ -673,13 +545,13 @@ i16Ua6FgFxfZmZtRSyM=
 <Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
 </Transforms>
 <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
-<DigestValue>HOfb+E15CWs6G7URa6ky9RZsANg=</DigestValue>
+<DigestValue>fiGl++J9EqFO+L5Xeuhd5urOuQY=</DigestValue>
 </Reference>
 </SignedInfo>
 
-<SignatureValue>MMX+r6f7W5PJJNcnVpYT8M76LazmuHiptMLXVYJ4iFyCf7UDloN7U6ADoDAARe4KcbvUMWzYTpgB
-W2OaaWWcRtWw1iIBlrUHD9V9bUoVxPCppHIvNSu5weTam6VZ5G3hJDNJuRIQa/pr1i5IJaQPnkui
-m3lLCjPNpNzOxvgcYnQ=
+<SignatureValue>B1oU5p00Q9l6muvAuZj7haXzCoiJGz7frObzCS0zjM3Z6moS3+GEiKgYd1/GaMfh4j18F/6OKE4D
+5lcvDuYTjBRGiKPQNgStNd5nIak/OQgMSzex1uC+Y/yetGsRCSr5Rc0JAMNrhawbaNz4GarIP3g+
+oV7g4ljdjkMM1cs7Emo=
 </SignatureValue>
 <KeyInfo>
 <KeyValue>
@@ -716,35 +588,12 @@ m3lLCjPNpNzOxvgcYnQ=
 <CmnaRecep>LA FLORIDA</CmnaRecep>
 </Receptor>
 <Totales>
-<MntNeto>823906</MntNeto>
-<TasaIVA>19</TasaIVA>
-<IVA>156542</IVA>
-<MntTotal>980448</MntTotal>
+<MntNeto>1</MntNeto>
+<MntTotal>1</MntTotal>
 </Totales>
 </Encabezado>
 <Detalle>
 <NroLinDet>1</NroLinDet>
-<NmbItem>CORRIGE GIRO DEL RECEPTOR</NmbItem>
-<QtyItem>1</QtyItem>
-<PrcItem>1</PrcItem>
-<MontoItem>1</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>2</NroLinDet>
-<NmbItem>Pañuelo AFECTO</NmbItem>
-<QtyItem>137</QtyItem>
-<PrcItem>2966</PrcItem>
-<MontoItem>406342</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>3</NroLinDet>
-<NmbItem>ITEM 2 AFECTO</NmbItem>
-<QtyItem>206</QtyItem>
-<PrcItem>2027</PrcItem>
-<MontoItem>417562</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>4</NroLinDet>
 <NmbItem>ANULA FACTURA</NmbItem>
 <QtyItem>1</QtyItem>
 <PrcItem>1</PrcItem>
@@ -758,7 +607,7 @@ m3lLCjPNpNzOxvgcYnQ=
 <CodRef>1</CodRef>
 <RazonRef>Anula factura</RazonRef>
 </Referencia>
-<TED version="1.0"><DD><RE>11111111-1</RE><TD>61</TD><F>3</F><FE>2020-09-27</FE><RR>77777777-7</RR><RSR>EMPRESA  LTDA</RSR><MNT>980448</MNT><IT1>CORRIGE GIRO DEL RECEPTOR</IT1><CAF version="1.0">
+<TED version="1.0"><DD><RE>11111111-1</RE><TD>61</TD><F>3</F><FE>2020-09-27</FE><RR>77777777-7</RR><RSR>EMPRESA  LTDA</RSR><MNT>1</MNT><IT1>ANULA FACTURA</IT1><CAF version="1.0">
 <DA>
 <RE>11111111-1</RE>
 <RS>DUMMY COMPANY</RS>
@@ -769,7 +618,7 @@ m3lLCjPNpNzOxvgcYnQ=
 <IDK>100</IDK>
 </DA>
 <FRMA algoritmo="SHA1withRSA">c2lpLXNpZ25hdHVyZQ==</FRMA>
-</CAF><TSTED>2020-09-27T18:37:31</TSTED></DD><FRMT algoritmo="SHA1withRSA">auvA1oy8MoP6DXew2FWhgzhsXQYX6wU1c7WqG9uNkdYC1PzcBD1psZS+GsM70WfySKYYR7UkDNm0XcrreNfFsWmhb4JRuNkbVqDggdEo/jpXMfKOhCI3HlL6l/d2DcGnN4+AfCjPjqekSsgw8ZV+7n8rgSz2EpOHZcouKJ2YewU=</FRMT></TED><TmstFirma>2020-09-27T18:37:31</TmstFirma>
+</CAF><TSTED>2020-09-27T18:37:31</TSTED></DD><FRMT algoritmo="SHA1withRSA">rPMm29sl/69DbBw7j6JDwLz7SAQWlIKSyLcxjt+SRecTDY54o7GccpK5YtXDfRJXmfTWv52Tm1wqPAlirYtSH3lLLjPb7tFQzZ0CAiUt4k9xdY4IA+uWc2LXJGt2Ii9vYEW7hTlHYxSSmYZccD48LpiMb+mSDjS/WZrIysmmpqc=</FRMT></TED><TmstFirma>2020-09-27T18:37:31</TmstFirma>
 </Documento>
 <Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
 <SignedInfo>
@@ -780,13 +629,13 @@ m3lLCjPNpNzOxvgcYnQ=
 <Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
 </Transforms>
 <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
-<DigestValue>gkuinUipc+FWQ0xtk95xybZvWi8=</DigestValue>
+<DigestValue>IqY/v8PsM5Z1zoeQT1aKEHRMYFc=</DigestValue>
 </Reference>
 </SignedInfo>
 
-<SignatureValue>XrOzwySqzyNrfzobMWsR33E/eFTJ+0P4rOrvv4tGs4NSH78KMTuEdLPpBhtaYm+fJo2ghpMt7OOJ
-Qmdl4mxvX5bdTc2d+QuchX9oakVmGeqbd2J4oC9SI0M5Oh+loVqIhM69nT6NL4xMSdi1eo8qHLHI
-pjMEvvfFqi7ihEeay9A=
+<SignatureValue>O8+7QguWPWIBQgLmhTwUd4yiK1S+HTNqWVCEqmW+qgHBV4Rlu8HVjAQ8FHJnyDwp4gY8n0gw4zWh
+pzSyMsJ3en1noI+025oXgAgvvXpL1WU1pFBZmtNQnd6AB/45NiUwTJT7ScU17AX6xbTXOg5+7wgg
+pWHZ4wRLPC/oXo8Lerk=
 </SignatureValue>
 <KeyInfo>
 <KeyValue>
@@ -894,13 +743,13 @@ aK/PZ9STDnpF1KuL9Q9BIB4i65rjeHTf9ywdaI9lghpNOcr2gRd+tAaP5ri7QPUnS+34S3Cpqg9b
 <Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
 </Transforms>
 <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
-<DigestValue>Y5Gxt76wD344aY2AeKj8dBMM8No=</DigestValue>
+<DigestValue>1IfJmX5nPDd1uU/wfmDoWOOAByo=</DigestValue>
 </Reference>
 </SignedInfo>
 
-<SignatureValue>qpl0EyAGo6Orxm2KQcglYwgIn5hP9Lt5/5ctOCrbTONyb5i5USS4fUSxgt8ighwFpPBcnHGXpS/9
-PhGUP9aBb5URIfvklqea0FOEIWA8orgGSjZ8DLM33eKhKXQGHN409FzptrkWf2XqJyOY4feK1bQv
-rjM3kjku125VY4uhq6Q=
+<SignatureValue>GIYzrM2r5O2KQBrPdILK+aFygQceehOl6fATugERdBG1WW4YcGF3wz/pp5RzyWnKpuUUjEA83lRq
+EZtVmamjCjMeptSnUKWiGUY1/RYEwPzxYYWrIREhA5+er3Q7375znvD74Elp2zdNAWKRTtj+kPQu
+ZCU4E6wkKphyw0FdEF0=
 </SignatureValue>
 <KeyInfo>
 <KeyValue>

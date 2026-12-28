@@ -71,6 +71,13 @@ class SiiCreditNote extends Facade
     protected static string $fakeClass = FakeCreditNoteBuilder::class;
 
     /**
+     * Builders keep the document being built, so every call starts a new one.
+     *
+     * @var bool
+     */
+    protected static $cached = false;
+
+    /**
      * @inheritDoc
      */
     protected static function getFacadeAccessor(): string

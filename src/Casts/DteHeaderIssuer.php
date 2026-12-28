@@ -42,16 +42,18 @@ class DteHeaderIssuer extends DteBlock
         $writer->writeElement('RznSoc', (string) $this['name']);
         $writer->writeElement('GiroEmis', (string) $this['activity']);
 
+        // The order below is the DTE_v10.xsd sequence.
+        $this->optionalElement($writer, 'Telefono', $this['telephone'] ?? null);
+
         foreach ((array) $this['activity_code'] as $acteco) {
             $writer->writeElement('Acteco', (string) $acteco);
         }
 
         $this->optionalElements($writer, $this->toArray(), [
-            'telephone' => 'Telefono',
+            'branch' => 'CdgSIISucur',
             'address' => 'DirOrigen',
             'commune' => 'CmnaOrigen',
             'city' => 'CiudadOrigen',
-            'branch' => 'CdgSIISucur',
         ]);
 
         $writer->endElement(); // Emisor

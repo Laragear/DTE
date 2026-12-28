@@ -380,7 +380,7 @@ $item = Item::make(
     name: 'Crema de Leche', 
     unitPrice: 1_200,
     quantity: 10,
-    discountPercentage: 0.15,
+    discountPercentage: 15, // 15%
     taxes: [15 => 1_900] // Automatically subtracts Retention Code 15
 );
 
@@ -1044,6 +1044,8 @@ Both entry points are also available as Artisan commands for periods that are as
 php artisan dte:send-iecv --period=2024-03 --type=sales --issuer=76.543.210-K
 php artisan dte:poll-iecv-status
 ```
+
+With `--type=purchases`, the command files the documents the issuer received from its suppliers, plus its own purchase invoices (type 46) and their notes. Sales are never included.
 
 ## SII RCV (Registro de Compras y Ventas)
 

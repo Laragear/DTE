@@ -91,6 +91,15 @@ class PersistDocument
             throw new LogicException('Cannot update a document that has not been hydrated.');
         }
 
+        // A folio belongs to the CAF of one document type, so a new type needs a new one.
+        if ($dte->document_type !== $data->attributes['document_type']) {
+            $dte->forceFill(['folio' => null, 'sii_caf_id' => null]);
+        }
+
+        // The builder amounts are authoritative: a loaded old payload would make the
+        // model's saving hook recalculate and overwrite them with the previous items.
+        $dte->unsetRelation('payload');
+
         $dte->forceFill(array_merge($data->attributes, [
             'status' => $dte->status === DteStatus::Draft ? DteStatus::Draft : DteStatus::Pending,
             'repairs' => null,

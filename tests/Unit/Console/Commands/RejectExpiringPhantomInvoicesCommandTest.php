@@ -61,20 +61,21 @@ class RejectExpiringPhantomInvoicesCommandTest extends DatabaseTestCase
             $expiredDoc2,
         ): void {
             $mock->expects('__setSoapHeaders')->twice();
+            $mock->allows('__setCookie');
 
             $mock
                 ->expects('__soapCall')
-                ->with('ReclamoDoc', Mockery::on(function ($args) use ($expiredDoc1) {
-                    return $args[0]['RutEmisor'] === $expiredDoc1->issuer_rut->num;
+                ->with('ingresarAceptacionReclamoDoc', Mockery::on(function ($args) use ($expiredDoc1) {
+                    return $args[0] === (string) $expiredDoc1->issuer_rut->num;
                 }))
                 ->andThrow(new RuntimeException('API Error'));
 
             $mock
                 ->expects('__soapCall')
-                ->with('ReclamoDoc', Mockery::on(function ($args) use ($expiredDoc2) {
-                    return $args[0]['RutEmisor'] === $expiredDoc2->issuer_rut->num;
+                ->with('ingresarAceptacionReclamoDoc', Mockery::on(function ($args) use ($expiredDoc2) {
+                    return $args[0] === (string) $expiredDoc2->issuer_rut->num;
                 }))
-                ->andReturn((object) ['ReclamoDocResult' => (object) ['status' => 0]]);
+                ->andReturn((object) ['codResp' => 0]);
         });
 
         $this->mock(SoapProxy::class, static function (MockInterface $mock) use ($client): void {
@@ -134,12 +135,13 @@ class RejectExpiringPhantomInvoicesCommandTest extends DatabaseTestCase
 
         $client = $this->mock(SoapClient::class, static function (MockInterface $mock) use ($expiredDoc): void {
             $mock->expects('__setSoapHeaders');
+            $mock->allows('__setCookie');
             $mock
                 ->expects('__soapCall')
-                ->with('ReclamoDoc', Mockery::on(function ($args) use ($expiredDoc) {
-                    return $args[0]['RutEmisor'] === $expiredDoc->issuer_rut->num && $args[0]['AccionDoc'] === 'RCD';
+                ->with('ingresarAceptacionReclamoDoc', Mockery::on(function ($args) use ($expiredDoc) {
+                    return $args[0] === (string) $expiredDoc->issuer_rut->num && $args[4] === 'RCD';
                 }))
-                ->andReturn((object) ['ReclamoDocResult' => (object) ['status' => 0]]);
+                ->andReturn((object) ['codResp' => 0]);
         });
 
         $this->mock(SoapProxy::class, static function (MockInterface $mock) use ($client): void {

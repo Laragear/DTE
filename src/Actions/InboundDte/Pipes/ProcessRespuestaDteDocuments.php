@@ -10,6 +10,8 @@ use Laragear\Dte\Models\SiiDte;
 use Laragear\Rut\Rut;
 use SimpleXMLElement;
 
+use function in_array;
+
 class ProcessRespuestaDteDocuments
 {
     /**
@@ -82,9 +84,9 @@ class ProcessRespuestaDteDocuments
      */
     protected function applyStatusTransition(SiiDte $siiDte, string $estadoDte): void
     {
-        if ($estadoDte === '0' || $estadoDte === 'ACD') {
+        if (in_array($estadoDte, ['0', '1', 'ACD'], true)) {
             $siiDte->accepted_at ??= $this->date->now();
-        } elseif ($estadoDte === '1' || $estadoDte === 'RCD') {
+        } elseif (in_array($estadoDte, ['2', 'RCD'], true)) {
             $siiDte->rejected_at ??= $this->date->now();
         }
 

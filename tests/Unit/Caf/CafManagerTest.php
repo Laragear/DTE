@@ -175,6 +175,35 @@ class CafManagerTest extends DatabaseTestCase
         static::assertTrue($called);
     }
 
+    public function test_allocate_marks_an_exhausted_caf_and_uses_the_next_one(): void
+    {
+        $exhausted = SiiCaf::factory()->create([
+            'document_type' => DteType::Invoice,
+            'folio_from' => 10,
+            'folio_to' => 10,
+            'folio_current' => 10,
+            'folio_annuled' => [10],
+            'expires_on' => now()->addDays(10),
+        ]);
+
+        SiiCaf::factory()->create([
+            'rut' => $exhausted->rut,
+            'document_type' => DteType::Invoice,
+            'folio_from' => 11,
+            'folio_to' => 20,
+            'folio_current' => 11,
+            'folio_annuled' => [],
+            'expires_on' => now()->addDays(10),
+        ]);
+
+        static::assertSame(11, $this->allocate($this->app->make(CafManager::class), $exhausted->rut));
+
+        $exhausted->refresh();
+
+        static::assertNotNull($exhausted->depleted_at);
+        static::assertSame(10, $exhausted->folios->current);
+    }
+
     public function test_allocate_throws_after_max_attempts(): void
     {
         $issuer = Rut::parse('76.123.456-7');

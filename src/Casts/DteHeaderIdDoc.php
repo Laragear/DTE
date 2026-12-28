@@ -42,10 +42,15 @@ class DteHeaderIdDoc extends DteBlock
 
         $this->optionalElement($writer, 'IndNoRebaja', $this['non_rebillable'] ?? null);
 
+        // The order below is the DTE_v10.xsd sequence.
+        $this->optionalElement($writer, 'TipoDespacho', $this['tipo_despacho'] ?? null);
+        $this->optionalElement($writer, 'IndTraslado', $this['ind_traslado'] ?? null);
+
         // <FmaPago> values: 1=Contado, 2=Crédito, 3=Sin costo
-        if (($payment = $this['payment']) !== null) {
+        $payment = $this['payment'];
+
+        if ($payment !== null) {
             $writer->writeElement('FmaPago', (string) $payment['condition']);
-            $this->optionalElement($writer, 'FchVenc', $payment['expiration_date'] ?? null);
         }
 
         foreach ($this['payments'] ?? [] as $row) {
@@ -56,8 +61,8 @@ class DteHeaderIdDoc extends DteBlock
             $writer->endElement(); // MntPagos
         }
 
-        $this->optionalElement($writer, 'IndTraslado', $this['ind_traslado'] ?? null);
-        $this->optionalElement($writer, 'TipoDespacho', $this['tipo_despacho'] ?? null);
+        $this->optionalElement($writer, 'FchVenc', $payment['expiration_date'] ?? null);
+
         $this->optionalElement($writer, 'IndMntNeto', $this['ind_mnt_neto'] ?? null);
 
         $writer->endElement(); // IdDoc

@@ -27,7 +27,7 @@ class MakeFakeCertificateCommand extends Command
                             {--rut= : The RUT for the certificate (defaults to dummy)}
                             {--disk= : The storage disk to use to save the .p12 certificate}
                             {--path= : The path to save the .p12 certificate}
-                            {--password=secret : The password for the .p12 certificate}';
+                            {--password= : The password for the .p12 certificate (defaults to the configured one)}';
 
     /**
      * The console command description.

@@ -10,6 +10,7 @@ use Google\Service\Gmail\MessagePartBody;
 use Google\Service\Gmail\MessagePartHeader;
 use Google\Service\Gmail\ModifyMessageRequest;
 use Google\Service\Gmail\Resource\UsersMessages;
+use Google\Service\Gmail\Resource\UsersMessagesAttachments;
 use Laragear\Dte\Data\InboundEmailData;
 use Laragear\Dte\Mailbox\Drivers\GoogleWorkspaceClientFactory;
 use Laragear\Dte\Mailbox\Drivers\GoogleWorkspaceDriver;
@@ -92,6 +93,51 @@ class GoogleWorkspaceDriverTest extends TestCase
         static::assertSame('sender@domain.com', $emails[0]->sender);
         static::assertSame('Test 1', $emails[0]->subject);
         static::assertStringContainsString('<?xml', $emails[0]->xmlAttachment);
+    }
+
+    public function test_downloads_a_nested_xml_attachment(): void
+    {
+        $this->mock(Client::class);
+
+        $part = new MessagePart;
+        $part->setMimeType('application/xml');
+        $body = new MessagePartBody;
+        $body->setAttachmentId('att1');
+        $part->setBody($body);
+
+        $container = new MessagePart;
+        $container->setMimeType('multipart/mixed');
+        $container->setParts([$part]);
+
+        $payload = new MessagePart;
+        $payload->setHeaders([]);
+        $payload->setParts([$container]);
+
+        $message = new Message;
+        $message->setId('msg1');
+        $message->setPayload($payload);
+
+        $list = Mockery::mock();
+        $list->expects('getMessages')->andReturn([$message]);
+
+        $usersMessages = Mockery::mock(UsersMessages::class);
+        $usersMessages->expects('listUsersMessages')->andReturn($list);
+        $usersMessages->expects('get')->andReturn($message);
+
+        $attachment = new MessagePartBody;
+        $attachment->setData(strtr(base64_encode('<?xml version="1.0"?><EnvioDTE></EnvioDTE>'), ['+' => '-', '/' => '_']));
+
+        $attachments = Mockery::mock(UsersMessagesAttachments::class);
+        $attachments->expects('get')->with('me', 'msg1', 'att1')->andReturn($attachment);
+
+        $this->mock(Gmail::class, static function (MockInterface $mock) use ($usersMessages, $attachments): void {
+            $mock->users_messages = $usersMessages;
+            $mock->users_messages_attachments = $attachments;
+        });
+
+        $emails = iterator_to_array($this->makeDriver()->unread());
+
+        static::assertStringContainsString('<EnvioDTE>', $emails[0]->xmlAttachment);
     }
 
     public function test_marks_as_read(): void

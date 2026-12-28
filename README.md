@@ -1045,6 +1045,8 @@ php artisan dte:send-iecv --period=2024-03 --type=sales --issuer=76.543.210-K
 php artisan dte:poll-iecv-status
 ```
 
+With `--type=purchases`, the command files the documents the issuer received from its suppliers, plus its own purchase invoices (type 46) and their notes. Sales are never included.
+
 ## SII RCV (Registro de Compras y Ventas)
 
 This library provides a robust **Cuadratura Engine** that parses official SII *Registro de Compras y Ventas* CSV exports to securely synchronize and reconcile your database automatically. 

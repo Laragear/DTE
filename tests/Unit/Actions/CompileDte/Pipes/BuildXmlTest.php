@@ -259,16 +259,49 @@ class BuildXmlTest extends DatabaseTestCase
                 // Assert Transport
                 static::assertStringContainsString('<Transporte>', $xml);
                 static::assertStringContainsString('<Patente>AA1122</Patente>', $xml);
-                static::assertStringContainsString('<PatenteVehiculo>BB3344</PatenteVehiculo>', $xml);
+                static::assertStringContainsString('<PatenteCarro>BB3344</PatenteCarro>', $xml);
                 static::assertStringContainsString('<RUTTrans>22222222-2</RUTTrans>', $xml);
                 static::assertStringContainsString('<Chofer>', $xml);
-                static::assertStringContainsString('<RUT>33333333-3</RUT>', $xml);
-                static::assertStringContainsString('<Nombre>John Doe</Nombre>', $xml);
+                static::assertStringContainsString('<RUTChofer>33333333-3</RUTChofer>', $xml);
+                static::assertStringContainsString('<NombreChofer>John Doe</NombreChofer>', $xml);
                 static::assertStringContainsString('</Chofer>', $xml);
                 static::assertStringContainsString('<DirDest>123 Fake St</DirDest>', $xml);
                 static::assertStringContainsString('<CmnaDest>Santiago</CmnaDest>', $xml);
                 static::assertStringContainsString('<CiudadDest>Santiago</CiudadDest>', $xml);
                 static::assertStringContainsString('</Transporte>', $xml);
+
+                return true;
+            });
+    }
+
+    public function test_header_elements_follow_the_schema_order(): void
+    {
+        $compilation = $this->makeCompilation([
+            'payment' => ['condition' => 2, 'expiration_date' => '2023-12-31'],
+            'transport' => ['carrier_rut' => '222222222'],
+        ]);
+
+        $payload = $compilation->payload();
+        $payload->header_id_doc = [
+            'payments' => [['date' => '2023-12-31', 'amount' => 100]],
+            'ind_traslado' => 1,
+            'tipo_despacho' => 2,
+        ] + $payload->header_id_doc->toArray();
+        $payload->header_issuer = ['telephone' => '+562', 'branch' => '1234', 'address' => 'Main 1'] + $payload->header_issuer->toArray();
+        $payload->header_totals = ['non_billable' => 10] + $payload->header_totals->toArray();
+
+        $this->pipeline(Compile::class)
+            ->isolatePipe(BuildXml::class)
+            ->send($compilation)
+            ->assertPassable(function (Compilation $data) {
+                $xml = preg_replace('/>\s+</', '><', $data->document->saveXML());
+
+                static::assertMatchesRegularExpression(
+                    '/<TipoDespacho>.*<IndTraslado>.*<FmaPago>.*<MntPagos>.*<FchVenc>/', $xml,
+                );
+                static::assertMatchesRegularExpression('/<Telefono>.*<Acteco>.*<CdgSIISucur>.*<DirOrigen>/', $xml);
+                static::assertStringContainsString('<RUTTrans>22222222-2</RUTTrans>', $xml);
+                static::assertStringContainsString('<MontoNF>10</MontoNF>', $xml);
 
                 return true;
             });

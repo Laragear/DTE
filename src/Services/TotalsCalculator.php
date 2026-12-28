@@ -38,10 +38,17 @@ class TotalsCalculator
         $base = $baseTotals;
 
         if ($base === null) {
+            $amount = $this->taxableAmount($items);
+
+            // Receipt (boleta) prices already include IVA, so it is extracted instead of added.
+            $net = $documentType === DteType::Receipt
+                ? (int) round($amount / (1 + SiiTaxes::ivaDecimal()), mode: PHP_ROUND_HALF_UP)
+                : $amount;
+
             $base = [
-                'net' => $net = $this->taxableAmount($items),
+                'net' => $net,
                 'exempt' => $this->exemptAmount($items),
-                'tax' => $this->taxFor($net, $documentType),
+                'tax' => $documentType === DteType::Receipt ? $amount - $net : $this->taxFor($net, $documentType),
             ];
         }
 

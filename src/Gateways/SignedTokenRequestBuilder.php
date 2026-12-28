@@ -24,7 +24,7 @@ class SignedTokenRequestBuilder
     protected const string XML_ENCODING = 'UTF-8';
 
     /**
-     * The ID attribute value required by XmlSigner::sign().
+     * The ID attribute value of the getToken root element.
      */
     protected const string TOKEN_ELEMENT_ID = 'GetToken';
 
@@ -98,7 +98,8 @@ class SignedTokenRequestBuilder
      */
     protected function sign(DOMElement $target, DigitalCertificate $certificate): void
     {
-        $this->signer->sign($target, $certificate);
+        // Enveloped form (URI=""): the <Signature> goes inside the root, as in the SOAP flow.
+        $this->signer->signRoot($target, $certificate);
     }
 
     /**
@@ -106,8 +107,9 @@ class SignedTokenRequestBuilder
      */
     protected function serialize(DOMDocument $doc): string
     {
-        // Strips all whitespace/newlines from the body while preserving a
-        // properly formatted single XML declaration line at the top.
+        // Strips all line breaks from the body while preserving a properly formatted
+        // single XML declaration line at the top. Safe after signing only because the
+        // signed bytes (the root and the SignedInfo stub) contain none.
         $xmlString = $doc->saveXML();
         $xmlString = str_replace(["\r", "\n"], '', $xmlString);
         $xmlString = str_replace(

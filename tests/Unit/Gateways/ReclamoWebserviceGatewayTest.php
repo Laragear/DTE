@@ -21,8 +21,10 @@ use Tests\DatabaseTestCase;
 
 class ReclamoWebserviceGatewayTest extends DatabaseTestCase
 {
-    protected function makeGateway(DteEnv $environment = DteEnv::Production): ReclamoWebserviceGateway
-    {
+    protected function makeGateway(
+        DteEnv $environment = DteEnv::Production,
+        ?string $action = null,
+    ): ReclamoWebserviceGateway {
         $token = new Token('sii-reclamo-token', time() + 3600);
         $this->mock(TokenAuthenticator::class, static function (MockInterface $mock) use ($token): void {
             $mock->expects('token')->zeroOrMoreTimes()->andReturn($token);
@@ -30,14 +32,15 @@ class ReclamoWebserviceGatewayTest extends DatabaseTestCase
                 ->andReturnUsing(fn($request, $issuer) => $request());
         });
 
-        $mockClient = Mockery::mock(SoapClient::class, static function (MockInterface $mock): void {
+        $mockClient = Mockery::mock(SoapClient::class, static function (MockInterface $mock) use ($action): void {
             $mock->expects('__setSoapHeaders');
+            $mock->allows('__setCookie');
             $mock
                 ->expects('__soapCall')
-                ->with('ReclamoDoc', Mockery::any())
-                ->andReturn((object) [
-                    'ReclamoDocResult' => (object) ['status' => '0'],
-                ]);
+                ->with('ingresarAceptacionReclamoDoc', Mockery::on(
+                    static fn (array $args): bool => $action === null || $args[4] === $action,
+                ))
+                ->andReturn((object) ['codResp' => 0]);
         });
 
         $this->mock(SoapProxy::class, static function (MockInterface $mock) use ($mockClient): void {
@@ -122,6 +125,46 @@ class ReclamoWebserviceGatewayTest extends DatabaseTestCase
         $gateway->rejectGoods($document, 'Mercadería no recibida');
     }
 
+    public function test_calls_the_operation_the_service_publishes(): void
+    {
+        $document = $this->makeDocument();
+        $token = new Token('sii-token', time() + 3600);
+        $this->mock(TokenAuthenticator::class, static function (MockInterface $mock) use ($token): void {
+            $mock->allows('token')->andReturn($token);
+            $mock->allows('retryWithFreshToken')->andReturnUsing(fn($request, $issuer) => $request());
+        });
+
+        $client = Mockery::mock(SoapClient::class);
+        $client->expects('__setSoapHeaders');
+        $client->expects('__setCookie')->with('TOKEN', 'sii-token');
+        $client->expects('__soapCall')->with('ingresarAceptacionReclamoDoc', [
+            (string) $document->issuer_rut->num,
+            (string) $document->issuer_rut->vd,
+            (string) $document->document_type->value,
+            (string) $document->folio,
+            'RCD',
+        ])->andReturn((object) ['codResp' => 0, 'descResp' => 'OK']);
+
+        $this->mock(SoapProxy::class, static function (MockInterface $mock) use ($client): void {
+            $mock->expects('withWsdl')->andReturnSelf();
+            $mock->expects('build')->andReturn($client);
+        });
+
+        $this->instance(EnvironmentResolver::class, $this->makeEnvironmentResolver(DteEnv::Production));
+
+        $this->app->make(ReclamoWebserviceGateway::class)->reject($document, 'Not sent to the SII');
+    }
+
+    public function test_sends_the_sii_code_for_a_total_goods_claim(): void
+    {
+        $this->makeGateway(action: 'RFT')->rejectGoods($this->makeDocument());
+    }
+
+    public function test_sends_the_sii_code_for_a_goods_receipt(): void
+    {
+        $this->makeGateway(action: 'ERM')->confirmGoodsReceipt($this->makeDocument());
+    }
+
     public function test_throws_on_non_zero_reclamo_status(): void
     {
         $document = $this->makeDocument();
@@ -134,11 +177,10 @@ class ReclamoWebserviceGatewayTest extends DatabaseTestCase
 
         $mockClient = Mockery::mock(SoapClient::class, static function (MockInterface $mock): void {
             $mock->expects('__setSoapHeaders');
+            $mock->allows('__setCookie');
             $mock
                 ->expects('__soapCall')
-                ->andReturn((object) [
-                    'ReclamoDocResult' => (object) ['status' => '3'],
-                ]);
+                ->andReturn((object) ['codResp' => 3]);
         });
 
         $this->mock(SoapProxy::class, static function (MockInterface $mock) use ($mockClient): void {
@@ -188,11 +230,10 @@ class ReclamoWebserviceGatewayTest extends DatabaseTestCase
 
         $mockClient = Mockery::mock(SoapClient::class, static function (MockInterface $mock): void {
             $mock->expects('__setSoapHeaders');
+            $mock->allows('__setCookie');
             $mock
                 ->expects('__soapCall')
-                ->andReturn((object) [
-                    'ReclamoDocResult' => (object) ['status' => '001'],
-                ]);
+                ->andReturn((object) ['codResp' => '001']);
         });
 
         $this->mock(SoapProxy::class, static function (MockInterface $mock) use ($mockClient): void {

@@ -2,24 +2,28 @@
 
 namespace Laragear\Dte\Testing\Fakes;
 
+/**
+ * @require-extends \Illuminate\Support\Facades\Facade
+ */
 trait FakesBuilder
 {
     /**
-     * Swap the builder with a fake that captures state instead of persisting.
+     * Bind the builder to a fake that captures state instead of persisting.
      *
      * @return FakeDocumentBuilder|static
      */
     public static function fake()
     {
-        // Also binds the concrete builder class so dependency injection
-        // receives the fake (e.g., classes that type-hint InvoiceBuilder).
+        // A binding, not an instance, so every facade call and injection of the
+        // builder gets a new fake, as builders keep the document being built.
+        /** @var string $fakeClass */
         $fakeClass = static::$fakeClass;
 
-        $fake = app($fakeClass);
+        app()->bind(static::getFacadeAccessor(), $fakeClass);
 
-        static::swap($fakeClass, $fake);
+        static::clearResolvedInstance(static::getFacadeAccessor());
 
-        return $fake;
+        return app($fakeClass);
     }
 
     /**
@@ -29,6 +33,6 @@ trait FakesBuilder
     {
         static::clearResolvedInstances();
 
-        app()->forgetInstance(static::$fakeClass);
+        app()->offsetUnset(static::getFacadeAccessor());
     }
 }

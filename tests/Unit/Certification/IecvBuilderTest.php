@@ -344,7 +344,7 @@ class IecvBuilderTest extends DatabaseTestCase
 
         // Reference fields
         static::assertStringContainsString('<TpoDocRef>30</TpoDocRef>', $xml);
-        static::assertStringContainsString('<FolioRef>234</FolioRef>', $xml);
+        static::assertStringContainsString('<FolioDocRef>234</FolioDocRef>', $xml);
 
         // IndSinCosto for entrega gratuita
         static::assertStringContainsString('<IndSinCosto>1</IndSinCosto>', $xml);
@@ -378,6 +378,31 @@ class IecvBuilderTest extends DatabaseTestCase
 
         static::assertStringContainsString('<TpoDoc>30</TpoDoc>', $xml);
         static::assertStringContainsString('<TpoDocRef>33</TpoDocRef>', $xml);
-        static::assertStringContainsString('<FolioRef>10</FolioRef>', $xml);
+        static::assertStringContainsString('<FolioDocRef>10</FolioDocRef>', $xml);
+    }
+
+    public function test_build_purchases_counts_only_common_use_entries_as_common_use(): void
+    {
+        $entries = [
+            IecvPurchaseData::make(
+                documentType: 33, folio: 1, issuedOn: '2023-10-01', issuerRut: '77777777-7', amountNet: 1000,
+            ),
+            IecvPurchaseData::make(
+                documentType: 33, folio: 2, issuedOn: '2023-10-01', issuerRut: '77777777-7', amountNet: 2000,
+                ivaCommonUse: true,
+            ),
+        ];
+
+        $xml = $this->app->make(IecvBuilder::class)->buildPurchases(
+            entries: $entries,
+            period: '2023-10',
+            resolutionDate: '2020-01-01',
+            resolutionNumber: 1234,
+            companyRut: Rut::parse('76.123.456-0'),
+            senderRut: Rut::parse('76.123.456-0'),
+        );
+
+        static::assertStringContainsString('<TotOpIVAUsoComun>1</TotOpIVAUsoComun>', $xml);
+        static::assertStringContainsString('<TotIVAUsoComun>380</TotIVAUsoComun>', $xml);
     }
 }

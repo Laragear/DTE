@@ -123,4 +123,22 @@ class AwsSesDriverTest extends TestCase
 
         $driver->markAsRead(new InboundEmailData('msg1', '', '', ''));
     }
+
+    public function test_marks_as_read_using_the_object_key_of_a_fetched_email(): void
+    {
+        $this->mock(S3Client::class, static function (MockInterface $mock): void {
+            $mock->expects('listObjectsV2')->andReturn(['Contents' => [['Key' => 'emails/unread/abc123']]]);
+            $mock->expects('getObject')->andReturn(['Body' => "Message-ID: <other@host>\r\n\r\nHello"]);
+            $mock->expects('copyObject')->with([
+                'Bucket' => 'test-bucket',
+                'CopySource' => 'test-bucket/emails/unread/abc123',
+                'Key' => 'emails/read/abc123',
+            ]);
+            $mock->expects('deleteObject');
+        });
+
+        $driver = $this->makeDriver();
+
+        $driver->markAsRead(iterator_to_array($driver->unread())[0]);
+    }
 }

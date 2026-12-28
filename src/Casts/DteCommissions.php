@@ -42,8 +42,8 @@ class DteCommissions extends DteBlock
             $writer->writeElement('TipoMovim', (string) $commission['type']);
             $writer->writeElement('Glosa', (string) $commission['description']);
             $this->optionalElement($writer, 'TasaComision', $commission['rate'] ?? null);
-            $writer->writeElement('ValComNeto', (string) $commission['net']);
-            $writer->writeElement('ValComExe', (string) $commission['exempt']);
+            $writer->writeElement('ValComNeto', (string) ($commission['net'] ?? 0));
+            $writer->writeElement('ValComExe', (string) ($commission['exempt'] ?? 0));
             $this->optionalElement($writer, 'ValComIVA', $commission['tax'] ?? null);
 
             $writer->endElement(); // Comisiones

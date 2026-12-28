@@ -54,7 +54,6 @@ class UploadGateway
             $this->logger->debug('Sending XML as attachment', [
                 'base_url' => $baseUrl,
                 'path' => self::UPLOAD_PATH,
-                'token' => $token->value,
                 'envio.xml' => $signedXml,
                 'sender' => $envelope->sender_rut,
                 'issuer' => $envelope->issuer_rut,
@@ -92,7 +91,6 @@ class UploadGateway
                 $this->logger->debug('Received SII Response', [
                     'base_url' => $baseUrl,
                     'path' => self::UPLOAD_PATH,
-                    'token' => $token->value,
                     'xml' => $response->body(),
                     'sender' => $envelope->sender_rut,
                     'issuer' => $envelope->issuer_rut,
@@ -110,7 +108,6 @@ class UploadGateway
                 $this->logger->debug('Received SII Response', [
                     'base_url' => $baseUrl,
                     'path' => self::UPLOAD_PATH,
-                    'token' => $token->value,
                     'xml' => $response->body(),
                     'sender' => $envelope->sender_rut,
                     'issuer' => $envelope->issuer_rut,

@@ -146,13 +146,14 @@ class IecvPurchasesBuilder
      * Group entries by document type with running totals.
      *
      * @param  array<int, IecvPurchaseData>  $entries
-     * @return array<int|string, array{type: int|string, count: int, exempt: int, net: int, taxes: int, iva_common_use: bool, total: int}>
+     * @return array<int|string, array{type: int|string, count: int, exempt: int, net: int, taxes: int, common_count: int, common_taxes: int, total: int}>
      */
     protected function groupEntriesByType(array $entries): array
     {
         $grouped = [];
 
         foreach ($entries as $entry) {
+            /** @var int $typeKey */
             $typeKey = $entry->documentType instanceof DteType
                 ? $entry->documentType->value
                 : $entry->documentType;
@@ -164,18 +165,21 @@ class IecvPurchasesBuilder
                     'exempt' => 0,
                     'net' => 0,
                     'taxes' => 0,
-                    'iva_common_use' => false,
+                    'common_count' => 0,
+                    'common_taxes' => 0,
                     'total' => 0,
                 ];
             }
 
             $amounts = $this->computeEntryAmounts($entry);
+            $common = (int) $entry->ivaCommonUse;
             $grouped[$typeKey]['count']++;
             $grouped[$typeKey]['exempt'] += $entry->amountExempt;
             $grouped[$typeKey]['net'] += $entry->amountNet;
             $grouped[$typeKey]['taxes'] += $amounts['taxes'];
             $grouped[$typeKey]['total'] += $amounts['total'];
-            $grouped[$typeKey]['iva_common_use'] = $grouped[$typeKey]['iva_common_use'] || $entry->ivaCommonUse;
+            $grouped[$typeKey]['common_count'] += $common;
+            $grouped[$typeKey]['common_taxes'] += $common * $amounts['taxes'];
         }
 
         return $grouped;
@@ -184,7 +188,7 @@ class IecvPurchasesBuilder
     /**
      * Write the totals for a single document type group.
      *
-     * @param  array{type: int|string, count: int, exempt: int, net: int, taxes: int, iva_common_use: bool, total: int}  $group
+     * @param  array{type: int|string, count: int, exempt: int, net: int, taxes: int, common_count: int, common_taxes: int, total: int}  $group
      * @param  array<string, mixed>  $options
      */
     protected function writeGroupTotals(XMLWriter $writer, array $group, array $options): void
@@ -196,14 +200,14 @@ class IecvPurchasesBuilder
         $writer->writeElement('TotMntNeto', (string) $group['net']);
         $writer->writeElement('TotMntIVA', (string) $group['taxes']);
 
-        if ($group['iva_common_use']) {
-            $writer->writeElement('TotOpIVAUsoComun', (string) $group['count']);
-            $writer->writeElement('TotIVAUsoComun', (string) $group['taxes']);
+        if ($group['common_count'] > 0) {
+            $writer->writeElement('TotOpIVAUsoComun', (string) $group['common_count']);
+            $writer->writeElement('TotIVAUsoComun', (string) $group['common_taxes']);
 
             if (isset($options['FctProp'])) {
                 $factor = (float) $options['FctProp'];
                 $writer->writeElement('FctProp', (string) round($factor, 3));
-                $writer->writeElement('TotCredIVAUsoComun', (string) round($group['taxes'] * $factor));
+                $writer->writeElement('TotCredIVAUsoComun', (string) round($group['common_taxes'] * $factor));
             }
         }
 
@@ -260,7 +264,7 @@ class IecvPurchasesBuilder
         }
 
         if ($entry->referenceFolio !== null) {
-            $writer->writeElement('FolioRef', (string) $entry->referenceFolio);
+            $writer->writeElement('FolioDocRef', (string) $entry->referenceFolio);
         }
 
         if ($entry->amountExempt > 0) {

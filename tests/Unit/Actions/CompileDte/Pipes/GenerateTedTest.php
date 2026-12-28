@@ -69,6 +69,34 @@ class GenerateTedTest extends DatabaseTestCase
     |--------------------------------------------------------------------------
     */
 
+    public function test_keeps_ampersands_in_the_stamp_texts(): void
+    {
+        $compilation = $this->makeCompilation();
+        $compilation->dte->payload->forceFill([
+            'header_receiver' => ['name' => 'Perez & Cia'],
+            'detail_items' => ['items' => [['name' => 'Cables & Redes']]],
+        ])->save();
+
+        $this->mock(CafParser::class)->expects('parse')->andReturn([
+            'private_key' => 'fake_private_key',
+            'xml' => '<AUTORIZACION><CAF><DA><RE>11111111-1</RE></DA></CAF></AUTORIZACION>',
+        ]);
+
+        $this->mock(TimbreSigner::class)->expects('sign')->andReturn('fake_signature');
+
+        $this->pipeline(Compile::class)
+            ->isolatePipe(GenerateTed::class)
+            ->send($compilation)
+            ->assertPassable(function (Compilation $result) {
+                $xml = $result->document->saveXML($result->ted);
+
+                static::assertStringContainsString('<RSR>Perez &amp; Cia</RSR>', $xml);
+                static::assertStringContainsString('<IT1>Cables &amp; Redes</IT1>', $xml);
+
+                return true;
+            });
+    }
+
     public function test_generates_ted_and_appends_to_compilation(): void
     {
         $this->travelTo(Carbon::make('2024-02-01 12:00:00', 'America/Santiago'));

@@ -89,6 +89,20 @@ class PdfBuilderTest extends DatabaseTestCase
         ];
     }
 
+    public function test_barcode_carries_the_stamp_in_the_signed_encoding(): void
+    {
+        Storage::fake('local');
+
+        $this->dte->payload->xml = '<DTE version="1.0"><Documento><TED version="1.0">Ñandú</TED></Documento></DTE>';
+
+        $this->barcode
+            ->expects('generate')
+            ->with(mb_convert_encoding('<TED version="1.0">Ñandú</TED>', 'ISO-8859-1', 'UTF-8'))
+            ->andReturn('data:image/png;base64,barcode');
+
+        $this->builder->disk('local')->generate();
+    }
+
     public function test_generates_pdf_and_stores_it(): void
     {
         Storage::fake('local');
@@ -248,6 +262,39 @@ class PdfBuilderTest extends DatabaseTestCase
         $data = $builder->generate();
 
         static::assertInstanceOf(PdfData::class, $data);
+        Storage::disk('local')->assertExists('dte/76543210-K_33_4321_2026-05-01_193254.pdf');
+    }
+
+    public function test_names_the_file_after_the_folio_assigned_on_compilation(): void
+    {
+        Storage::fake('local');
+        $this->config(['dte.pdf.disk' => 'local', 'dte.pdf.prefix' => 'dte']);
+
+        $dte = SiiDte::factory()
+            ->has(SiiDtePayload::factory(['xml' => null]), 'payload')
+            ->create([
+                'status' => DteStatus::Pending,
+                'issuer_rut' => '76543210-K',
+                'document_type' => DteType::Invoice,
+                'folio' => null,
+                'created_at' => Carbon::parse('2026-05-01 19:32:54'),
+            ]);
+
+        $this->mock(Compile::class, static function (MockInterface $mock) use ($dte): void {
+            $mock->expects('forDte')->andReturnUsing(static function () use ($dte): SiiDte {
+                $dte->forceFill(['folio' => 4321])->saveQuietly();
+                $dte->payload->forceFill([
+                    'xml' => '<DTE version="1.0"><Documento><TED version="1.0">TEST_TED</TED></Documento></DTE>',
+                ])->save();
+
+                return $dte;
+            });
+        });
+
+        $this->barcode->expects('generate')->andReturn('data:image/png;base64,barcode');
+
+        $this->app->make(PdfBuilder::class)->forDte($dte)->generate();
+
         Storage::disk('local')->assertExists('dte/76543210-K_33_4321_2026-05-01_193254.pdf');
     }
 

@@ -11,15 +11,13 @@ trait FakesBuilder
      */
     public static function fake()
     {
-        // Also binds the concrete builder class so dependency injection
-        // receives the fake (e.g., classes that type-hint InvoiceBuilder).
-        $fakeClass = static::$fakeClass;
+        // A binding, not an instance, so every facade call and injection of the
+        // builder gets a new fake, as builders keep the document being built.
+        app()->bind(static::getFacadeAccessor(), static::$fakeClass);
 
-        $fake = app($fakeClass);
+        static::clearResolvedInstance(static::getFacadeAccessor());
 
-        static::swap($fakeClass, $fake);
-
-        return $fake;
+        return app(static::$fakeClass);
     }
 
     /**
@@ -29,6 +27,6 @@ trait FakesBuilder
     {
         static::clearResolvedInstances();
 
-        app()->forgetInstance(static::$fakeClass);
+        app()->offsetUnset(static::getFacadeAccessor());
     }
 }

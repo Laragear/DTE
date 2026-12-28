@@ -2,6 +2,11 @@
 
 namespace Tests\Unit\Facades;
 
+use DateTimeImmutable;
+use Laragear\Dte\Data\Item;
+use Laragear\Dte\Data\ReceiverData;
+use Laragear\Dte\Data\ReferenceData;
+use Laragear\Dte\Facades\SiiAecCession;
 use Laragear\Dte\Facades\SiiCreditNote;
 use Laragear\Dte\Facades\SiiDebitNote;
 use Laragear\Dte\Facades\SiiDispatchGuide;
@@ -156,5 +161,73 @@ class DocumentFacadeTest extends DatabaseTestCase
         $last = $facadeClass::lastCreated();
 
         static::assertSame(2, $last->getKey());
+    }
+
+    #[DataProvider('providesFacades')]
+    public function test_state_does_not_carry_over_to_the_next_document(
+        string $facadeClass,
+        string $fakeClass,
+    ): void
+    {
+        $facadeClass::restore();
+
+        $facadeClass::receivedBy('76.543.210-K', 'First')
+            ->addItem(Item::make('First', 1000))
+            ->addReference(ReferenceData::make('801', '1', new DateTimeImmutable))
+            ->globalDiscount(10, true);
+
+        static::assertNull($facadeClass::receiver());
+        static::assertSame([], $facadeClass::items());
+        static::assertSame([], $facadeClass::references());
+        static::assertSame([], $facadeClass::globalModifiers());
+    }
+
+    public function test_aec_cession_facade_resolves_a_new_builder(): void
+    {
+        static::assertNotSame(SiiAecCession::getFacadeRoot(), SiiAecCession::getFacadeRoot());
+    }
+
+    #[DataProvider('providesFacades')]
+    public function test_fake_applies_to_the_facade_and_injection_until_restored(
+        string $facadeClass,
+        string $fakeClass,
+    ): void {
+        $builder = get_parent_class($fakeClass);
+
+        $facadeClass::fake();
+
+        static::assertInstanceOf($fakeClass, $facadeClass::getFacadeRoot());
+        static::assertInstanceOf($fakeClass, app($builder));
+
+        $facadeClass::restore();
+
+        static::assertNotInstanceOf($fakeClass, $facadeClass::getFacadeRoot());
+        static::assertNotInstanceOf($fakeClass, app($builder));
+    }
+
+    public function test_faked_facade_records_every_document_across_calls(): void
+    {
+        SiiInvoice::fake();
+
+        $receiver = ReceiverData::make(
+            '77777777-7',
+            'Customer',
+            'Retail',
+            address: 'Street 1',
+            commune: 'Santiago',
+        );
+
+        SiiInvoice::receivedBy($receiver)->addItem(Item::make('First', 1000))->draft();
+        SiiInvoice::receivedBy($receiver)->addItem(Item::make('Second', 2000))->draft();
+
+        SiiInvoice::assertCreated(2);
+
+        static::assertSame(
+            [['First'], ['Second']],
+            array_map(
+                static fn(SiiDte $dte): array => array_column($dte->payload->detail_items['items'], 'name'),
+                SiiInvoice::created(),
+            ),
+        );
     }
 }

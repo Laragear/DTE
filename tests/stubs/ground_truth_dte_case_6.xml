@@ -23,28 +23,21 @@
 <CmnaRecep>LA FLORIDA</CmnaRecep>
 </Receptor>
 <Totales>
-<MntNeto>823905</MntNeto>
+<MntNeto>823904</MntNeto>
 <TasaIVA>19</TasaIVA>
 <IVA>156542</IVA>
-<MntTotal>980447</MntTotal>
+<MntTotal>980446</MntTotal>
 </Totales>
 </Encabezado>
 <Detalle>
 <NroLinDet>1</NroLinDet>
-<NmbItem>CORRIGE GIRO DEL RECEPTOR</NmbItem>
-<QtyItem>1</QtyItem>
-<PrcItem>1</PrcItem>
-<MontoItem>1</MontoItem>
-</Detalle>
-<Detalle>
-<NroLinDet>2</NroLinDet>
 <NmbItem>Pañuelo AFECTO</NmbItem>
 <QtyItem>137</QtyItem>
 <PrcItem>2966</PrcItem>
 <MontoItem>406342</MontoItem>
 </Detalle>
 <Detalle>
-<NroLinDet>3</NroLinDet>
+<NroLinDet>2</NroLinDet>
 <NmbItem>ITEM 2 AFECTO</NmbItem>
 <QtyItem>206</QtyItem>
 <PrcItem>2027</PrcItem>
@@ -58,7 +51,7 @@
 <CodRef>3</CodRef>
 <RazonRef>Devolución de mercaderías</RazonRef>
 </Referencia>
-<TED version="1.0"><DD><RE>11111111-1</RE><TD>61</TD><F>2</F><FE>2020-09-27</FE><RR>77777777-7</RR><RSR>EMPRESA  LTDA</RSR><MNT>980447</MNT><IT1>CORRIGE GIRO DEL RECEPTOR</IT1><CAF version="1.0">
+<TED version="1.0"><DD><RE>11111111-1</RE><TD>61</TD><F>2</F><FE>2020-09-27</FE><RR>77777777-7</RR><RSR>EMPRESA  LTDA</RSR><MNT>980446</MNT><IT1>Pañuelo AFECTO</IT1><CAF version="1.0">
 <DA>
 <RE>11111111-1</RE>
 <RS>DUMMY COMPANY</RS>
@@ -69,7 +62,7 @@
 <IDK>100</IDK>
 </DA>
 <FRMA algoritmo="SHA1withRSA">c2lpLXNpZ25hdHVyZQ==</FRMA>
-</CAF><TSTED>2020-09-27T18:37:31</TSTED></DD><FRMT algoritmo="SHA1withRSA">TEWzoWPNh3nzf/IZwOI0f69uJYonJ03LbTmUiUzFXeefag581MZnlSQNrAYrqaomLARjrq0vRORvQhSJPRfrBHVD0DiiKKy2tT35H+umHX7P7Ias3uuQRFh9zlY5r2uPyJFN+rmCurt4FGrbHQthoc1dTJOMq9B9EcMDJhPM+ng=</FRMT></TED><TmstFirma>2020-09-27T18:37:31</TmstFirma>
+</CAF><TSTED>2020-09-27T18:37:31</TSTED></DD><FRMT algoritmo="SHA1withRSA">h83UAP0Hz/quYMylWa5Uwv1ZAYxD1rA2o1+Lb1LWoVzU6YJ1897dOgpFKYWoqcgTrpI0N3wCut0MOcooqbdVtvrMyGCc+eeuf8bGisfHJjFP5ukMQm+W9tz5SqRh5qeQq3Dj2wD1iQnjKUnSFyUefBU3QVnfIz5i3//LISueh9o=</FRMT></TED><TmstFirma>2020-09-27T18:37:31</TmstFirma>
 </Documento>
 <Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
 <SignedInfo>
@@ -80,13 +73,13 @@
 <Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
 </Transforms>
 <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
-<DigestValue>HOfb+E15CWs6G7URa6ky9RZsANg=</DigestValue>
+<DigestValue>fiGl++J9EqFO+L5Xeuhd5urOuQY=</DigestValue>
 </Reference>
 </SignedInfo>
 
-<SignatureValue>MMX+r6f7W5PJJNcnVpYT8M76LazmuHiptMLXVYJ4iFyCf7UDloN7U6ADoDAARe4KcbvUMWzYTpgB
-W2OaaWWcRtWw1iIBlrUHD9V9bUoVxPCppHIvNSu5weTam6VZ5G3hJDNJuRIQa/pr1i5IJaQPnkui
-m3lLCjPNpNzOxvgcYnQ=
+<SignatureValue>B1oU5p00Q9l6muvAuZj7haXzCoiJGz7frObzCS0zjM3Z6moS3+GEiKgYd1/GaMfh4j18F/6OKE4D
+5lcvDuYTjBRGiKPQNgStNd5nIak/OQgMSzex1uC+Y/yetGsRCSr5Rc0JAMNrhawbaNz4GarIP3g+
+oV7g4ljdjkMM1cs7Emo=
 </SignatureValue>
 <KeyInfo>
 <KeyValue>

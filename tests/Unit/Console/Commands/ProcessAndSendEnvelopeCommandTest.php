@@ -148,7 +148,7 @@ class ProcessAndSendEnvelopeCommandTest extends DatabaseTestCase
 
         $this
             ->mock(XmlSigner::class)
-            ->expects('sign')
+            ->expects('signRoot')
             ->andReturnUsing(function ($target) {
                 return $target;
             });

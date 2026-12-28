@@ -56,6 +56,7 @@ class DteFake
      */
     public function assertCreatedFor(int|DteType $type, ?int $times = null): void
     {
+        $type = $type instanceof DteType ? $type : DteType::from($type);
         $count = count($this->createdFor($type));
 
         if ($times === null) {

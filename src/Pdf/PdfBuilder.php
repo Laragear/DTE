@@ -166,7 +166,7 @@ class PdfBuilder implements Responsable
         $xml ?? throw new InvalidArgumentException('The DTE must have an XML payload to generate a PDF.');
 
         // The stamp is signed as ISO-8859-1, so the barcode must carry those same bytes.
-        $ted = mb_convert_encoding($this->extractor->extract($xml), 'ISO-8859-1', 'UTF-8');
+         = (string) mb_convert_encoding(->extractor->extract(), 'ISO-8859-1', 'UTF-8');
 
         if ($this->barcodeColumns !== null) {
             $this->barcode->setColumns($this->barcodeColumns);

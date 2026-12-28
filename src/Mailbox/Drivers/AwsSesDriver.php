@@ -68,8 +68,11 @@ class AwsSesDriver implements MailboxDriver
         $unreadPrefix = $config['prefix'] ?? 'emails/unread/';
         $readPrefix = $config['read_prefix'] ?? 'emails/read/';
 
-        $sourceKey = $unreadPrefix.basename($email->messageId);
-        $destKey = $readPrefix.basename($email->messageId);
+        // The reference is the S3 key, which is unrelated to the email's Message-ID.
+        $name = basename($email->reference ?? $email->messageId);
+
+        $sourceKey = $unreadPrefix.$name;
+        $destKey = $readPrefix.$name;
 
         $this->s3->copyObject([
             'Bucket' => $bucket,
@@ -111,6 +114,7 @@ class AwsSesDriver implements MailboxDriver
             sender: $from,
             subject: $subject,
             xmlAttachment: $this->xmlExtractor->extractFromRaw($raw),
+            reference: $key,
         );
     }
 

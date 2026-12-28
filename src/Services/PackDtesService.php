@@ -282,11 +282,13 @@ class PackDtesService
         $invalid = $models
             ->map(fn (SiiDte $dte): SiiDte => $dte->refresh())
             ->filter(static fn (SiiDte $dte): bool => $dte->getAttribute('sii_dte_envelope_id') !== null
-                || $dte->status->isNotAwaitingEnvelope())
+                || $dte->status->isNotAwaitingEnvelope()
+                || $dte->payload === null)
             ->map(static fn (SiiDte $dte): string => "[{$dte->getKey()}] is [{$dte->status->value}]"
                 .($dte->getAttribute('sii_dte_envelope_id') !== null
                     ? " in envelope [{$dte->getAttribute('sii_dte_envelope_id')}]"
-                    : ''))
+                    : '')
+                .($dte->payload === null ? ' without a payload' : ''))
             ->values()
             ->all();
 
@@ -336,7 +338,7 @@ class PackDtesService
      */
     public function pack(): int
     {
-        $dtes = $this->fetchReadyDtes();
+        $dtes = $this->withoutMissingPayloads($this->fetchReadyDtes());
 
         if ($dtes->isEmpty()) {
             return 0;
@@ -386,6 +388,29 @@ class PackDtesService
                 'document_type',
                 'updated_at',
             ]);
+    }
+
+    /**
+     * Leave out, and log, the DTEs without a payload, as they cannot be put into an envelope.
+     *
+     * @param  EloquentCollection<int, SiiDte>  $dtes
+     * @return EloquentCollection<int, SiiDte>
+     */
+    protected function withoutMissingPayloads(EloquentCollection $dtes): EloquentCollection
+    {
+        // Only the keys are loaded, not the signed XML.
+        $ids = $dtes->load('payload:id,sii_dte_id')->where('payload', null)->modelKeys();
+
+        if ($ids === []) {
+            return $dtes;
+        }
+
+        $this->log->error('Skipped DTEs without a payload while batch packing.', [
+            'flow' => 'batch-pack',
+            'dte_ids' => $ids,
+        ]);
+
+        return $dtes->except($ids);
     }
 
     /**

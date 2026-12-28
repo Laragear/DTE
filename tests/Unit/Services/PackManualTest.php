@@ -499,4 +499,47 @@ class PackManualTest extends DatabaseTestCase
             $this->assertDatabaseCount('sii_dte_envelopes', 0);
         }
     }
+
+    public function test_batch_pack_skips_and_logs_a_dte_without_payload(): void
+    {
+        Queue::fake();
+        config()->set('dte.envelopes.max.documents', 1);
+
+        $rut = Generator::asCompanies()->makeOne();
+        $attributes = ['issuer_rut' => $rut, 'document_type' => DteType::Invoice, 'status' => DteStatus::Outbox];
+
+        // The broken one is the oldest, so it leads its group.
+        $broken = SiiDte::factory()->create($attributes + ['updated_at' => now()->subDay()]);
+        $good = SiiDte::factory()->has(SiiDtePayload::factory(), 'payload')
+            ->create($attributes + ['updated_at' => now()->subHour()]);
+
+        $this
+            ->mock(LoggerInterface::class)
+            ->shouldReceive('error')
+            ->once()
+            ->with(
+                'Skipped DTEs without a payload while batch packing.',
+                ['flow' => 'batch-pack', 'dte_ids' => [$broken->getKey()]],
+            );
+
+        static::assertSame(1, app(PackDtesService::class)->pack());
+
+        static::assertSame(DteStatus::Packed, $good->refresh()->status);
+        static::assertSame(DteStatus::Outbox, $broken->refresh()->status);
+        static::assertNull($broken->sii_dte_envelope_id);
+    }
+
+    public function test_throws_for_a_dte_without_payload(): void
+    {
+        $dte = SiiDte::factory()->create(['status' => DteStatus::Outbox]);
+
+        try {
+            SiiEnvelope::packManual([$dte->getKey()]);
+
+            static::fail('Expected LogicException was not thrown.');
+        } catch (LogicException $e) {
+            static::assertStringContainsString("[{$dte->getKey()}] is [outbox] without a payload", $e->getMessage());
+            $this->assertDatabaseCount('sii_dte_envelopes', 0);
+        }
+    }
 }

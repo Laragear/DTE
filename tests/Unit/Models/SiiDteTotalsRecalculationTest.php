@@ -83,6 +83,23 @@ class SiiDteTotalsRecalculationTest extends DatabaseTestCase
         static::assertSame(9000, $dte->amount_total);
     }
 
+    public function test_saving_a_receipt_draft_extracts_iva_from_the_gross_prices(): void
+    {
+        $dte = $this->createDraftInvoice();
+        $dte->document_type = DteType::Receipt;
+
+        $dte->detail_items = ['items' => [$this->item('Product B', 1190, 2)]];
+        $dte->save();
+
+        $fresh = $dte->fresh();
+        $fresh->load('payload');
+
+        static::assertSame(2000, $fresh->amount_net);
+        static::assertSame(380, $fresh->amount_taxes);
+        static::assertSame(2380, $fresh->amount_total);
+        static::assertSame(2380, $fresh->payload->header_totals['total']);
+    }
+
     public function test_manual_payload_edits_are_recalculated_with_the_public_method(): void
     {
         $dte = $this->createDraftInvoice();

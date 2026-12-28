@@ -35,9 +35,10 @@ class DteSubtotals extends DteBlock
      */
     public function toXml(XMLWriter $writer): void
     {
-        foreach ($this['items'] as $item) {
+        foreach ($this['items'] as $index => $item) {
             $writer->startElement('SubTotInfo');
 
+            $writer->writeElement('NroSTI', (string) ($index + 1));
             $writer->writeElement('GlosaSTI', (string) $item['description']);
             $this->optionalElement($writer, 'OrdenSTI', $item['order'] ?? null);
             $this->optionalElement($writer, 'SubTotNetoSTI', $item['net'] ?? null);

@@ -89,6 +89,20 @@ class PdfBuilderTest extends DatabaseTestCase
         ];
     }
 
+    public function test_barcode_carries_the_stamp_in_the_signed_encoding(): void
+    {
+        Storage::fake('local');
+
+        $this->dte->payload->xml = '<DTE version="1.0"><Documento><TED version="1.0">Ñandú</TED></Documento></DTE>';
+
+        $this->barcode
+            ->expects('generate')
+            ->with(mb_convert_encoding('<TED version="1.0">Ñandú</TED>', 'ISO-8859-1', 'UTF-8'))
+            ->andReturn('data:image/png;base64,barcode');
+
+        $this->builder->disk('local')->generate();
+    }
+
     public function test_generates_pdf_and_stores_it(): void
     {
         Storage::fake('local');

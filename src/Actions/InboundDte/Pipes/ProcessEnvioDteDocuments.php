@@ -50,8 +50,16 @@ class ProcessEnvioDteDocuments
         $tenant = $this->resolveTenant($receiver);
         $data->log->update(['recipient' => $receiver->formatBasic()]);
 
+        $events = [];
+
         foreach ($data->xml->SetDTE->DTE as $dteNode) {
-            $this->processDocument($dteNode, $receiver, $data->log, $tenant);
+            $events[] = $this->processDocument($dteNode, $receiver, $data->log, $tenant);
+        }
+
+        // If the SII does not answer for one document, the whole email is rolled back and
+        // processed again later, so nothing is announced until all have an answer.
+        foreach ($events as $event) {
+            $this->event->dispatch($event);
         }
 
         return $next($data);
@@ -84,14 +92,14 @@ class ProcessEnvioDteDocuments
     }
 
     /**
-     * Persist, verify, and dispatch events for a document.
+     * Persist and verify a document, returning the event to dispatch.
      */
     protected function processDocument(
         SimpleXMLElement $dteNode,
         Rut $receiver,
         SiiInterchangeLog $log,
         object $tenant,
-    ): void {
+    ): InboundDteReceived|InboundForgedDteReceived {
         $document = $this->persistDocument($dteNode, $receiver, $log);
 
         $isAuthentic = $this->authenticityVerifier->verify(
@@ -114,7 +122,9 @@ class ProcessEnvioDteDocuments
             ]);
         }
 
-        $this->dispatchResult($document, $tenant, $isAuthentic);
+        return $isAuthentic
+            ? new InboundDteReceived($document, $tenant)
+            : new InboundForgedDteReceived($document, $tenant);
     }
 
     /**
@@ -174,17 +184,5 @@ class ProcessEnvioDteDocuments
             'amount' => (int) $encabezado->Totales->MntTotal,
             'xml' => $dteNode->asXML(),
         ];
-    }
-
-    /**
-     * Dispatch events for the verification result.
-     */
-    protected function dispatchResult(SiiInboundDocument $document, object $tenant, bool $isAuthentic): void
-    {
-        $this->event->dispatch(
-            $isAuthentic
-                ? new InboundDteReceived($document, $tenant)
-                : new InboundForgedDteReceived($document, $tenant)
-        );
     }
 }

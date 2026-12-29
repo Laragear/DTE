@@ -1255,6 +1255,12 @@ The interval shouldn't matter for single businesses, as responses are expected t
 
 For inbound documents from other businesses (purchase-side), the `ProcessInboundDte` action parses the received DTE and creates a `SiiInboundDocument` in your database. You can query these inbound documents to display them in your application and decide if you want to Accept or Reject them.
 
+Each document is checked with the SII before it is kept. If the SII knows it with the same date and total, it is stored as `Received`. If the SII denies it, or doesn't have it, it is stored as `Forged`. When the SII is down or gives no clear answer, nothing is stored and the email stays unread, so the next `dte:fetch-mailbox` run tries again.
+
+> [!NOTE]
+>
+> The check needs the `certification` or `production` environment. In `local` and `testing` there is no SII to ask, so received documents are not processed.
+
 > [!TIP]
 >
 > Under Ley 19.983, after **8 consecutive days** (calendar days) of its reception by the SII, the document is legally considered **tacitly accepted** ("Aceptación Tácita") and acquires executive merit ("Mérito Ejecutivo"). In other words, you don't need to accept each inbound document, these are accepted at the eight day.
@@ -1688,7 +1694,7 @@ You can listen to these events in your `EventServiceProvider` to trigger notific
 | `InboundDteAcknowledged`   | When an inbound DTE is commercially acknowledged                                                                 |
 | `InboundDteAnswered`       | When an inbound DTE is accepted or rejected                                                                      |
 | `InboundDteReceived`       | When an inbound DTE envelope is received                                                                         |
-| `InboundForgedDteReceived` | When an inbound DTE is found to be tampered or forged                                                            |
+| `InboundForgedDteReceived` | When the SII denies an inbound DTE, or does not have it                                                          |
 
 > [!NOTE]
 > **Accepted Events and Repairs**: The `EnvelopeAccepted` and `DteAccepted` events are dispatched unconditionally when the SII confirms the document was processed (e.g., `EPR` or `DOK`), **even if there are repairs or rejections inside it**. If you need to log or react to discrepancies, check for repairs directly inside your event listener:

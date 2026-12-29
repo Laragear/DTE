@@ -346,15 +346,13 @@ class PackDtesService
 
         $envelopesCreated = 0;
         $delayCounter = 0;
-        $maxHoldingMinutes = $this->config->get('dte.envelopes.max_holding_minutes', 30);
+        $heldSince = $this->date->now()->subMinutes($this->config->get('dte.envelopes.max_holding_minutes', 30));
 
         foreach ($this->groupByIssuerAndReceiver($dtes) as $group) {
             $oldest = $group->first();
             $maximum = $this->maximumForGroup($group);
 
-            $holdingMinutes = $this->date->now()->diffInMinutes($oldest->updated_at);
-
-            if ($group->count() >= $maximum || $holdingMinutes >= $maxHoldingMinutes) {
+            if ($group->count() >= $maximum || $oldest->updated_at <= $heldSince) {
                 foreach ($group->chunk($maximum) as $chunk) {
                     $envelope = $this->createEnvelope($chunk);
                     $this->dispatchEnvelope($envelope, $delayCounter++);

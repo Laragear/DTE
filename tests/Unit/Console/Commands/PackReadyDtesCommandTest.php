@@ -164,6 +164,28 @@ class PackReadyDtesCommandTest extends DatabaseTestCase
         $queue->assertPushed(QueuedCommand::class, 3);
     }
 
+    public function test_packs_an_incomplete_group_that_waited_the_max_holding_minutes(): void
+    {
+        $queue = Queue::fake();
+
+        $this->config('dte.environment', DteEnvironment::Local->value);
+        $this->app->make(EnvironmentResolver::class)->flush();
+        $this->config('dte.envelopes.max.documents', 5);
+        $this->config('dte.envelopes.max_holding_minutes', 30);
+
+        $dte = SiiDte::factory()->has(SiiDtePayload::factory(), 'payload')->create([
+            'issuer_rut' => Generator::asCompanies()->makeOne(),
+            'status' => DteStatus::Outbox,
+            'updated_at' => now()->subMinutes(35),
+        ]);
+
+        $this->artisan('dte:pack-ready')->assertSuccessful();
+
+        $this->assertDatabaseCount('sii_dte_envelopes', 1);
+        static::assertNotNull($dte->refresh()->sii_dte_envelope_id);
+        $queue->assertPushed(QueuedCommand::class, 1);
+    }
+
     public function test_does_nothing_when_no_signed_dtes(): void
     {
         SiiDte::factory()->create([
@@ -186,7 +208,7 @@ class PackReadyDtesCommandTest extends DatabaseTestCase
         $this->config('dte.envelopes.max_holding_minutes', 30);
 
         // Only 1 DTE, and it's fresh (not older than max_holding_minutes)
-        SiiDte::factory()->create([
+        SiiDte::factory()->has(SiiDtePayload::factory(), 'payload')->create([
             'issuer_rut' => Generator::asCompanies()->makeOne(),
             'status' => DteStatus::Outbox,
             'updated_at' => now()->subMinutes(10), // Less than 30 minutes

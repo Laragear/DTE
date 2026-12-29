@@ -352,7 +352,7 @@ class PackDtesService
             $oldest = $group->first();
             $maximum = $this->maximumForGroup($group);
 
-            $holdingMinutes = $this->date->now()->diffInMinutes($oldest->updated_at);
+            $holdingMinutes = $oldest->updated_at->diffInMinutes($this->date->now());
 
             if ($group->count() >= $maximum || $holdingMinutes >= $maxHoldingMinutes) {
                 foreach ($group->chunk($maximum) as $chunk) {

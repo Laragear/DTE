@@ -13,10 +13,26 @@ use Laragear\Dte\Support\TokenAuthenticator;
 use Laragear\Dte\Support\XmlDomFactory;
 use Laragear\Rut\Rut;
 use Psr\Log\LoggerInterface;
+use RuntimeException;
 use Throwable;
+
+use function in_array;
+use function trim;
 
 class DteAuthenticityVerifier
 {
+    /**
+     * States of a document whose data matches, even if a later note modifies or annuls it.
+     *
+     * @see https://www.sii.cl/servicios_online/docs/estado_dte.pdf
+     */
+    protected const array AUTHENTIC = ['DOK', 'TMD', 'TMC', 'MMD', 'MMC', 'AND', 'ANC'];
+
+    /**
+     * States of a document with other data, not received, not authorized or annulled.
+     */
+    protected const array NOT_AUTHENTIC = ['DNK', 'FAU', 'FNA', 'FAN', 'EMP'];
+
     /**
      * Create a new DTE Authenticity Verifier instance.
      */
@@ -30,7 +46,9 @@ class DteAuthenticityVerifier
     }
 
     /**
-     * Query the SII WS to verify if the DTE exists in their records.
+     * Query the SII WS to verify if the DTE exists in their records with the same data.
+     *
+     * @throws Throwable When the SII gives no verdict, so an outage never makes a document a forgery.
      */
     public function verify(
         Rut $issuer,
@@ -64,8 +82,7 @@ class DteAuthenticityVerifier
                 'folio' => $folio,
             ]);
 
-            // Returns false if the WS is unreachable (treated as pending verification).
-            return false;
+            throw $e;
         }
     }
 
@@ -81,19 +98,20 @@ class DteAuthenticityVerifier
         Carbon $issuedOn,
         int $amountTotal,
     ): string {
-        $response = $this->soapGateway->query($token, 'QueryEstDteAv', 'getEstDteAv', [
-            'RutEmisor' => $issuer->num,
-            'DvEmisor' => $issuer->vd,
+        // The advanced query (`QueryEstDteAv`) is only for those who represent the issuer.
+        return (string) $this->soapGateway->query($token, 'QueryEstDte', 'getEstDte', [
+            'RutConsultante' => $receiver->num,
+            'DvConsultante' => $receiver->vd,
+            'RutCompania' => $issuer->num,
+            'DvCompania' => $issuer->vd,
             'RutReceptor' => $receiver->num,
             'DvReceptor' => $receiver->vd,
-            'TipoDoc' => (string) $type->value,
-            'Folio' => (string) $folio,
-            'FchEmis' => $issuedOn->format('d-m-Y'),
-            'MontoTotal' => (string) $amountTotal,
+            'TipoDte' => $type->value,
+            'FolioDte' => $folio,
+            'FechaEmisionDte' => $issuedOn->format('dmY'),
+            'MontoDte' => $amountTotal,
             'Token' => $token->value,
         ]);
-
-        return is_object($response) ? (string) $response->getEstDteAvResult : (string) $response;
     }
 
     /**
@@ -107,15 +125,21 @@ class DteAuthenticityVerifier
     }
 
     /**
-     * Normalize the response status from SII.
+     * Read the verdict from the response of the SII.
      */
     protected function evaluateVerificationResponse(string $xml): bool
     {
-        $xmlResponse = $this->xml->simpleXml($xml);
-        $sii = $xmlResponse->children('http://www.sii.cl/XMLSchema');
-        $body = $sii->RESP_BODY->children('');
+        // The manual of the SII shows more than one namespace, so only the name counts.
+        $nodes = $this->xml->simpleXml($xml)->xpath('//*[local-name() = "ESTADO"]') ?: [];
+        $state = trim((string) ($nodes[0] ?? ''));
 
-        return in_array((string) $body->CODIGO_ESTADO, ['0', '3'], true);
+        return match (true) {
+            in_array($state, static::AUTHENTIC, true) => true,
+            in_array($state, static::NOT_AUTHENTIC, true) => false,
+            default => throw new RuntimeException(
+                "SII did not tell if the document is authentic (state '$state')."
+            ),
+        };
     }
 
     /**

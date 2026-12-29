@@ -15,6 +15,7 @@ use Laragear\Dte\Models\SiiInboundDocument;
 use Laragear\Dte\Models\SiiInterchangeLog;
 use Laragear\Dte\Services\DteAuthenticityVerifier;
 use Laragear\Dte\Support\XmlDomFactory;
+use Laragear\Dte\Xml\XmlValidator;
 use Laragear\MetaTesting\Pipeline\InteractsWithPipelines;
 use RuntimeException;
 use Tests\DatabaseTestCase;
@@ -126,6 +127,49 @@ class ProcessEnvioDteDocumentsTest extends DatabaseTestCase
 
                 return true;
             });
+    }
+
+    public function test_keeps_nothing_when_sii_does_not_answer_for_every_document(): void
+    {
+        $event = Event::fake([InboundDteReceived::class, InboundForgedDteReceived::class]);
+
+        // Two documents: SII answers for the first one only.
+        $xmlString = preg_replace(
+            '/<DTE\b.*<\/DTE>/s', '$0$0', static::getStub('EnvioDteSingleDocument.xml')
+        );
+
+        $this->mock(TenantResolver::class, static function ($mock) {
+            $mock->allows('resolve')->andReturn((object) ['id' => 1]);
+        });
+
+        $answers = 0;
+
+        $this->mock(DteAuthenticityVerifier::class, static function ($mock) use (&$answers) {
+            $mock->allows('verify')->andReturnUsing(static function () use (&$answers) {
+                return $answers++ === 0 ? true : throw new RuntimeException('SII timeout');
+            });
+        });
+
+        $this->mock(XmlValidator::class, static function ($mock) {
+            $mock->allows('validate');
+        });
+
+        try {
+            $this->app->make(ProcessInboundDte::class)->forEmail(
+                new InboundEmailData('msg-1', 'a@b.cl', 'Subject', $xmlString)
+            );
+
+            static::fail('The failure did not reach the caller.');
+        } catch (RuntimeException $e) {
+            static::assertSame('SII timeout', $e->getMessage());
+        }
+
+        // Without a trace of the email, the next run processes it again.
+        static::assertSame(2, $answers);
+        static::assertSame(0, SiiInboundDocument::query()->count());
+        static::assertSame(0, SiiInterchangeLog::query()->count());
+        $event->assertNotDispatched(InboundDteReceived::class);
+        $event->assertNotDispatched(InboundForgedDteReceived::class);
     }
 
     /*
